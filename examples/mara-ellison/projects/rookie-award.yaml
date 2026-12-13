@@ -1,0 +1,22 @@
+# FICTIONAL EXAMPLE. See ../profile.yaml.
+# A "project" can be an award, article or talk that stands on its own.
+kind: award
+section: press
+title: Example Rookie Awards 2024, Highly Commended in Motion Graphics
+date: 2024-07
+awarding_body: Example Rookie Awards
+order: 1
+description: >
+  An international portfolio competition for students and recent graduates.
+  Highly Commended places the entry among the top submissions in the motion
+  graphics category.
+drafts: [description]
+
+evidence:
+  - id: certificate
+    type: award
+    source: Example Rookie Awards
+    title: "Highly Commended, Rookie of the Year: Motion Graphics"
+    date: 2024-07
+    url: https://example.com/rookies/2024/mara-ellison
+    note: 6,800 entries from 95 countries in 2024.

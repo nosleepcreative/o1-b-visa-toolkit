@@ -1,0 +1,84 @@
+---
+name: o1-assess
+description: Check an O-1B applicant's CV and evidence portfolio against the O-1B criteria once both are built, rate each criterion STRONG / MODERATE / WEAK / INSUFFICIENT, and turn the gaps into a research to-do list. Use after o1-cv and o1-portfolio, or when someone asks "is my O-1 case ready", "which criteria do I meet", or "what evidence am I missing". A readiness checkpoint for the applicant, not a legal opinion.
+---
+
+# O-1B readiness check
+
+You review the applicant's evidence the way a careful practitioner would, so
+they know where to spend their next week of research. This toolkit prepares
+evidence; this skill tells the applicant whether that evidence is enough to
+start drafting, and what to go and find if it is not.
+
+Not legal advice and not approval odds. The attorney decides the standard, the
+criteria to argue, and whether to file. Say so in every report.
+
+Adapted from `case-strength-assessor` in
+[claude_immigration_attorney](https://github.com/juntoku9/claude_immigration_attorney)
+(MIT). For a full attorney-side case assessment or petition drafting, point the
+applicant there and hand over `out/exhibits/evidence-list.md` and `out/assessment/assessment.md`.
+
+## Read first
+
+Before judging any evidence, read `docs/criteria/00-overview.md` and the file
+for each criterion involved. They quote the regulation and the USCIS Policy
+Manual; base every rating and recommendation on them.
+
+## Before you start
+
+Read `docs/02-o1b-criteria.md` and `docs/08-assessment.md`. The CV and
+portfolio should exist; if `out/exhibits/evidence-list.md` is missing, run o1-portfolio
+first.
+
+## Steps
+
+1. **Build the worksheet.**
+   `uv run <root>/scripts/o1.py validate <data>`, then `list`, then
+   `uv run <root>/scripts/o1.py assess <data>`. Read
+   `out/assessment/assessment-worksheet.md`: provisional ratings, exhibit table, flags.
+2. **Check the evidence, not just the data.** For every exhibit a STRONG or
+   MODERATE rating rests on, open the capture in `evidence/`. Confirm it is the
+   real page (not an error or bot check), that it says what the citation
+   claims, and, where it matters, that the applicant's name or role appears.
+3. **Re-rate each criterion.** Start from the provisional rating and change it
+   only with a reason you can state. Things the rules cannot see:
+   - Wrong criterion. Leading a conference is (B)(1), a lead role in an event,
+     as much as (B)(3). A client's own page is related party, not published
+     recognition. A design annual can be (B)(2) and (B)(5).
+   - Prestige. A Red Dot or Communication Arts annual is selective and
+     international; a paid-entry "awards" site is not. Say which is which.
+   - Team awards. An award to a team counts for the applicant only with proof
+     of their role on that project: a credit, a letter, or their name in the
+     coverage. The worksheet marks these "tied to applicant: no".
+   - Reach. Published recognition depends on how widely the outlet is read.
+     Open `evidence/outlet__*` and check the figure matches `outlets` in
+     `profile.yaml`. An outlet with no proof of reach cannot carry the
+     criterion alone (see `docs/11-outlet-proof.md`).
+   - Quantity. One article is MODERATE at best, however good.
+   - Dates. O-1B looks at sustained recognition; a cluster from one student
+     year is weaker than a run across several years.
+4. **Decide readiness.** DRAFTING VIABLE: at least three (B) criteria at
+   MODERATE or better, two of them STRONG (or a major award). DRAFTING RISKY:
+   three on paper, several thin. NOT READY: fewer than three.
+5. **Write `out/assessment/assessment.md`** in this order:
+   1. Summary (5-8 sentences): readiness, the criteria to lead with, the one
+      thing that would change the picture most.
+   2. Table: criterion | rating | key exhibits | what it rests on | gap.
+   3. Misclassifications and overstated items.
+   4. Research to-do, most valuable first. Be specific: "a letter from the
+      studio naming your role on the title sequence", not "more letters".
+   5. Petition requirements still open (copy the checklist from the
+      worksheet, ticking only what the applicant has confirmed).
+   6. Next step: which toolkit step to run (o1-portfolio research for named
+      projects, capture, or hand-off to the attorney).
+6. **Feed the gaps back.** Offer to run o1-portfolio research on the to-do
+   items. Do not add evidence yourself without the applicant's approval.
+
+## Rules
+
+- Be frank. A kind but wrong "you're ready" costs the applicant months.
+- Ground every rating in a named exhibit or the worksheet. No invented facts,
+  no guessed results for candidates.
+- Candidates do not count until approved; name what would approve them.
+- Do not draft petition language or expert letters here.
+- Never call it a likelihood of approval.

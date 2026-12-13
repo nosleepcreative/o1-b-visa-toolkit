@@ -1,0 +1,1717 @@
+# O-1B Visa Toolkit: all docs in one file
+
+For AI assistants that can't open the repo. These guides help artists and
+designers prepare an O-1B visa petition: a CV in College Art Association (CAA)
+format, press and award research, evidence screenshots, an evidence portfolio,
+recommendation letters, and a check of the draft before filing. This is not
+legal advice; an immigration attorney decides what is filed.
+
+The guides mention `o1` commands, a small program in the repo. If you can't run
+it, do the same step by hand with the person you are helping. Never invent
+facts, awards, press or quotes: use only what they give you or what you can
+verify, and say what is missing.
+
+Guides, in order:
+- Workflow: from CV to evidence portfolio (docs/00-workflow.md)
+- CV conventions (CAA visual artist CV) (docs/01-cv-conventions.md)
+- O-1B criteria and how evidence maps to them (docs/02-o1b-criteria.md)
+- Data format (docs/03-evidence-data.md)
+- Finding press and awards you have not logged (docs/04-press-research.md)
+- Capturing evidence screenshots (docs/05-screenshots.md)
+- Assembling the evidence portfolio (docs/06-portfolio.md)
+- Recommendation letters, deal memos and verification letters (docs/07-letters-and-memos.md)
+- Readiness check (docs/08-assessment.md)
+- Responding to a Request for Evidence (RFE) (docs/09-rfe.md)
+- Checking your petition before it is filed (docs/10-petition-check.md)
+- Proving how widely an outlet is read (docs/11-outlet-proof.md)
+- O-1B criteria reference: overview (docs/criteria/00-overview.md)
+- (A) Significant national or international award (docs/criteria/a-major-award.md)
+- (B)(1) Lead or starring role in distinguished productions or events (docs/criteria/b1-lead-role-productions.md)
+- (B)(2) National or international recognition in published material (docs/criteria/b2-published-recognition.md)
+- (B)(3) Lead, starring or critical role for distinguished organizations (docs/criteria/b3-critical-role-organizations.md)
+- (B)(4) Record of major commercial or critically acclaimed successes (docs/criteria/b4-commercial-success.md)
+- (B)(5) Significant recognition from organizations, critics or experts (docs/criteria/b5-expert-recognition.md)
+- (B)(6) High salary or substantial remuneration (docs/criteria/b6-high-salary.md)
+- (C) Comparable evidence (Arts only) (docs/criteria/c-comparable-evidence.md)
+
+---
+<!-- source: docs/00-workflow.md -->
+
+# Workflow: from CV to evidence portfolio
+
+> Summary: the order of work for an O-1B petition package, what this toolkit
+> automates at each step, and what stays with you and your attorney.
+
+This toolkit is not legal advice. An immigration attorney decides strategy,
+what gets filed and how it is argued. The toolkit helps you prepare the raw
+material faster and keeps it consistent.
+
+## The five things an attorney will ask for
+
+1. **CV.** A detailed record, not a one-page résumé. The attorney uses it to
+   judge eligibility, and it becomes the backbone of everything else.
+2. **Sponsor or agent.** A US employer, or an agent who files for you.
+3. **Recommendation letters.** No fixed number; commonly 3 to 8, from people in your industry.
+4. **Evidence portfolio.** A long PDF (often 50+ pages) that proves every claim
+   in the CV: press, awards, festival selections, credits, metrics.
+5. **Deal memos / itinerary.** Signed agreements with US clients that cover the
+   requested period (up to three years).
+
+This toolkit covers 1 and 4 in depth, plans and drafts 3 from your evidence
+for the writers to rewrite and sign (see
+[07-letters-and-memos.md](07-letters-and-memos.md)), and checks readiness
+before you hand everything to your attorney ([08](08-assessment.md)). If an
+RFE arrives, [09](09-rfe.md) turns it into an evidence plan.
+
+## The loop
+
+```
+profile.yaml + projects/*.yaml        one source of truth
+        │
+        ├─ o1 cv          → CAA-ordered CV (Markdown + DOCX)
+        ├─ o1 research    → search queries per project → candidates to approve
+        ├─ o1 capture     → evidence/*.png, capture report
+        ├─ o1 list        → evidence list, criteria coverage, gaps
+        ├─ o1 portfolio   → portfolio.html → PDF, plus portfolio.docx for Google Docs
+        ├─ o1 assess      → readiness worksheet → gaps go back to research
+        └─ o1 letters     → letter plan + one brief per writer → drafts (o1-letters)
+```
+
+Because every output is generated from the same YAML files, adding one new
+article updates the CV bibliography, the evidence list and the portfolio at the
+same time.
+
+## Timeline
+
+- **4–6 months before you need the visa** (for example, before OPT ends): pick
+  an attorney and start the CV.
+- **Weeks 1–2:** build the CV folder from your existing CV ([01](01-cv-conventions.md), [03](03-evidence-data.md)).
+- **Weeks 2–4:** research press and awards you have not logged ([04](04-press-research.md)), and proof of each outlet's reach ([11](11-outlet-proof.md)).
+  This is usually the slowest part.
+- **Weeks 3–5:** capture screenshots, review every capture by eye ([05](05-screenshots.md)).
+- **Weeks 4–6:** assemble the portfolio, check criteria gaps with the attorney ([06](06-portfolio.md)).
+- In parallel: ask for recommendation letters and deal memos early. They depend
+  on other people's schedules.
+
+## While you are still in school or early in your career
+
+- Keep the CV folder current as things happen. Add press the week it appears.
+- Capture pages as soon as they go live. Articles move, festival sites get
+  rebuilt, and awards pages are replaced every year.
+- Ask for an experience-verification letter before you leave any job where your
+  work went uncredited.
+- Update your IMDb or equivalent credits.
+
+---
+<!-- source: docs/01-cv-conventions.md -->
+
+# CV conventions (CAA visual artist CV)
+
+> Summary: why to use the College Art Association's CV standard (a recognized
+> format, and one master CV you keep for your whole career), how to structure
+> an O-1 CV with CAA's recommended categories, how each entry should read, and how this toolkit maps
+> your data onto those sections.
+
+The College Art Association (CAA) publishes standards for the visual artist CV.
+Read the current version at [collegeart.org](https://www.collegeart.org/standards-and-guidelines/guidelines).
+This page summarizes how the toolkit applies them; it does not replace them.
+
+## Why follow the CAA conventions
+
+**It is a recognized standard.** CAA is a long-established US professional
+association for artists, art historians, designers and educators. Its CV
+guidelines are widely used by universities, galleries, grant panels and
+residencies, so readers know the format. An
+attorney or USCIS officer reading a CAA-format CV finds each kind of
+achievement in a predictable place: awards in one section, press in the
+bibliography, screenings in the exhibition record. A home-made layout makes
+the reader hunt, and buries achievements in job descriptions.
+
+**You will keep this CV for your whole career.** The O-1 is rarely the last
+time you need it. The same record feeds visa renewals, a later green card
+(EB-1), job applications, teaching and academic positions, grants, festival
+submissions and speaker bios. Each of those wants a different cut, but all of
+them draw from the same history.
+
+So keep one complete master CV in a standard structure and keep adding to it
+as things happen. For each use, filter it down: a one-page résumé for a
+studio job, selected exhibitions for a gallery, everything for the attorney.
+Filtering a complete record takes minutes. Rebuilding a forgotten one from
+old emails and dead links takes weeks.
+
+This toolkit is built around that idea. Your CV folder is the master
+record; the CV, evidence list and portfolio are views generated from it.
+
+Keep the proof in the same order. The
+[CV folder](../templates/cv-folder/) has a place for each section, so
+the certificate behind a line in your CV is easy to find years later.
+
+## CV, not résumé
+
+A résumé is short and tailored. A CV is the complete record of your
+professional activity. For an O-1 the CV is the attorney's map of your case, so
+completeness wins over brevity: list every award, screening, article and talk.
+The attorney will cut.
+
+## Section order
+
+The toolkit prints sections in CAA's recommended order and skips any that are
+empty.
+
+| # | Section | Filled from |
+|---|---|---|
+| 1 | Name and contact | `profile.person` |
+| 2 | Education | `profile.education` |
+| 3 | Professional experience (related work, teaching) | `profile.experience`, `profile.teaching` |
+| 4 | Awards, grants and fellowships | evidence of type `award`, `nomination`, `grant`, `fellowship`; `profile.awards` |
+| 5 | Exhibition record, grouped by discipline | evidence of type `exhibition`, `screening`, `festival`, `credit` |
+| 6 | Commissions | projects with `commission: true`; evidence of type `commission` |
+| 7 | Bibliography (reviews, articles, catalogues, interviews) | evidence of type `press`, `review`, `interview`, `feature`, `catalogue`, `broadcast` |
+| 8 | Publications as author | `profile.publications`; evidence of type `publication` |
+| 9 | Lectures, presentations, workshops | `profile.lectures`; evidence of type `lecture` |
+| 10 | Collections | evidence of type `collection` |
+| 11 | Other: residencies, exhibitions juried, service, organizations, technical abilities, languages | several `profile` lists; evidence of type `judging`, `residency` |
+| 12 | Client list (in place of gallery affiliation) | `profile.clients` |
+| 13 | References | `profile.references`, else "Available upon request." |
+
+## Numbered headings
+
+CAA does not require numbered headings, but many academic CVs use them
+(1. Education, 4.1 Exhibition Record: Motion Graphics). Numbers make a long CV
+easy to cite: a recommender or attorney can write "see CV section 4.1". The
+toolkit numbers them by default. To turn them off:
+
+```yaml
+cv:
+  numbered: false
+```
+
+The numbers are added at build time, so they stay correct when you add, drop
+or reorder sections.
+
+## Exhibition record: grouped by work
+
+Film and motion CVs usually list each work once, with its details, and put
+every screening, festival or exhibition of that work underneath:
+
+```
+Paper Orchard
+2022, Animated short, HD, 5 minutes, Logo Designer, Example Animation Studio
+    Official Selection, Example Animation Festival 2023, Annecy, France, June 2023.
+```
+
+This is the default. The details line comes from the project's `year`,
+`format`, `role` and `client` (or `organization`). For one line per event
+instead, with the work repeated on each, set `cv: {exhibitions: by-event}`.
+
+## How entries read
+
+- **Reverse chronological** within each section. Year first, in its own column.
+- **Titles of works in italics**: *Night Market*.
+- **Exhibitions and screenings:** work, selection, "exhibition title", venue or
+  festival, city. Example: *Paper Orchard*, Official Selection, Example
+  Animation Festival, Annecy, France.
+- **Awards:** result, category, awarding body, work. Example: Winner, Best Main
+  Title Sequence, Northlight Motion Awards, *Night Market*.
+- **Bibliography:** Chicago style, which CAA recommends. Author. "Article
+  title." *Publication*, date, pages. URL.
+- **Group by discipline** when you work across fields. Motion designers often
+  split the exhibition record into title sequences, general motion graphics,
+  and film/animation. Set `discipline` on each project to do this.
+
+## Motion, film and VFX applicants
+
+CAA was written for gallery artists. For screen-based work, these adaptations
+are common and attorneys accept them:
+
+- Treat festival selections, screenings and broadcasts as the exhibition record.
+- Treat screen credits as exhibition entries under the production's discipline,
+  and keep the exact on-screen credit in the project's `credit` field.
+- Use a client list instead of gallery affiliations.
+- List your technical abilities (software, pipelines). They support the
+  "critical role" argument.
+
+## Prefer a plain Word document?
+
+`templates/word/O-1 CV template (CAA).docx` has every section in CAA order
+with placeholder entries and short notes. Fill it in by hand if you do not
+want to use the YAML files and CLI. You lose the automatic link to the
+portfolio, but the format is the same.
+
+## Common mistakes
+
+- Leaving out student awards and early festival selections. List them; the
+  attorney decides relevance.
+- Listing press without dates or publication names. Every bibliography entry
+  needs both, and a URL if one exists.
+- Inconsistent titles. The same work must have the same title everywhere: CV,
+  portfolio, letters. Put alternative titles in `aka` instead.
+- Claims with no evidence. If the CV says "featured in X", the portfolio must
+  show it. `o1 validate` warns when an approved item has neither a URL nor a file.
+
+---
+<!-- source: docs/02-o1b-criteria.md -->
+
+# O-1B criteria and how evidence maps to them
+
+> Summary: the O-1B (arts) evidentiary criteria, the slugs this toolkit uses
+> for them, which evidence types support which criterion by default, and the
+> evidence-strength tiers. Not legal advice; confirm with your attorney.
+
+For each criterion in depth (the regulation text, what the officer looks for,
+evidence for designers, and what gets discounted) see the
+[criteria reference](criteria/00-overview.md).
+
+## Two O-1B standards
+
+- **O-1B Arts** ("distinction"): fine arts, visual arts, design, motion design,
+  animation, culinary, performing arts. Most motion designers file here.
+- **O-1B Motion Picture or Television** ("extraordinary achievement"): a
+  stricter standard for film and TV industry work.
+
+The evidence categories below come from 8 CFR 214.2(o)(3)(iv)
+([eCFR](https://www.ecfr.gov/current/title-8/section-214.2)). Your attorney
+chooses the standard and the criteria to argue.
+
+## Criteria and slugs
+
+The beneficiary needs **(A)**, or evidence for **at least three of (B)(1)–(6)**.
+
+| Slug | Criterion (paraphrased) |
+|---|---|
+| `major-award` | (A) Nominated for or received a significant national or international award (for example Academy Award, Emmy, Grammy, Directors Guild Award) |
+| `lead-role-productions` | (B)(1) Performed and will perform as a lead, starring or critical participant in productions or events with a distinguished reputation |
+| `published-recognition` | (B)(2) National or international recognition, shown by critical reviews or other published material by or about you in major newspapers, trade journals or magazines |
+| `critical-role-orgs` | (B)(3) Performed and will perform in a lead, starring or critical role for organizations with a distinguished reputation |
+| `commercial-success` | (B)(4) Record of major commercial or critically acclaimed successes (ratings, box office, standing in the field) |
+| `expert-recognition` | (B)(5) Significant recognition from organizations, critics, government agencies or recognized experts |
+| `high-salary` | (B)(6) High salary or substantial remuneration compared with others in the field |
+| `comparable` | (C) Comparable evidence, when a criterion does not readily apply to the occupation |
+
+Most awards that motion designers win (design annuals, Red Dot, motion awards)
+are argued under (B)(5) or (B)(2), not (A). Tag an award `major-award` only if
+your attorney agrees it is that level.
+
+## Default mapping
+
+Each evidence `type` has a default criterion. Override it with `criteria:` on
+the item.
+
+| Type | Default criteria |
+|---|---|
+| award, nomination, grant, fellowship, lecture, judging, collection, residency, letter | `expert-recognition` |
+| exhibition, screening, festival | `lead-role-productions` |
+| credit, commission | `critical-role-orgs` |
+| press, review, interview, feature, catalogue, broadcast | `published-recognition` |
+| metrics | `commercial-success` |
+| contract | `high-salary` |
+| publication, membership, other | none |
+
+A festival selection can support both (B)(1) and (B)(5); list both if so.
+`o1 list` shows which exhibits back each criterion, and flags gaps.
+
+## Evidence strength tiers
+
+Adapted from the evidence hierarchy in
+[claude_immigration_attorney](https://github.com/juntoku9/claude_immigration_attorney) (MIT).
+
+| Tier | Meaning | Examples |
+|---|---|---|
+| 1 | Independent third party | Press, reviews, award listings, festival programs |
+| 2 | Solicited third party | Recommendation letters from experts you did not work with closely, verification letters |
+| 3 | Related party | Client metrics letters, your employer's credits page, commissions |
+| 4 | Self-generated | Your own website, social posts, portfolio pages |
+
+Aim for at least one tier 1 exhibit for every criterion you argue. Tiers 3 and
+4 corroborate; they rarely carry a criterion alone. `o1 list` warns when a
+criterion has no tier 1 evidence. Override the default with `tier:` on an item.
+
+## Writing about evidence
+
+Replace adjectives with facts. "A prestigious award" persuades no one; "chosen
+from 1,400 entries from 38 countries" does. Put that fact in the item's `note`,
+with its source, and it appears in the portfolio caption.
+
+---
+<!-- source: docs/03-evidence-data.md -->
+
+# Data format
+
+> Summary: the folder layout and every field in profile.yaml and
+> projects/*.yaml, which together drive the CV, evidence list, screenshots and
+> portfolio.
+
+## Folder layout
+
+```
+CV/                          keep this private; never commit it to a public repo
+  01_About/ ... 13_References/   your originals, one folder per CV section
+  profile.yaml               who you are, education, jobs, talks, skills
+  projects/
+    night-market.yaml        one file per project; file name = project id
+    paper-orchard.yaml
+  evidence/
+    night-market__northlight-award.png    new captures, named <project>__<evidence id>;
+                                          move them into a section once checked
+    scans/                   anything you add by hand (print scans, PDFs exported as PNG)
+  out/                       everything the toolkit makes
+    cv/                      CV in Word and Markdown
+    exhibits/                search queries, capture report, evidence list
+    assessment/              readiness worksheet and assessment
+    letters/                 letter plan, briefs and drafts
+    portfolio/               portfolio in HTML, Word and PDF
+    petition/                fact sheet and draft checks
+    rfe/                     RFE analysis and evidence plan
+```
+
+Start with:
+
+```
+cp -r templates/cv-folder ~/CV
+```
+
+A worked example lives in
+`examples/mara-ellison/`: a fictional applicant's CV folder, filled in, with mock evidence.
+
+## profile.yaml
+
+| Field | Content |
+|---|---|
+| `person` | `name`, `title`, `location`, `email`, `website`, `phone` |
+| `education[]` | `degree`, `field`, `institution`, `location`, `year` |
+| `experience[]` | `role`, `organization`, `location`, `start`, `end`, `summary` |
+| `teaching[]` | same as experience, plus `courses[]` |
+| `lectures[]` | `title`, `event`, `location`, `date` |
+| `judging[]` | `role`, `title`, `organization`, `date` |
+| `service[]` | `role`, `organization`, `date` |
+| `organizations[]` | `organization`, `role`, `since` |
+| `residencies[]` | `title`, `location`, `date` |
+| `publications[]` | `author`, `title`, `source`, `date`, `url` |
+| `awards[]` | awards not tied to one project: `result`, `title`, `source`, `date` |
+| `skills[]`, `languages[]`, `clients[]` | plain lists |
+| `references[]` | `name`, `title`, `organization`, `email`; omit for "Available upon request." |
+| `outlets[]` | one per publication that covered you: `name`, `aka[]`, `about`, `reach`, `reach_source`, `as_of`, `quote`, `files[]`, `capture`; see [11](11-outlet-proof.md) |
+| `portfolio.sections[]` | `id` of each section, in order. Only used to sort projects; not shown in the portfolio |
+| `portfolio.order` | `manual` (each project's `order`) or `client` (alphabetical by client) |
+
+## projects/&lt;id&gt;.yaml
+
+| Field | Content |
+|---|---|
+| `kind` | `project` (default), `award`, `article`, `talk`, `workshop`, `panel`, `client-work`; labels the cover page |
+| `section` | id of a section in `profile.portfolio.sections` |
+| `title` | exact title, used everywhere |
+| `aka[]` | other names it is listed under; used by research |
+| `year`, `date` | year of release or completion; `date` (YYYY-MM or YYYY-MM-DD) is shown instead when given |
+| `discipline` | `motion`, `film`, `animation`, `vfx`, `art`, `interactive`; groups the exhibition record |
+| `role` | your credited role |
+| `client`, `organization`, `production_company`, `distributor`, `awarding_body`, `format`, `credit` | shown on the project's cover page when present |
+| `video` | link to the work itself (Vimeo, YouTube) |
+| `stills[]` | images of the work; by default, files named `<id>-01.jpg`, `<id>-02.jpg` and so on, in `evidence/stills/` or any section (see `o1 stills`) |
+| `stills_caption` | heading on the stills page; default "Selected stills" |
+| `collaborators[]` | studios, directors, networks; used by research |
+| `commission` | `true` to list under Commissions |
+| `order` | portfolio order; put the strongest project first |
+| `description` | two or three sentences for the cover page (for an award: what the award is and how selective) |
+| `background` | facts that show the reputation of the client, event or distributor; separate paragraphs with a blank line |
+| `background_sources[]` | URLs backing every fact in `background` |
+| `drafts[]` | fields Claude drafted that you have not checked, e.g. `[description, background]`; marked on the cover page and reported by `validate` |
+| `evidence[]` | the items below |
+
+## Evidence items
+
+| Field | Content |
+|---|---|
+| `id` | unique within the project; names the capture file. Defaults to source + date |
+| `type` | award, nomination, grant, fellowship, exhibition, screening, festival, credit, commission, press, review, interview, feature, catalogue, broadcast, publication, lecture, judging, collection, residency, membership, metrics, contract, letter, other |
+| `source` | publication, award body, festival or venue (required) |
+| `outlet` | press only: the `outlets[]` name to use when it differs from `source` |
+| `title` | headline, award category or exhibition title |
+| `result` | Winner, Finalist, Official Selection, Shortlist ... |
+| `author` | article author |
+| `date` | `YYYY-MM-DD`, `YYYY-MM` or `YYYY` |
+| `location`, `pages` | city; print page numbers |
+| `url` | the page to capture |
+| `accessed` | access date for the citation; defaults to the capture date |
+| `quote` | the exact sentence on the page that names you or the work; highlighted in the capture and printed in the caption |
+| `names_applicant` | set `false` when the page lists its own credits and you are not on them (common for team awards); `o1 assess` then stops linking it to you through other items on the project |
+| `note` | a sourced fact for the caption, e.g. number of entries |
+| `criteria[]` | override the default criteria ([02](02-o1b-criteria.md)) |
+| `tier` | override the default strength tier, 1–4 |
+| `status` | `approved` (default), `candidate` (found by research, not yet confirmed) or `rejected` |
+| `found_via` | the search query that found a candidate |
+| `files[]` | images to use instead of a URL capture, relative to the CV folder |
+| `cv_hide` | `true` keeps it out of the CV but in the portfolio |
+| `capture` | screenshot options, see [05](05-screenshots.md) |
+
+Only `approved` items reach the CV, evidence list and portfolio.
+
+---
+<!-- source: docs/04-press-research.md -->
+
+# Finding press and awards you have not logged
+
+> Summary: a repeatable search routine for finding coverage of each project,
+> how to judge what you find, and how candidates are recorded for review.
+
+Most applicants have more coverage than they know about: blog round-ups,
+festival programs, design annuals, client case studies, podcasts. Finding it
+is the slowest part of the portfolio. Do it per project, systematically.
+
+## Generate the queries
+
+```bash
+uv run scripts/o1.py research ~/CV
+```
+
+This writes `out/exhibits/research-queries.md` with queries for each project: exact
+title plus client, award words (winner, finalist, shortlist), festival words
+(official selection, screening), your name plus the title, `site:` searches on
+discipline-specific outlets, and collaborator names.
+
+## Run them
+
+With Claude, the `o1-portfolio` skill runs the queries with web search,
+opens the promising results and records them. By hand, run each query in a
+search engine and open the first two pages of results.
+
+Also search places search engines index poorly:
+
+- Festival programs and catalogs (often PDFs on the festival site)
+- Design annuals and their digital editions (Issuu, publisher sites)
+- Your clients' and studio's own case studies, press releases and LinkedIn posts
+- Podcasts and YouTube talks that mention the work (cite the timestamp)
+- Non-English press (it counts; it must be translated for filing)
+
+## Judge what you find
+
+- Does the page **name you or the work**? If it names only the studio, it may
+  still help, but you will need a letter that ties you to it.
+- Who published it? Independent outlets (tier 1) beat client pages (tier 3).
+- How widely is the outlet read? Record its circulation, readership or traffic
+  once under `outlets` in `profile.yaml` ([11](11-outlet-proof.md)). For an
+  award or festival, put the number of entries or countries in `note`.
+- Is it dated? Undated pages are weaker; look for an archive date.
+
+## Record candidates
+
+Add each find to the project file with `status: candidate`:
+
+```yaml
+  - id: fps-podcast-41
+    type: interview
+    source: Frames Per Second Podcast
+    title: "Episode 41: Student films to watch"
+    date: 2024-07
+    url: https://...
+    quote: "Paper Orchard is the one I keep thinking about"
+    status: candidate
+    found_via: '"Paper Orchard" festival OR "official selection"'
+```
+
+Then review the candidates and change each to `approved` or `rejected`.
+Rejected items stay in the file, so the next research pass does not re-add them.
+
+Never record something you have not seen on the page. If a search snippet
+suggests coverage but the page does not load, leave it out or note that it
+needs checking.
+
+---
+<!-- source: docs/05-screenshots.md -->
+
+# Capturing evidence screenshots
+
+> Summary: batch full-page captures with shot-scraper, cleaning overlays,
+> highlighting the quote that names you, per-item capture options, and manual
+> fallbacks for pages that resist automation.
+
+## Why automate
+
+Clicking through FireShot or GoFullPage for 60 pages takes a day, and you
+redo it whenever a page changes. A batch file captures everything in one
+command, names files consistently, and can be re-run before filing.
+
+## Setup (once)
+
+[shot-scraper](https://shot-scraper.datasette.io/) is a command-line wrapper
+around Playwright. With [uv](https://docs.astral.sh/uv/) there is nothing to
+install permanently:
+
+```bash
+uvx shot-scraper install
+```
+
+## Capture
+
+```bash
+uv run scripts/o1.py capture ~/CV
+```
+
+- Files land in `evidence/<project>__<evidence id>.png`. Once checked, move each
+  one into its section of your CV folder, such as `04_Awards/.../01_Proof`. Keep
+  the file name: the toolkit uses it to find the screenshot wherever you file it,
+  except in `out/` and `99_O1_Visa/`.
+- Pages already captured are skipped; add `--force` to recapture.
+- Each page is captured on its own, so a site that blocks or times out does
+  not stop the rest. Failures are listed in `out/exhibits/capture-report.md`, with the
+  file name to save a manual capture under.
+- Prefer one batch run? `uv run scripts/o1.py shots ~/CV` writes
+  `out/exhibits/shots.yml` for `uvx shot-scraper multi out/exhibits/shots.yml --no-clobber`,
+  which is faster but stops at the first failing page.
+- Every capture first removes fixed and sticky overlays (cookie banners,
+  consent backdrops, newsletter pop-ups, chat widgets) and common ad slots
+  (Google ad units, GPT slots, Taboola, Outbrain, ad iframes), so the article
+  reads without gaps. The masthead, headline, byline, date and URL stay: those
+  are what make the capture evidence.
+- A site's own promotions (podcast boxes, "most read" lists) are not ads and
+  stay. Remove them per item with `capture: {hide: [".promo", "#most-read"]}`.
+  Keep ads with `capture: {ads: keep}`.
+- If an item has a `quote`, the first match on the page is highlighted in
+  yellow, so a reviewer can find your name at a glance.
+
+## Per-item options
+
+Add `capture:` to an evidence item:
+
+```yaml
+    capture:
+      wait: 4000             # ms to wait after load (slow sites)
+      selector: "article"    # capture just this element instead of the full page
+      javascript: "document.querySelector('.paywall')?.remove()"
+      max_pages: 2           # how many portfolio pages the capture may fill
+      crop: [0, 3000]        # pixel range to keep (top, bottom) before slicing
+      url: https://...       # capture a different URL from the one cited
+      skip: true             # do not capture automatically
+```
+
+## Recommended tools for hand captures
+
+For pages `o1 capture` cannot reach, use one of these in your own browser and
+save the image under the file name `out/exhibits/capture-report.md` gives:
+
+| Tool | Cost | Notes |
+|---|---|---|
+| [GoFullPage](https://gofullpage.com/) | free; Premium adds editing | Chrome extension. One click (or Alt-Shift-P) scrolls and stitches the whole page. Export PNG or PDF. |
+| [FireShot](https://getfireshot.com/) | free; Pro adds editing and batch | Chrome, Firefox and Edge. Full page, selection or visible area; saves PNG, JPEG or PDF. |
+| Chrome DevTools | free, built in | Cmd-Opt-I, then Cmd-Shift-P, run "Capture full size screenshot". No install. |
+
+Close cookie banners and pop-ups before capturing; these tools do not remove
+them the way `o1 capture` does. Save PNG at full width so text stays sharp.
+
+## Pages that resist automation
+
+Read `out/exhibits/capture-report.md` first. It sorts failures by cause:
+
+- **Blocked (403, protocol errors):** the site refuses automated browsers but
+  opens normally for you. Capture it in your own browser and save it under the
+  file name the report gives, so the portfolio picks it up. Use one of the
+  tools above.
+- **Site error (5xx):** if it also fails in your browser, the page is down.
+  Use an archived copy from the Wayback Machine and say so in `note`.
+- **Gone (404, domain not found):** use an archived copy.
+
+If you use Claude in Chrome, Claude can open a blocked page in your own Chrome,
+scroll it, and stitch the visible screenshots into one image. It cannot press
+extension or DevTools shortcuts, and the mouse pointer may appear in the
+image, so check the result. Use it for a handful of pages, not as the default.
+
+- **Logins and paywalls:** run `uvx shot-scraper auth https://site auth.json`,
+  log in in the browser that opens, then add `-a auth.json` to the `multi`
+  command.
+- **Instagram, LinkedIn, Facebook:** usually blocked. Capture by hand,
+  save to `evidence/scans/`, and list it in `files:`.
+- **Print magazines and annuals:** scan or photograph the page (cover plus the
+  page that names you), save as PNG, list in `files:`.
+- **PDF catalogs:** export the relevant pages as PNG and list them in `files:`.
+- **Video (talks, broadcasts):** capture a frame showing your name or the
+  work, and put the timestamp in `note`.
+
+## Check every capture by eye
+
+Automation misses things: a consent wall that is not fixed-position, a lazy
+image that never loaded, a page that redirected to the home page. Open each
+PNG before you assemble the portfolio. Recapture with a longer `wait`, a
+`selector`, or by hand.
+
+## Keep an archive copy
+
+Links die, sometimes between filing and an RFE. Consider saving each URL to
+the Internet Archive (https://web.archive.org/save) and noting the archive
+link in `note`.
+
+---
+<!-- source: docs/06-portfolio.md -->
+
+# Assembling the evidence portfolio
+
+> Summary: how the portfolio PDF and Google Doc are built from the data,
+> the page conventions they follow, and the evidence list and gap report.
+
+## What attorneys typically ask for
+
+Requirements vary by firm; follow yours. Common ones:
+
+- A single PDF, often 50 pages or more, organized **by project**.
+- One or two items per page, so each piece of evidence is legible.
+- A cover page between projects describing the work and your role.
+- Every claim in the CV backed by something in the portfolio.
+- Non-English material accompanied by an English translation.
+
+## Build
+
+```bash
+uv run scripts/o1.py list ~/CV
+uv run scripts/o1.py portfolio ~/CV
+cd ~/CV/out/portfolio && uvx shot-scraper pdf portfolio.html -o portfolio.pdf --format letter --print-background
+```
+
+Outputs in `out/`:
+
+| File | Use |
+|---|---|
+| `exhibits/evidence-list.md` / `.csv` | your evidence with type, tier, criteria and capture status; criteria coverage; gaps |
+| `portfolio/portfolio.html` → `portfolio.pdf` | title page, a cover page and stills page per project, one exhibit per page |
+| `portfolio/portfolio.docx` | the same content for editing; upload to Google Drive and open as a Google Doc to share with your attorney |
+
+## Page layout
+
+- US Letter, 0.6 in margins.
+- **Order:** projects are grouped by section if `profile.portfolio.sections` is
+  set, then sorted by `order` (or alphabetically by client with
+  `portfolio.order: client`). Sections only set the order; their names
+  don't appear in the portfolio.
+- **A cover page per project**: role, date, client, production company,
+  distributor, format, credit, video link, then Description, Background
+  information (with its sources) and the list of exhibits. Fields still in
+  `drafts` are marked "Draft, needs review".
+- **A stills page** with up to six images of the work, two per row, and the
+  video link.
+- **One exhibit per page**, headed by the project name and type and a full
+  Chicago citation with the access date, then the quote and note.
+- Full-page captures are cut into page-sized slices; `max_pages` (default 3)
+  limits how many pages one capture can take. Use `crop` to start at the part
+  that names you.
+- Missing captures show a red placeholder, so gaps cannot slip through.
+- **An outline beside the web page** (`portfolio.html`): your projects and
+  the exhibits of the project you are in. Click to jump, press O to hide it.
+  Exhibits with no capture say "missing". It does not appear in the PDF.
+
+## Project pages: what Claude drafts
+
+The cover page carries the argument for why a project matters. With the
+`o1-portfolio` skill, Claude drafts:
+
+- **Description:** from your CV entry, the project's own page and press.
+- **Background information:** research on the client, event or distributor:
+  audience or subscriber numbers, distribution, number of submissions,
+  notable attendees. This is what the "distinguished reputation" criteria
+  look for. Every fact needs a URL in `background_sources`.
+- **Award descriptions:** what the award is, who judges it, how many entries.
+
+Each drafted field is listed in `drafts` until you check it. `validate` keeps
+warning until the list is empty.
+
+## Stills from the work
+
+```bash
+uv run scripts/o1.py stills ~/CV night-market ~/Videos/night-market-final.mov --count 6 --start 3 --end 120
+```
+
+This pulls evenly spaced frames from your own video file into
+`evidence/stills/`. Delete weak frames and rename to reorder; the portfolio
+picks them up automatically. Or list hand-picked images in `stills:`.
+
+## Prefer a plain Word document?
+
+`templates/word/O-1 portfolio template.docx` has the same structure with
+placeholders: title page, project cover page, stills
+page and an exhibit page. Fill it in by hand if you are not using the CLI.
+
+## No exhibit numbers
+
+The portfolio has no exhibit numbers and no index page. Your attorney decides
+the final order and labels the exhibits, so numbers added here would soon be
+wrong. Instead, each page carries the project name, the source and a full
+citation, so it still makes sense if it is moved. Reports and letter briefs
+refer to evidence by name for the same reason.
+
+## Read the gap report
+
+`evidence-list.md` ends with gaps, for example:
+
+- fewer than three (B) criteria with evidence;
+- a criterion backed by a single exhibit;
+- a criterion with no independent (tier 1) evidence;
+- exhibits with no capture;
+- research candidates still waiting for review.
+
+Bring this report to your attorney. Gaps are often filled by a recommendation
+letter that speaks to the criterion, or by evidence you already have but did
+not think to log.
+
+---
+<!-- source: docs/07-letters-and-memos.md -->
+
+# Recommendation letters, deal memos and verification letters
+
+> Summary: who to ask for recommendation letters, how `o1 letters` and the
+> o1-letters skill plan and draft them from your evidence, how deal memos
+> work, and when to get an experience-verification letter.
+
+## Recommendation letters
+
+- **How many:** no rule sets a number. Petitions commonly carry 3 to 8;
+  a few strong, independent letters beat many weak ones. Your attorney decides.
+- **Who:** people with standing in the industry: creative directors, art
+  directors, senior designers, festival programmers, collaborators, alumni.
+  They do not need to be in your exact field (a VFX supervisor can write for a
+  motion designer). Teachers can write, but letters from industry carry more
+  weight. Experts who know your work but did not work with you closely add
+  independence (tier 2 in [02](02-o1b-criteria.md)).
+- **Cover the criteria:** use the gap report from `o1 list` to choose writers.
+  A writer who judged a competition you won can speak to (B)(5); a studio
+  director can speak to your critical role, (B)(3).
+- **What to give your attorney for each writer:** full name, job title,
+  company, how you know each other and what you made together. Optional:
+  their website or LinkedIn, their awards and clients, so the letter can
+  establish their standing.
+- **Process:** ask permission first, tell them a draft will follow, then ask
+  for the final letter signed on company letterhead. Allow weeks, not days.
+
+### Planning and drafting with the toolkit
+
+List your writers under `recommenders:` in `profile.yaml` (format in
+`templates/cv-folder/profile.yaml`): name, title, organization, relationship
+(`independent`, `industry`, `collaborator`, `supervisor`, `teacher`,
+`colleague`, strongest first), how they know your work, and the projects they
+know. Then:
+
+```bash
+uv run scripts/o1.py letters ~/CV
+```
+
+It writes `out/letters/plan.md`, which shows who covers which criterion and
+warns about gaps: no independent writers, a WEAK criterion nobody speaks to,
+two writers on the same project, a writer with no `how_they_know`. It also
+writes one brief per writer, listing the projects they know and the verified
+exhibits a letter may cite.
+
+Then ask Claude to run the o1-letters skill. It drafts each letter from its
+brief in that writer's voice, gives each letter a different angle, and marks
+anything the writer must confirm. A letter can describe your role (B)(1) and
+(B)(3), explain a success (B)(4), and counts as expert recognition (B)(5). It
+cannot replace press or awards.
+
+The draft is a starting point: the writer rewrites it in their own words,
+corrects it and signs it on letterhead. Check with your attorney before you
+send drafts; some prefer to write them. When a signed letter comes back, add
+it as evidence of type `letter` on the project it describes. That also ties
+the project's team awards to you in `o1 assess`.
+
+## Deal memos and itinerary
+
+A deal memo is a short agreement between you and a US client, on the client's
+letterhead and signed by both of you. It sets out your position, the projects
+and your duties on each, dates, location and fee. It also authorizes your
+petitioner to act as agent for the O-1 filing. Together the memos should cover the whole period you
+request. Ask your attorney what totals and level of detail they need.
+
+If your attorney gives you a template, use theirs and keep its wording.
+Otherwise use the
+[Word deal memo template](<../templates/word/O-1 deal memo template.docx>), a
+fill-in-the-blank memo with a projects section and a checklist. Its text comes
+from [templates/deal-memo.md](../templates/deal-memo.md), which Claude can fill
+in for you.
+
+## Experience-verification letters
+
+If your work went uncredited (internal work, agency projects without named
+contributors), ask the employer for a letter on letterhead stating:
+
+- employer name, address and phone;
+- the signer's relationship to you;
+- start and end dates of your employment;
+- a detailed description of your duties and the projects you worked on;
+- full-time or part-time status (and hours, if part-time).
+
+Ask before you leave or soon after. People move on and HR records get harder
+to reach. Log the letter as evidence of type `letter` with `files:` pointing to
+the scan.
+
+## Related tools
+
+[claude_immigration_attorney](https://github.com/juntoku9/claude_immigration_attorney)
+is a set of Claude Code skills for attorneys and self-petitioners that drafts
+petition narratives, expert letters and RFE responses; the o1-letters skill
+adapts its expert-letter-drafter (MIT). It focuses on O-1A and
+EB-1A criteria. The evidence list and CV from this toolkit are useful inputs
+for it.
+
+---
+<!-- source: docs/08-assessment.md -->
+
+# Readiness check
+
+> Summary: once the CV and portfolio are built, `o1 assess` and the o1-assess
+> skill rate each O-1B criterion and list what evidence is still missing. A
+> checkpoint for the applicant, not a legal opinion or approval odds.
+
+This toolkit's job is to prepare evidence. The readiness check closes the loop:
+it shows where the evidence is thin, so the next round of research goes where
+it counts. Case strategy and the petition itself belong to your attorney.
+
+## Run it
+
+```bash
+uv run scripts/o1.py list ~/CV
+uv run scripts/o1.py assess ~/CV
+```
+
+`out/assessment/assessment-worksheet.md` has:
+
+- a provisional rating for each criterion, with the reason;
+- every exhibit with its tier, whether it is tied to you personally, and
+  whether it has a capture;
+- flags: unlinked team awards, missing captures, self-made evidence, candidates
+  waiting for review;
+- the petition requirements that are not evidence (petitioner, advisory
+  opinion, contracts, itinerary, letters).
+
+Then ask Claude to run the o1-assess skill. It checks the captures, re-rates
+with reasons, and writes `out/assessment/assessment.md` with a research to-do list.
+
+## Ratings
+
+| Rating | Provisional rule (`o1 assess`) |
+|---|---|
+| STRONG | 2+ tier 1 exhibits tied to you, from 2+ different sources |
+| MODERATE | 1 tier 1 exhibit tied to you, or 2+ tier 1 exhibits of the work that don't show your role |
+| WEAK | Only tier 2-4 evidence, or one tier 1 exhibit not tied to you |
+| INSUFFICIENT | Nothing approved |
+
+Published recognition (B)(2) has one more condition for STRONG: at least two of
+the outlets need [documented reach](11-outlet-proof.md). Without it the rating
+stops at MODERATE.
+
+Readiness: **DRAFTING VIABLE** (3+ (B) criteria at MODERATE or better, 2+
+STRONG, or a major award), **DRAFTING RISKY** (three at MODERATE or better, or
+two plus a third with some evidence), **NOT READY** (anything less).
+
+## "Tied to you"
+
+Independent evidence of a project is not evidence about you until something
+shows your part in it. An exhibit counts as tied when:
+
+- its capture highlights your name (set `quote:` on the item), or
+- it is a credit, interview, letter, contract or commission, or
+- another item on the same project is one of those.
+
+The common case for designers: a team award (Red Dot to "Team Example") plus
+a credits page or a letter that lists your role.
+
+Check the award page's own credit list too. If it names a team and you are not
+on it, the award recognises the project, not your part in it: set
+`names_applicant: false` on the item and the check stops counting it as yours.
+
+## Common mistakes the check catches
+
+- A client's own website filed as published recognition (it's related party).
+- A team award with no proof of your role.
+- Only student-year recognition, with nothing since.
+- Several criteria resting on one project. Fine, but say so, and look for
+  recognition from other work.
+- Awards site listings that anyone can pay to enter.
+
+Rating scale and readiness levels adapted from `case-strength-assessor` in
+[claude_immigration_attorney](https://github.com/juntoku9/claude_immigration_attorney)
+(MIT). For attorney-side assessment and petition drafting, use that repo with
+this toolkit's `evidence-list.md` and `assessment.md`.
+
+---
+<!-- source: docs/09-rfe.md -->
+
+# Responding to a Request for Evidence (RFE)
+
+> Summary: what an O-1B RFE is, how to tell a routine one from a serious one,
+> the findings that come up most for designers and animators, and how the
+> o1-rfe skill turns the notice into an evidence plan for your attorney.
+
+An RFE means the officer needs more before deciding. It is not a denial. The
+notice lists each problem and usually what would fix it. You get one chance
+to answer, by the deadline on the notice, with everything at once. There are
+no extensions.
+
+## Is it serious?
+
+Every section of an RFE uses the same formal template, so a routine one can
+read like a rejection. Look at what it actually says.
+
+**Usually routine:**
+
+- It asks for a document it names, often with the address to get it from
+  (a consultation from a union or management organization, a contract, an
+  itinerary).
+- Some criteria are marked met, or met in part (for example, your past role
+  is accepted but your future role is not shown).
+- The problems are about how the evidence was framed: letters that praise
+  without explaining, a role described by title only, articles of the wrong
+  kind. New evidence fixes these.
+- It discusses criteria you never claimed. That is template text; no action
+  is needed unless your attorney decides to add them.
+
+**More serious:**
+
+- Doubt that your work fits the classification you filed under.
+- Doubt about your petitioner, agent or the reality of the work offered.
+- Fewer than three criteria that new evidence could realistically meet.
+- Facts that do not match: dates, credits, titles.
+
+Ask your attorney for their read; they have seen many.
+
+## Findings designers and animators often get
+
+| Finding | What answers it |
+|---|---|
+| No management consultation (motion picture and TV) | A consultation or letter of no objection from the management organization the notice names. For commercial work, ask your attorney which body fits. |
+| Letters filed as proof of a lead role | Published proof: credits, press or publicity naming your role, contracts. |
+| Credited as one of several | A credit or document that shows your leading role, plus a letter comparing your role with the others'. |
+| Project descriptions written by you | Third-party documents: the client's or festival's own pages, press, credits. |
+| Tutorials, advice articles, a quote in a how-to piece | Articles about your work and its reception. Keep teaching as context only. |
+| Online articles without context | The author's name and the outlet's web traffic or circulation for the format it ran in. |
+| Future role not shown | Deal memos and an itinerary with named projects, your duties, and where you sit in the team. |
+| Critical role shown by title only | An organization chart, the team's size, the organization's standing, and a senior person's letter on your impact. |
+| Letters that call you exceptional without saying why | New letters that say how the writer knows your work, compare you with peers, and back each claim. |
+| Salary shown with prevailing-wage data only | Contracts and salary surveys showing pay well above others in the field. Only if your attorney argues it. |
+
+## With the toolkit
+
+1. Save the notice, then ask Claude to run the o1-rfe skill. It transcribes
+   the notice into `rfe/notice.md`, sorts each finding (met, met in part,
+   not met, not argued, requirement), gives a plain read of how serious it
+   is, and traces each finding to the exhibits you filed.
+2. It writes `out/rfe/analysis.md` (findings, root causes, timeline) and
+   `out/rfe/evidence-plan.md` (each new item, who provides it, status).
+3. New evidence goes in your CV folder as usual: `o1 research`,
+   `o1 capture`, then `o1 list` to check it.
+4. New letters go through `o1 letters` and the o1-letters skill, aimed at
+   exactly what the officer said the old letters lacked
+   ([07](07-letters-and-memos.md)).
+5. Hand your attorney the analysis, the evidence plan, the new exhibits and
+   the signed letters. They write and file the response.
+
+## Timeline
+
+Start with whatever depends on other people: consultations and letters take
+weeks. Research and captures can run alongside. Leave the last week or two
+for your attorney to write and assemble the response.
+
+## Related tools
+
+The o1-rfe skill adapts `rfe-response-drafter` from
+[claude_immigration_attorney](https://github.com/juntoku9/claude_immigration_attorney)
+(MIT), which also drafts the response brief and can take this toolkit's
+analysis as input.
+
+---
+<!-- source: docs/10-petition-check.md -->
+
+# Checking your petition before it is filed
+
+> Summary: why to check the attorney's draft yourself, the errors that slip
+> into petitions, and how `o1 facts`, `o1 verify` and the o1-verify skill
+> check a draft against your own records.
+
+Your petitioner signs the petition form, but the package is about you, and a
+false statement in it can hurt your case. Attorneys
+and their writing teams draft from intake forms, CVs, portfolios and
+templates, often under deadline, and mistakes get through. A wrong fact can
+draw an RFE, and a false claim about your work can be treated as
+misrepresentation. Read every draft before you approve it, and ask for
+corrections in writing.
+
+## Errors to look for
+
+- **Clients or projects you never worked on**, often carried over from
+  another applicant's template.
+- **Wrong or inflated titles**: "Creative Director" for "Senior Motion
+  Designer"; "director" for "title designer".
+- **Your role misdescribed**: "directed the film" when you made its titles;
+  "led the campaign" when you were one of a team.
+- **Awards upgraded**: finalist written as winner; a team or project award
+  presented as yours.
+- **Wrong dates**: the year of a project, a job or an award.
+- **Wrong or dead links**, or links to a page about someone else.
+- **Numbers with no source**: views, ratings, revenue, circulation.
+- **Inconsistencies** between the brief, deal memos, itinerary, letters and
+  forms: name spelling, titles, dates.
+- **Exhibit references** pointing at the wrong document.
+
+## Prevent them: give your attorney a fact sheet
+
+```bash
+uv run scripts/o1.py facts ~/CV
+```
+
+`out/petition/facts.md` lists your exact name, the titles you held and when, every
+project with your role, year and client, your recognition exactly as titled
+(and whether each item names you), and a "Do not claim" list: unverified
+items and awards that recognize a project but not you. Add anything people
+often get wrong about you under `not_mine:` in `profile.yaml` (for example,
+a film you are often credited with but did not work on). Send the sheet
+before drafting starts, and ask that the petition match it.
+
+## Check the draft
+
+```bash
+uv run scripts/o1.py verify ~/CV path/to/draft.docx
+```
+
+It reads .docx (including link targets hidden behind text), .pdf, .md and
+.txt, and writes `out/petition/verify-report.md`:
+
+- links that are not in your records, or that do not load;
+- years next to a project that differ from your records;
+- job titles and quoted titles your records do not have;
+- misspellings of your name;
+- every sentence that mentions each of your projects, beside your record of
+  that project, so you can compare roles and clients at a glance;
+- your projects the draft leaves out;
+- names (clients, studios, productions) the draft uses that your records do
+  not, to review one by one.
+
+Add `--offline` to skip loading the links. Then ask Claude to run the
+o1-verify skill. It reads the draft sentence by sentence against your
+records, rates each problem, writes the corrections with the exact wording
+to change, and drafts a polite note for you to send your attorney. Run it
+again on the corrected draft.
+
+To see it work, run it on the fictional example's test draft, which has
+planted errors:
+
+```bash
+uv run scripts/o1.py verify examples/mara-ellison examples/mara-ellison/99_O1_Visa/petition-draft-with-errors.md --offline
+```
+
+## Related tools
+
+The o1-verify skill adapts `petition-audit` from
+[claude_immigration_attorney](https://github.com/juntoku9/claude_immigration_attorney)
+(MIT), which attorneys can run on their own drafts.
+
+---
+<!-- source: docs/11-outlet-proof.md -->
+
+# Proving how widely an outlet is read
+
+> Summary: for published recognition (B)(2), an article needs proof that its
+> outlet matters. Where to find reach figures, how to record them once per
+> outlet, and how the toolkit captures and checks them.
+
+The regulation asks for coverage in "major newspapers, trade journals,
+magazines, or other publications". The USCIS Policy Manual says officers
+weigh the content and "the level of recognition enjoyed by the publication",
+for example "high relative circulation, readership, or viewership figures"
+([(B)(2)](criteria/b2-published-recognition.md)). An officer may never have
+heard of a motion design site that everyone in your field reads, so show it.
+
+## What to collect
+
+For each outlet, one entry:
+
+- **What it is:** one factual sentence. Trade journal or general press, year
+  founded, who publishes it.
+- **Reach:** one figure with its unit: copies per issue, monthly visits,
+  subscribers, viewers.
+- **Source:** the page or document the figure comes from.
+- **Date:** when you checked it.
+
+Match the format. Use web traffic for an online article and circulation for a
+print one; a magazine's print run does not show who saw a web-only post.
+
+"Relative" matters. 80,000 readers is small for a newspaper and large for a
+trade title. If you can, add how it compares with others in the field, and ask
+a letter writer to say why professionals read it.
+
+## Where to look, strongest first
+
+| Source | Good for | Watch out for |
+|---|---|---|
+| Circulation audits (AAM, BPA Worldwide) | print magazines and newspapers | many small titles are not audited |
+| The outlet's media kit or "Advertise" page | trade magazines, design sites | the outlet's own claim; note the year |
+| The outlet's About page | history, publisher, editorial standards | often has no figure |
+| Traffic estimates (Similarweb, Semrush) | online-only outlets | estimates; record the month and tool |
+| Independent coverage or awards for the outlet | standing in the field | supports reach, does not replace it |
+| An email from the editor | outlets that publish no figures | save it as a PDF or image |
+
+Follower counts are weak alone: they show an audience for the account, not for
+the article. Wikipedia can lead you to a source, but cite the source.
+
+If no figure exists, do not estimate one. Leave `reach` empty and use a letter
+to explain the outlet's standing.
+
+## Record it
+
+Once per outlet, in `profile.yaml`. Every press item with the same `source`
+uses it:
+
+```yaml
+outlets:
+  - name: Example Design Magazine      # same as `source` on the press item
+    aka: [EDM]                         # other spellings used in `source`
+    about: Monthly design trade magazine, founded 1998
+    reach: 85,000 print copies per issue
+    reach_source: https://example.com/media-kit
+    as_of: 2026-01-15
+    quote: "85,000 copies"             # optional; highlighted in the capture
+```
+
+For a PDF media kit, save the page with the figure as an image in
+`evidence/scans/` and list it under `files:`. If one outlet has both a magazine
+and a website, make two entries and point each press item at the right one
+with `outlet: <name>`.
+
+## What the toolkit does with it
+
+- `o1 research` adds search queries for outlets that still need proof.
+- `o1 capture` saves each `reach_source` page as `evidence/outlet__<name>.png`.
+- `o1 list` lists every outlet with its reach and what is missing.
+- `o1 assess` flags press items with no proof, and does not rate (B)(2) STRONG
+  until two outlets have it.
+- `o1 portfolio` prints the reach in each press caption and puts the captured
+  page after the first exhibit from that outlet.
+- `o1 facts` lists outlets and figures for your attorney.
+
+This applies to press, reviews, interviews, features, catalogues and
+broadcasts. For awards and festivals, put the equivalent facts (number of
+entries, countries, jurors) in the item's `note`.
+
+---
+<!-- source: docs/criteria/00-overview.md -->
+
+# O-1B criteria reference: overview
+
+> Summary: the two O-1B standards, how an officer decides (criteria, then the
+> totality), the documents every petition needs, and the rules for letters.
+> One file per criterion follows. Quotes are from 8 CFR 214.2(o) and the
+> USCIS Policy Manual, Volume 2, Part M, Chapter 4. Not legal advice.
+
+Sources:
+[8 CFR 214.2(o)](https://www.ecfr.gov/current/title-8/chapter-I/subchapter-B/part-214/section-214.2#p-214.2(o)) ·
+[USCIS Policy Manual, Vol. 2, Part M, Ch. 4](https://www.uscis.gov/policy-manual/volume-2-part-m-chapter-4)
+
+## Two standards
+
+| | O-1B (Arts) | O-1B (Motion picture or television, MPTV) |
+|---|---|---|
+| Standard | **Distinction**: "a high level of achievement in the field of arts evidenced by a degree of skill and recognition substantially above that ordinarily encountered to the extent that a person described as prominent is renowned, leading, or well-known in the field of arts" | **Extraordinary achievement**: "a very high level of accomplishment in the motion picture or television industry evidenced by a degree of skill and recognition significantly above that ordinarily encountered to the extent that the person is recognized as outstanding, notable, or leading" |
+| Criteria | (A) or three of (B)(1)–(6) | the same (A) or three of (B)(1)–(6) |
+| Comparable evidence | allowed, (C) | **not allowed** |
+| Consultation | a peer group, labor organization or expert in the field | **both** a union representing your occupational peers **and** a management organization |
+
+Motion designers, animators and VFX artists can fall under either. Arts is
+generally seen as the lower bar and allows comparable evidence; MPTV fits work made for film and
+television productions. Your attorney chooses. If an RFE asks for a
+management consultation, it is treating the petition as MPTV.
+
+## How the officer decides
+
+1. **Evidentiary criteria.** Either a significant national or international
+   award or nomination ([A](a-major-award.md)), or evidence meeting at least
+   three of the six (B) criteria:
+   [B1](b1-lead-role-productions.md) ·
+   [B2](b2-published-recognition.md) ·
+   [B3](b3-critical-role-organizations.md) ·
+   [B4](b4-commercial-success.md) ·
+   [B5](b5-expert-recognition.md) ·
+   [B6](b6-high-salary.md) ·
+   for Arts, [comparable evidence](c-comparable-evidence.md).
+2. **Totality.** If three are met, the officer weighs all the evidence
+   together to decide whether you meet the standard. Evidence that fits no
+   criterion can still count here.
+
+Meeting three criteria on paper is necessary, not sufficient. Weak evidence in
+five criteria is worse than strong evidence in three.
+
+## "Has performed, and will perform"
+
+(B)(1) and (B)(3) need both a past and a future role. The future half comes
+from contracts, deal memos and the itinerary. A common RFE finding is "past
+met, future not shown".
+
+## Documents every petition needs
+
+Under 8 CFR 214.2(o)(2)(ii), besides the criteria evidence:
+
+- copies of written contracts with you, or a summary of the terms of an oral
+  agreement;
+- an explanation of the events or activities, their dates, and an itinerary;
+- the written advisory opinion(s) (consultation).
+
+A consultation should describe your achievements, the nature of the work, and
+whether the position needs someone of extraordinary ability or achievement. A
+consulting organization may instead send a letter of no objection.
+
+## Rules for letters
+
+8 CFR 214.2(o)(2)(iii)(B): letters from employers or experts "shall
+specifically describe the alien's recognition and ability or achievement in
+factual terms and set forth the expertise of the affiant and the manner in
+which the affiant acquired such information."
+
+So every letter needs: facts, not adjectives; the writer's expertise; and how
+the writer knows. Letters are not accepted as proof for (B)(1), whose list of
+evidence is exhaustive. See [07](../07-letters-and-memos.md).
+
+## How the toolkit uses these files
+
+The slugs in your data files map to these criteria (see
+[02](../02-o1b-criteria.md)). `o1 assess` rates each criterion, `o1 letters`
+assigns writers to them, and the o1-assess, o1-letters and o1-rfe skills read
+these files before judging evidence.
+
+---
+<!-- source: docs/criteria/a-major-award.md -->
+
+# (A) Significant national or international award
+
+Slug: `major-award`. Alone, it satisfies the evidentiary step; no (B)
+criteria are needed.
+
+## Regulation
+
+8 CFR 214.2(o)(3)(iv)(A) and (v)(A): "Evidence that the alien has been
+nominated for, or has been the recipient of, significant national or
+international awards or prizes in the particular field such as an Academy
+Award, an Emmy, a Grammy, or a Director's Guild Award."
+
+## What to prove
+
+- The award is significant and nationally or internationally recognized, in
+  your field.
+- You received it, or were nominated, personally. A nomination counts.
+
+RFE notices list what helps show an award's significance: the criteria used
+to grant it, its significance in the field, the reputation of the
+organization or panel granting it, previous winners who were already
+acclaimed, and how it draws competition from recognized people in the field.
+
+## For designers and animators
+
+- **Usually qualifies:** an Emmy, including Creative Arts and main title
+  design categories, or a nomination where you are named.
+- **Worth arguing with full context:** the most selective international
+  design awards, where you are named personally and can document entries,
+  jury and acceptance rate. Most are better used under (B)(5) or (B)(4).
+- **Does not qualify here:** student awards, regional awards, pay-to-enter
+  listings with high acceptance, awards to a studio or team that do not name
+  you.
+
+## What gets discounted
+
+- A team or company award with no document naming you.
+- An award you cannot show is known outside its own organization.
+
+## If you do not have one
+
+Most applicants do not. Argue three (B) criteria and use any awards as
+evidence under (B)(5) (recognition) or (B)(4) (critical success), where the
+bar is lower.
+
+## Toolkit
+
+Evidence type `award`, `tier: 1` only when the page names you. `o1 assess`
+moves the case straight to DRAFTING VIABLE when this rates STRONG.
+
+---
+<!-- source: docs/criteria/b1-lead-role-productions.md -->
+
+# (B)(1) Lead or starring role in distinguished productions or events
+
+Slug: `lead-role-productions`.
+
+## Regulation
+
+8 CFR 214.2(o)(3)(iv)(B)(1): "Evidence that the alien has performed, and will
+perform, services as a lead or starring participant in productions or events
+which have a distinguished reputation as evidenced by critical reviews,
+advertisements, publicity releases, publications contracts, or endorsements."
+
+## What to prove
+
+1. **Past** lead or starring role in a production or event.
+2. **Future** lead or starring role in a production or event.
+3. Each production or event has a **distinguished reputation**.
+
+The Policy Manual defines a lead role as "a principal role in the event or
+production" and a starring role as "a position of great prominence relative
+to others". Officers look at whether your role "is highlighted or featured in
+advertisements, publicity releases, critical reviews, or other materials",
+and at your contract terms, especially for future work. The future
+productions do not have to be the US ones in the petition.
+
+Distinguished reputation, for a past production: "favorable critical
+reception, high attendance levels, commercial success". For a future one:
+advance publicity or endorsements, or the reputation of similar past
+productions by the same people.
+
+## Only these kinds of evidence
+
+The list in the regulation is exhaustive: critical reviews, advertisements,
+publicity releases, publications, contracts, endorsements. The Policy
+Manual: "This exhaustive list does not include unpublished testimonial or
+recommendation letters."
+
+## For designers and animators
+
+- **Strong:** credits where you are the title designer, director, design
+  lead or animation lead; press, festival programs or award pages naming you
+  in that role; a client's or studio's publicity release naming you as lead;
+  contracts naming you as lead.
+- **Future half:** deal memos and an itinerary naming each production, your
+  role on it, and its standing (the client, the network, past work by the
+  same team).
+- **Weak:** a credit as one of several animators or designers; a team page;
+  your own description of the project.
+
+## What gets discounted
+
+- Letters, however detailed. Use them under (B)(3) or (B)(5) instead.
+- A credit that shows you as one of several, without a document showing you
+  led.
+- Project write-ups you wrote yourself.
+- A future role given as a title only ("motion designer"), with no duties or
+  comparison with others on the project.
+
+## Toolkit
+
+Evidence types `exhibition`, `screening` and `festival` map here by default.
+A `credit` defaults to (B)(3); when it is a lead credit on a production, add
+`criteria: [lead-role-productions]` to it, and do the same for a `contract`
+naming your future lead role. A `quote` that
+highlights your name and title in the capture is what makes a credit tier 1.
+
+---
+<!-- source: docs/criteria/b2-published-recognition.md -->
+
+# (B)(2) National or international recognition in published material
+
+Slug: `published-recognition`.
+
+## Regulation
+
+8 CFR 214.2(o)(3)(iv)(B)(2): "Evidence that the alien has achieved national
+or international recognition for achievements evidenced by critical reviews
+or other published materials by or about the individual in major newspapers,
+trade journals, magazines, or other publications."
+
+## What to prove
+
+1. Published material (print, online, or a transcript of radio or video).
+2. **By or about you.** It need not be only about you: coverage of a broader
+   production "that includes a discussion of the beneficiary's work or
+   achievement and mentions the beneficiary in connection to the work" can
+   count. Co-authored pieces can count.
+3. **Recognition for achievements**, nationally or internationally. Officers
+   weigh "both the content of the published material and the level of
+   recognition enjoyed by the publication", for example by "high relative
+   circulation, readership, or viewership figures".
+
+## For designers and animators
+
+- **Strong:** features in major design and motion trade press (in print or
+  online), annuals that publish selected work with your name, national
+  newspapers or broadcast coverage of your work.
+- **Supporting:** studio blogs and smaller outlets that review or analyze
+  your work and name you.
+- **Context for each article:** author's name, date, outlet, and the outlet's
+  circulation or web traffic for the format it ran in (web figures for an
+  online article).
+
+## What gets discounted
+
+- Tutorials, course listings, and career-advice pieces: they are not
+  recognition for achievements.
+- A brief quote from you in an article about something else.
+- Coverage of a project that does not name you, or names someone else as its
+  maker.
+- Interviews in local profile series that accept many people, with little
+  reach.
+- Paid or sponsored placements.
+
+## Toolkit
+
+Evidence types `press`, `review`, `interview`, `feature`, `catalogue` and
+`broadcast` map here. Set `author` on each item, and record each outlet's
+reach once under `outlets` in `profile.yaml`
+([outlet proof](../11-outlet-proof.md)); the portfolio caption carries both.
+Items marked `names_applicant: false` do not count for you.
+
+---
+<!-- source: docs/criteria/b3-critical-role-organizations.md -->
+
+# (B)(3) Lead, starring or critical role for distinguished organizations
+
+Slug: `critical-role-orgs`.
+
+## Regulation
+
+8 CFR 214.2(o)(3)(iv)(B)(3): "Evidence that the alien has performed, and will
+perform, in a lead, starring, or critical role for organizations and
+establishments that have a distinguished reputation evidenced by articles in
+newspapers, trade journals, publications, or testimonials."
+
+## What to prove
+
+1. **Past or current** lead, starring or critical role for an organization
+   (or a distinguished division or department of one).
+2. **Future** lead, starring or critical role.
+3. The organization has a **distinguished reputation**: factors include "the
+   scale of its customer base, longevity, or relevant media coverage". It
+   need not have employed you directly; a client counts.
+
+Unlike (B)(1), this is about the organization as a whole, not one
+production. A critical role means you contributed "in a way that is of
+significant importance to the organization or establishment's activities",
+judged "in relation to others in similar positions within the organization".
+The title does not decide it; the performance in the role does. Testimonials
+are accepted here, and the Policy Manual says detailed letters "can be
+particularly helpful".
+
+## For designers and animators
+
+- **Role:** a letter from a senior person (creative director, head of
+  studio, client lead) naming what you led or built, what would not have
+  happened without you, and how your role compares with others at your
+  level. An organization chart showing where you sit.
+- **Reputation:** press about the studio or client, client lists, awards,
+  team size, years in business.
+- **Future half:** a deal memo or offer describing your duties, your place in
+  the team and the projects ahead, from an organization whose reputation you
+  also document.
+
+## What gets discounted
+
+- A job title with no duties, impact or comparison.
+- Little documentation of the organization's structure, size or reputation.
+- Generic praise ("a valued member of our team").
+- Only the past half: a strong past role with a thin future role.
+
+## Toolkit
+
+Evidence types `credit` and `commission` map here by default. Add
+`criteria: [critical-role-orgs]` to a `letter` from a supervisor or client,
+and to press about the organization. In `o1 letters`, supervisors and collaborators
+are usually assigned this criterion.
+
+---
+<!-- source: docs/criteria/b4-commercial-success.md -->
+
+# (B)(4) Record of major commercial or critically acclaimed successes
+
+Slug: `commercial-success`.
+
+## Regulation
+
+8 CFR 214.2(o)(3)(iv)(B)(4): "Evidence that the alien has a record of major
+commercial or critically acclaimed successes as evidenced by such indicators
+as title, rating, standing in the field, box office receipts, motion pictures
+or television ratings, and other occupational achievements reported in trade
+journals, major newspapers, or other publications."
+
+## What to prove
+
+1. **Publications** reporting the success (print, online or transcripts).
+2. The success is **major**: ratings, receipts, sales, revenue or standing
+   that are major in the field; or **critical acclaim**: "public-facing praise
+   or positive reviews in the relevant field, such as from professional art,
+   television, or film critics".
+3. The success is **yours**. A publication may be about a production rather
+   than you, but the record must show "how the production's major commercial
+   or critically acclaimed success represents the beneficiary's success",
+   for example through the significance of your contribution.
+4. A **record**: more than one success helps.
+
+## For designers and animators
+
+- **Commercial:** trade coverage of a campaign's results (views,
+  engagement, sales lift), a show's ratings, a film's box office, a
+  platform's case study with numbers.
+- **Critical:** reviews that praise the titles, design or animation; award
+  wins for the work, reported in trade press.
+- **Tie it to you:** a credit or letter showing your role was central to the
+  work that succeeded.
+
+## What gets discounted
+
+- Success of a project where your part is not shown.
+- Numbers from your own site or portfolio.
+- Internal metrics with no publication behind them.
+
+## Toolkit
+
+Evidence type `metrics` (platform case studies, ratings, results) maps here
+by default. Add `criteria: [commercial-success]` to `press` reporting results
+and to awards for the work. Pair
+each with a `credit` or `letter` on the same project so `o1 assess` ties it
+to you.
+
+---
+<!-- source: docs/criteria/b5-expert-recognition.md -->
+
+# (B)(5) Significant recognition from organizations, critics or experts
+
+Slug: `expert-recognition`.
+
+## Regulation
+
+8 CFR 214.2(o)(3)(iv)(B)(5): "Evidence that the alien has received
+significant recognition for achievements from organizations, critics,
+government agencies, or other recognized experts in the field in which the
+alien is engaged. Such testimonials must be in a form which clearly indicates
+the author's authority, expertise, and knowledge of the alien's
+achievements."
+
+## What to prove
+
+1. One or more **achievements** of yours.
+2. **Recognition** of them by an organization, critic, government agency or
+   recognized expert in your field.
+3. The recognition is **significant**, which the Policy Manual says depends on
+   "who is recognizing the achievements": the standing of the organization or
+   the expert.
+
+A testimonial can itself be the recognition, "when the significance of the
+recognizing organization, agency, or individual is established". It should
+explain the author's credentials and expertise, the basis of their
+knowledge, the achievements being recognized, and why they matter.
+
+## For designers and animators
+
+- **Organizations:** selective awards and competitions that name you,
+  official selections, invitations to judge, speak or teach based on your
+  work, with the organization's standing documented.
+- **Experts:** letters from recognized people in the field: creative
+  directors at known studios, award-winning designers, festival programmers,
+  jurors, editors. Independent writers count most.
+- **Every letter:** who the writer is and why their view counts; how and when
+  they came to know your work; the specific achievements; how you compare
+  with peers; how they formed that view.
+
+## What gets discounted
+
+- Letters that call you exceptional without saying how the writer knows.
+- Many letters that list the same projects in the same way; the officer
+  summarizes them together.
+- Association with a noteworthy project whose documents do not name you.
+- Team awards that do not name you.
+- Writers whose own standing is not shown.
+
+## Toolkit
+
+Every letter planned with `o1 letters` supports this criterion when the
+writer's standing is documented. Awards and selections that name you map
+here too. Mark team awards that do not name you `names_applicant: false`.
+
+---
+<!-- source: docs/criteria/b6-high-salary.md -->
+
+# (B)(6) High salary or substantial remuneration
+
+Slug: `high-salary`.
+
+## Regulation
+
+8 CFR 214.2(o)(3)(iv)(B)(6): "Evidence that the alien has either commanded a
+high salary or will command a high salary or other substantial remuneration
+for services in relation to others in the field, as evidenced by contracts or
+other reliable evidence."
+
+## What to prove
+
+1. Your past **or** future pay (either is enough), documented by contracts,
+   offer letters, pay statements or similar reliable evidence.
+2. That pay is **high relative to others in the field**, usually through wage
+   surveys.
+
+The Policy Manual lists what officers check in a wage comparison:
+
+- **Occupation:** broad categories spanning several occupations or industries
+  may not be a fair comparison.
+- **Survey validity:** user-reported salary sites with few responses may not
+  be reliable.
+- **Location and currency:** pay abroad is compared with data for that place,
+  not converted to dollars.
+- **Rate:** hourly data against a day rate or project fee needs proof of the
+  hours worked.
+
+## For designers and animators
+
+- Use the occupation that matches your work (for example, the special
+  effects artists and animators category in government wage statistics), in
+  your location.
+- Compare like with like: annual with annual, or a documented day or hourly
+  rate with hourly data.
+- Freelance: contracts and invoices, with the hours or days they covered.
+- Pay near the top of the range is what this criterion needs; above the
+  median is usually not enough.
+
+## What gets discounted
+
+- Prevailing-wage data alone: it does not show pay is high relative to others.
+- A rate normalized to a schedule you do not work.
+- Unverifiable salary websites.
+
+## Before you claim it
+
+If this criterion was not argued, adding it in an RFE response invites new
+scrutiny. Let your attorney decide.
+
+## Toolkit
+
+Evidence type `contract` with `criteria: [high-salary]`. Keep pay documents
+in your CV folder, not in any public repo.
+
+---
+<!-- source: docs/criteria/c-comparable-evidence.md -->
+
+# (C) Comparable evidence (Arts only)
+
+Slug: `comparable`.
+
+## Regulation
+
+8 CFR 214.2(o)(3)(iv)(C): "If the criteria in paragraph (o)(3)(iv) of this
+section do not readily apply to the beneficiary's occupation, the petitioner
+may submit comparable evidence in order to establish the beneficiary's
+eligibility."
+
+**Not available for motion picture or television petitions.** The Policy
+Manual: MPTV petitioners "may not rely on comparable evidence".
+
+## What to prove
+
+1. A **specific** criterion does not readily apply to your occupation, with
+   an explanation of why. "A general unsupported assertion" is not enough;
+   "a statement alone can be sufficient if it is detailed, specific, and
+   credible."
+2. The evidence you offer is **comparable** to that criterion.
+3. You still meet **three** criteria in total, counting the comparable one.
+
+The criterion does not have to be entirely inapplicable, only "not easily
+applicable". But comparable evidence cannot replace a criterion that does
+apply and that you simply cannot meet.
+
+## For designers and animators
+
+Possible arguments, for your attorney to judge:
+
+- Box office and ratings in (B)(4) fit film and TV, not brand or interactive
+  work; campaign results reported by a platform or trade press may be
+  comparable.
+- Reviews by critics are rare for commercial motion design; selection into
+  juried annuals or showcases may be comparable.
+
+## Toolkit
+
+Set `criteria: [comparable]` on an item and explain in its `note` which
+criterion it stands in for and why that criterion does not readily apply.

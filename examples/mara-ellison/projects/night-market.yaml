@@ -1,0 +1,69 @@
+# FICTIONAL EXAMPLE. See ../profile.yaml.
+title: Night Market
+aka: ["Night Market Main Titles"]
+year: 2025
+date: 2025-06
+section: titles
+discipline: motion
+role: Title Designer and Lead Animator
+client: Lantern House Films
+production_company: Lantern House Films
+distributor: Example Streaming Co.
+format: Main title sequence, 4K, 2:10
+credit: "Main Title Design by Mara Ellison"
+collaborators: [Lantern House Films]
+order: 1
+video: https://example.com/vimeo/night-market-titles
+description: >
+  Main title sequence for a feature documentary about night hawker markets.
+  Hand-lettered signage was scanned and rebuilt as 3D type lit by practical
+  neon, then composited over archival footage.
+background: >
+  Night Market premiered on Example Streaming Co., which reaches 4 million
+  subscribers in North America, and opened the 2025 Harbor City Documentary
+  Festival, which received 2,100 submissions that year.
+background_sources:
+  - https://example.com/streaming-co/about
+  - https://example.com/harbor-city/2025/report
+# Fields Claude drafted that you have not reviewed yet. Remove each once checked.
+drafts: [background]
+
+evidence:
+  - id: northlight-award
+    type: award
+    source: Northlight Motion Awards
+    title: Best Main Title Sequence
+    result: Winner
+    date: 2025-11-08
+    url: https://example.com/northlight/2025/winners
+    criteria: [expert-recognition, major-award]
+    note: International competition; 1,400 entries from 38 countries.
+
+  - id: motion-quarterly-feature
+    type: feature
+    source: Motion Quarterly
+    author: Daniel Okafor
+    title: "Neon After Dark: The Making of Night Market's Titles"
+    date: 2025-12-02
+    url: https://example.com/motion-quarterly/night-market
+    quote: "designed and led by Mara Ellison"   # the words that name you; highlighted when captured
+    capture:
+      wait: 3000
+      max_pages: 2
+
+  - id: harbor-city-selection
+    type: festival
+    source: Harbor City Documentary Festival
+    result: Official Selection
+    location: Toronto, ON
+    date: 2025-09
+    url: https://example.com/harbor-city/2025/night-market
+    criteria: [lead-role-productions]
+
+  - id: print-annual
+    type: catalogue
+    source: Example Design Annual
+    title: "Design Annual 12"
+    date: 2026-01
+    pages: "p. 88"
+    files: [07_Bibliography/2601XX_ExampleDesignAnnual_NightMarket/design-annual-p88.png]

@@ -1,0 +1,122 @@
+# FICTIONAL EXAMPLE. Mara Ellison, her projects, clients, festivals and press
+# are invented to show the data format. Every URL points at example.com, and the
+# screenshots are mock pages. Don't recapture them: example.com has no such pages.
+# Do not file any of this as evidence.
+
+person:
+  name: Mara Ellison
+  title: Motion Designer and Title Designer
+  location: Brooklyn, NY
+  email: mara@example.com
+  website: https://example.com/mara
+
+education:
+  - degree: MFA
+    field: Motion Media Design
+    institution: Example College of Art
+    location: Savannah, GA
+    year: 2023
+  - degree: BA
+    field: Communication Design
+    institution: Example Polytechnic
+    location: Singapore
+    year: 2019
+
+experience:
+  - role: Senior Motion Designer
+    organization: Lantern House Studio
+    location: New York, NY
+    start: 2024
+    end: present
+    summary: Leads main title and brand film work for documentary and streaming clients.
+  - role: Motion Designer
+    organization: Fieldnote Creative
+    location: Brooklyn, NY
+    start: 2023
+    end: 2024
+
+teaching:
+  - role: Adjunct Instructor
+    organization: Example School of Visual Arts
+    location: New York, NY
+    start: 2025
+    end: present
+    courses: [Kinetic Typography, Title Design Studio]
+
+lectures:
+  - title: "Type That Moves: Building a Main Title"
+    event: Example Design Week
+    location: New York, NY
+    date: 2025-10
+
+judging:
+  - role: Juror
+    title: Student Motion Category
+    organization: Northlight Motion Awards
+    date: 2025
+
+service:
+  - role: Portfolio reviewer
+    organization: Example College of Art Career Fair
+    date: 2024
+
+organizations:
+  - organization: Example Motion Designers Guild
+    role: Member
+    since: 2024
+
+recommenders:
+  - name: Priya Example
+    title: Head of Programming
+    organization: Northlight Motion Awards
+    relationship: independent
+    how_they_know: Programmed the festival block where Night Market's titles screened in 2025; has not worked with Mara.
+    credentials: ["Programmer for 12 editions of the festival"]
+    knows: [night-market]
+    status: agreed
+  - name: Sam Placeholder
+    title: Creative Director
+    organization: Tidal Outfitters
+    relationship: collaborator
+    how_they_know: Commissioned and supervised the Undertow brand film in 2023.
+    knows: [tidal-brand-film]
+    criteria: [B3, B4]
+    status: to ask
+  - name: Lee Fixture
+    title: Professor of Animation
+    organization: Example College of Art
+    relationship: teacher
+    knows: [paper-orchard]
+    status: to ask
+
+# Proof of reach for the outlets that covered the work. Short Film Ledger and
+# Example Design Annual are left out on purpose, so `o1 assess` flags them.
+outlets:
+  - name: Motion Quarterly
+    about: Fictional motion design trade magazine
+    reach: 40,000 readers per issue
+    reach_source: https://example.com/motion-quarterly/media-kit
+    as_of: 2026-01-15
+  - name: Example Motion Daily
+    about: Fictional motion design news site
+    reach: 250,000 monthly visits
+    reach_source: https://example.com/motion-daily/advertise
+    as_of: 2026-01-15
+
+skills: [After Effects, Cinema 4D, Houdini, Nuke, Figma, TouchDesigner]
+languages: [English, Mandarin, Malay]
+
+clients: [Lantern House Films, Tidal Outfitters, Example Streaming Co.]
+
+# Portfolio order: projects are grouped by section, in this order. Each project
+# names its section. order: manual (use each project's `order`) or client
+# (alphabetical by client, useful when you have many client projects).
+portfolio:
+  order: manual
+  sections:
+    - id: titles
+    - id: client-work
+    - id: films
+    - id: press
+
+# references: leave out to print "Available upon request."

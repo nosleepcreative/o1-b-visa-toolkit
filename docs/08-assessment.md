@@ -1,0 +1,76 @@
+# Readiness check
+
+> Summary: once the CV and portfolio are built, `o1 assess` and the o1-assess
+> skill rate each O-1B criterion and list what evidence is still missing. A
+> checkpoint for the applicant, not a legal opinion or approval odds.
+
+This toolkit's job is to prepare evidence. The readiness check closes the loop:
+it shows where the evidence is thin, so the next round of research goes where
+it counts. Case strategy and the petition itself belong to your attorney.
+
+## Run it
+
+```bash
+uv run scripts/o1.py list ~/CV
+uv run scripts/o1.py assess ~/CV
+```
+
+`out/assessment/assessment-worksheet.md` has:
+
+- a provisional rating for each criterion, with the reason;
+- every exhibit with its tier, whether it is tied to you personally, and
+  whether it has a capture;
+- flags: unlinked team awards, missing captures, self-made evidence, candidates
+  waiting for review;
+- the petition requirements that are not evidence (petitioner, advisory
+  opinion, contracts, itinerary, letters).
+
+Then ask Claude to run the o1-assess skill. It checks the captures, re-rates
+with reasons, and writes `out/assessment/assessment.md` with a research to-do list.
+
+## Ratings
+
+| Rating | Provisional rule (`o1 assess`) |
+|---|---|
+| STRONG | 2+ tier 1 exhibits tied to you, from 2+ different sources |
+| MODERATE | 1 tier 1 exhibit tied to you, or 2+ tier 1 exhibits of the work that don't show your role |
+| WEAK | Only tier 2-4 evidence, or one tier 1 exhibit not tied to you |
+| INSUFFICIENT | Nothing approved |
+
+Published recognition (B)(2) has one more condition for STRONG: at least two of
+the outlets need [documented reach](11-outlet-proof.md). Without it the rating
+stops at MODERATE.
+
+Readiness: **DRAFTING VIABLE** (3+ (B) criteria at MODERATE or better, 2+
+STRONG, or a major award), **DRAFTING RISKY** (three at MODERATE or better, or
+two plus a third with some evidence), **NOT READY** (anything less).
+
+## "Tied to you"
+
+Independent evidence of a project is not evidence about you until something
+shows your part in it. An exhibit counts as tied when:
+
+- its capture highlights your name (set `quote:` on the item), or
+- it is a credit, interview, letter, contract or commission, or
+- another item on the same project is one of those.
+
+The common case for designers: a team award (Red Dot to "Team Example") plus
+a credits page or a letter that lists your role.
+
+Check the award page's own credit list too. If it names a team and you are not
+on it, the award recognises the project, not your part in it: set
+`names_applicant: false` on the item and the check stops counting it as yours.
+
+## Common mistakes the check catches
+
+- A client's own website filed as published recognition (it's related party).
+- A team award with no proof of your role.
+- Only student-year recognition, with nothing since.
+- Several criteria resting on one project. Fine, but say so, and look for
+  recognition from other work.
+- Awards site listings that anyone can pay to enter.
+
+Rating scale and readiness levels adapted from `case-strength-assessor` in
+[claude_immigration_attorney](https://github.com/juntoku9/claude_immigration_attorney)
+(MIT). For attorney-side assessment and petition drafting, use that repo with
+this toolkit's `evidence-list.md` and `assessment.md`.

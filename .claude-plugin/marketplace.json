@@ -1,0 +1,14 @@
+{
+  "name": "o1-visa-toolkit",
+  "description": "Claude skills for O-1B visa applicants: CAA CV, evidence research, portfolio, readiness check, letters, RFE prep and petition check.",
+  "owner": {
+    "name": "nosleepcreative"
+  },
+  "plugins": [
+    {
+      "name": "o1-visa-toolkit",
+      "source": "./",
+      "description": "O-1B visa prep for creatives: CAA-format CV, press and award research, evidence screenshots, evidence list and portfolio, readiness check, recommendation letters, RFE prep and a pre-filing petition check."
+    }
+  ]
+}

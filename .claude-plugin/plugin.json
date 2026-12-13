@@ -1,0 +1,21 @@
+{
+  "name": "o1-visa-toolkit",
+  "version": "0.2.0",
+  "description": "O-1B visa prep for creatives: CAA-format CV, press and award research, evidence screenshots, evidence list and portfolio, readiness check, recommendation letters, RFE prep and a pre-filing petition check.",
+  "author": {
+    "name": "nosleepcreative"
+  },
+  "homepage": "https://github.com/nosleepcreative/o1-b-visa-toolkit",
+  "license": "MIT",
+  "keywords": [
+    "o-1",
+    "o-1b",
+    "visa",
+    "immigration",
+    "cv",
+    "portfolio",
+    "motion-design",
+    "rfe",
+    "recommendation-letters"
+  ]
+}

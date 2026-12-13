@@ -1,0 +1,90 @@
+# Your details. The toolkit builds your CV from this file and projects/.
+# Start by copying the whole folder:  cp -r templates/cv-folder ~/CV
+# Keep it out of any public repo.
+#
+# Anything tied to one project (awards, press, festivals, credits) goes in
+# projects/<project>.yaml, not here. The CV is assembled from both.
+# Field reference: docs/03-evidence-data.md
+
+person:
+  name: ""
+  title: ""            # e.g. Motion Designer and Title Designer
+  location: ""
+  email: ""
+  website: ""
+
+education:
+  - degree: ""         # MFA, BFA, BA ...
+    field: ""
+    institution: ""
+    location: ""
+    year: ""
+
+experience:
+  - role: ""
+    organization: ""
+    location: ""
+    start: ""
+    end: present
+    summary: ""        # one sentence: scope, team size, notable clients
+
+teaching: []           # same fields as experience, plus courses: [..]
+lectures: []           # title, event, location, date
+judging: []            # role, title, organization, date
+service: []            # role, organization, date
+organizations: []      # organization, role, since
+residencies: []        # title, location, date
+publications: []       # writing you authored: author, title, source, date, url
+awards: []             # awards not tied to one project: result, title, source, date
+
+skills: []
+languages: []
+clients: []
+
+# Things people wrongly credit you with: projects, clients or roles that are
+# not yours. `o1 facts` lists them under "Do not claim" for your attorney.
+not_mine: []
+
+# The publications that covered you, and proof of how widely each is read. One
+# entry per outlet; press items match it by `source`. See docs/11-outlet-proof.md
+outlets: []
+#  - name: Example Design Magazine      # same as `source` on the press item
+#    aka: [EDM]                         # other spellings used in `source`
+#    about: Monthly design trade magazine, founded 1998
+#    reach: 85,000 print copies per issue
+#    reach_source: https://example.com/media-kit
+#    as_of: 2026-01-15                  # when you checked the figure
+#    quote: "85,000 copies"             # optional; highlighted in the capture
+#    files: []                          # a saved media kit page instead of a URL
+
+# Recommendation letter writers. `o1 letters` turns these into a plan and one
+# brief per writer; the o1-letters skill drafts each letter from its brief.
+# relationship: independent | industry | collaborator | supervisor | teacher | colleague
+# (strongest first). knows: project ids the writer knows firsthand.
+recommenders: []
+#  - name: Jane Example
+#    title: Executive Creative Director
+#    organization: Example Studio
+#    website: https://example.com
+#    relationship: industry
+#    how_they_know: Juried the 2024 awards where the film won; we met at the ceremony.
+#    credentials: ["20 years in broadcast design", "Emmy for main title design"]
+#    knows: [night-market]
+#    criteria: [B5]          # optional; otherwise taken from the projects' evidence
+#    status: to ask          # to ask | agreed | draft sent | signed
+
+cv:
+  numbered: true   # headings 1., 1.1, 1.2 ...; false turns them off
+
+# Portfolio order. Projects are grouped by section, in this order; each project
+# names its section. order: manual (each project's `order`) or client
+# (alphabetical by client, for many client projects).
+portfolio:
+  order: manual
+  sections:
+    - id: titles
+    - id: client-work
+    - id: films
+    - id: press
+
+# references: []       # name, title, organization, email. Omit for "Available upon request."

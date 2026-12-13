@@ -1,0 +1,30 @@
+# FICTIONAL EXAMPLE. See ../profile.yaml.
+title: Tidal Outfitters "Undertow" Brand Film
+year: 2024
+section: client-work
+discipline: motion
+role: Motion Design Lead
+client: Tidal Outfitters
+format: Brand film, 0:60, plus 12 social cutdowns
+commission: true
+order: 2
+description: >
+  Launch film for an outdoor apparel brand. Led a team of four from
+  styleframes through delivery; the campaign ran in 14 markets.
+
+evidence:
+  - id: campaign-metrics
+    type: metrics
+    source: Tidal Outfitters
+    title: Campaign results letter
+    date: 2024-12
+    url: https://example.com/tidal/undertow-results
+    note: 22 million views across paid social in the first six weeks.
+    criteria: [commercial-success]
+
+  - id: motion-daily-feature
+    type: press
+    source: Example Motion Daily
+    title: "Tidal Outfitters dives deep with 'Undertow'"
+    date: 2024-10-15
+    url: https://example.com/motion-daily/undertow

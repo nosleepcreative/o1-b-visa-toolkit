@@ -1,0 +1,50 @@
+# One file per project. Copy this to projects/<short-name>.yaml and delete
+# the `template: true` line. The file name becomes the project id.
+# Field reference: docs/03-evidence-data.md
+template: true
+
+kind: project          # project | award | article | talk | workshop | panel | client-work
+section: titles        # id from profile.yaml portfolio.sections
+title: ""
+aka: []                # other names the work is listed under (helps research)
+year: ""
+date: ""               # optional, YYYY-MM; shown instead of year
+discipline: motion     # motion | film | animation | vfx | art | interactive
+role: ""               # your credited role
+client: ""
+organization: ""
+production_company: ""
+distributor: ""
+awarding_body: ""      # for kind: award
+format: ""             # e.g. Main title sequence, 4K, 2:10
+credit: ""             # exact on-screen credit, if any
+collaborators: []      # studios, directors, networks (helps research)
+commission: false
+order: 1               # position in the portfolio; strongest project first
+video: ""              # link to the work itself
+stills: []             # images of the work; default <id>-01.jpg, <id>-02.jpg, wherever you file them
+description: >
+  Two or three sentences: what it is, what you did, why it mattered.
+background: >
+  Facts that show the reputation of the client, event or distributor.
+background_sources: [] # a URL for every fact in background
+drafts: []             # fields drafted by Claude and not yet checked
+
+evidence:
+  - id: short-id                 # unique within this project; names the capture file
+    type: award                  # see docs/03-evidence-data.md for the list
+    source: ""                   # award body, publication, festival, venue
+    title: ""                    # award category, article headline, exhibition name
+    result: ""                   # Winner, Finalist, Official Selection ...
+    author: ""                   # for articles
+    date: ""                     # YYYY-MM-DD, YYYY-MM or YYYY
+    location: ""
+    pages: ""                    # print only, e.g. "pp. 163-164"
+    url: ""
+    accessed: ""                 # defaults to the capture date
+    note: ""                     # context shown under the caption (entries, countries);
+                                 # outlet reach goes in profile.yaml `outlets`
+    criteria: []                 # override the default; see docs/02-o1b-criteria.md
+    # status: candidate          # set by research; change to approved or rejected
+    # files: [evidence/scans/x.png]   # for print or offline evidence instead of url
+    # capture: {selector: "article", wait: 3000, max_pages: 2, crop: [0, 4000], javascript: "..."}

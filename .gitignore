@@ -1,0 +1,10 @@
+# generated output
+**/out/
+__pycache__/
+.DS_Store
+
+# personal petition data must never be committed here
+my-*/
+petition*/
+workspace/
+auth.json

@@ -1,0 +1,38 @@
+# FICTIONAL EXAMPLE. See ../profile.yaml.
+title: Paper Orchard
+year: 2023
+section: films
+discipline: film
+role: Director and Animator
+format: Animated short, 2D/3D hybrid, 6:40
+order: 3
+description: >
+  MFA thesis film. A cut-paper orchard regrows after a flood; made with
+  scanned paper textures projected onto 3D geometry.
+
+evidence:
+  - id: screening-annual
+    type: screening
+    source: Example Animation Festival
+    result: Official Selection, Student Competition
+    location: Annecy, France
+    date: 2024-06
+    url: https://example.com/animation-festival/2024/paper-orchard
+
+  - id: review-shortlist
+    type: review
+    source: Short Film Ledger
+    author: Priya Raman
+    title: "Paper Orchard is a quiet triumph"
+    date: 2024-03-20
+    url: https://example.com/short-film-ledger/paper-orchard
+
+  # Found by the research step; waiting for the applicant to confirm it.
+  - id: podcast-mention
+    type: interview
+    source: Frames Per Second Podcast
+    title: "Episode 41: Student films to watch"
+    date: 2024-07
+    url: https://example.com/fps-podcast/41
+    status: candidate
+    found_via: '"Paper Orchard" festival OR "official selection" OR screening'
