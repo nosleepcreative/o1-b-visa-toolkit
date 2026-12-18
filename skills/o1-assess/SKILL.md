@@ -41,16 +41,22 @@ Read `docs/02-o1b-criteria.md` and `docs/08-assessment.md`. Pick a route:
   screenshots ("assess her case", "is he eligible", "just the data"). Don't
   write a report straight from web searches; it will miss work and need
   rewriting. Do it in this order, all in the CV folder:
-  1. The intake, then the CV folder (o1-cv steps 1 to 5). Read every site
-     and profile they list: people often have more than one portfolio site,
-     and the professional work may be on the second.
-  2. Research every project, not just the person's name: run
-     `o1 research` and o1-portfolio Phase 1. Look for the client, studio or
+  1. The intake, then the CV folder (o1-cv steps 1 to 5). If the person
+     asking isn't the applicant, use "Checking a case for someone else" in
+     `docs/00-workflow.md`: shorter questions, and rules for what you may
+     approve.
+  2. Find every site before judging anything: run `o1 research` and work
+     through its first section ("find every site they have"). The
+     professional work may be on a portfolio nobody mentioned. Add what you
+     find to `sources.links` and `person.aka`.
+  3. Research every project, not just the person's name: run
+     `o1 research` again and o1-portfolio Phase 1. Look for the client, studio or
      production credited for each project, and for press that names the
      person.
-  3. Set `caveat` on every award, festival and interview you log (step 2
+  4. Set `caveat` on every award, festival and interview you log (step 2
      below), then run the steps here, skipping captures. Say in the report
-     that nothing has been captured yet.
+     that nothing has been captured yet, and which searches were skipped,
+     blocked or empty.
 
 ## Steps
 
@@ -63,10 +69,15 @@ Read `docs/02-o1b-criteria.md` and `docs/08-assessment.md`. Pick a route:
    (an awards festival or competition where the fee buys the laurel),
    `monthly-awards` (winners every month), `self-written` (an invited Q&A
    series where they wrote the answers: VoyageLA, Bold Journey, Canvas Rebel,
-   Shoutout) or `pay-to-feature`. The worksheet guesses some of these from
+   Shoutout), `pay-to-feature`, `exhibitor` (their own table or booth at an
+   art book fair, zine fest or market: never a lead role under (B)(1)),
+   `participation` (a tier many entrants get: quarter- or semi-finalist,
+   draft selection, an "excellence" badge) or `student-only` (a competition
+   open only to students). The worksheet guesses some of these from
    the link ("Looks like ..."); confirm or correct each guess. For a festival,
    check its FilmFreeway page: monthly deadlines, awards with no screenings,
-   dozens of categories or laurels for sale mean `paid-entry`. A juried
+   dozens of categories or laurels for sale mean `paid-entry`. If that page is
+   gone, use the festival's own rules and winners pages or an archived copy. A juried
    festival with screenings, a known programme and a selection rate is not.
    Then, for every exhibit a STRONG or MODERATE rating rests on, open the
    capture in `evidence/` (in a quick check, open the page itself). Confirm it is the
@@ -98,6 +109,9 @@ Read `docs/02-o1b-criteria.md` and `docs/08-assessment.md`. Pick a route:
    weaker too. Say which exhibits to leave out entirely, not just which
    criterion. Evidence from a dropped criterion can still support another
    one (a festival selection under (B)(1), for example).
+   Two cases are **Hold**, not Drop: work for an employer who hasn't
+   credited them publicly (an employer letter would prove it), and a
+   criterion whose searches were blocked or never run.
 5. **Decide readiness.** DRAFTING VIABLE: at least three (B) criteria at
    MODERATE or better, two of them STRONG (or a major award). DRAFTING RISKY:
    three on paper, several thin. NOT READY: fewer than three.
@@ -116,7 +130,8 @@ Read `docs/02-o1b-criteria.md` and `docs/08-assessment.md`. Pick a route:
       projects, capture, or hand-off to the attorney).
 7. **Feed the gaps back.** Offer to run o1-portfolio research on the to-do
    items, skipping those for dropped criteria. Do not add evidence yourself
-   without the applicant's approval.
+   without the applicant's approval, except as "Checking a case for someone
+   else" allows.
 
 ## Rules
 

@@ -8,6 +8,7 @@
 
 person:
   name: ""
+  aka: []              # every other name you work under: artist name, former name, handle
   title: ""            # e.g. Motion Designer and Title Designer
   location: ""
   email: ""
@@ -20,12 +21,13 @@ case:
   petitioner: ""       # US employer or agent filing for you, if known
   deadline: ""         # a date to work back from: OPT end, visa expiry, RFE due date
   limits: []           # clients or projects you can't name or show, and why
+  applicant_reviewed: ""  # false when someone else asked for this check; true once the applicant has gone through it
 
 # What you already have. Claude reads these before asking you anything else.
 sources:
   cv: ""               # path or link to your current CV or résumé, however old
   linkedin: ""
-  links: []            # website or portfolio, Vimeo, IMDb, Behance, ArtStation, Instagram
+  links: []            # every website or portfolio, old ones too, Vimeo, IMDb, Behance, ArtStation, Instagram
   other: []            # press list, press kit, certificates, a past petition
 
 # Where your things already are. The toolkit works around your own system.

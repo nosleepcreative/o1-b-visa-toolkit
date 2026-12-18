@@ -28,8 +28,9 @@ answer to any of them.
 
 5. A CV or résumé, however old: a file, or a Google Doc link.
 6. Your LinkedIn profile.
-7. Your website or portfolio, and other pages that show your work: Vimeo,
-   IMDb, Behance, ArtStation, Instagram.
+7. Every website or portfolio you have, old ones too, and other pages that
+   show your work: Vimeo, IMDb, Behance, ArtStation, Instagram. Which other
+   names do you work under?
 8. Anything already gathered: a press list, award certificates, a press kit,
    or a past petition (its portfolio often has screenshots of pages that are
    now gone).
@@ -45,6 +46,29 @@ answer to any of them.
 Claude reads everything you share before asking anything else, then lists
 what it found and what is still missing. It doesn't ask for passport, visa or
 case numbers at this stage; the attorney collects those.
+
+### Checking a case for someone else
+
+If the person asking isn't the applicant (a friend, an employer, an
+attorney), most of those questions will come back "I don't know". Ask these
+four instead, in one message:
+
+1. What is your connection to them, and do they know you're checking?
+2. Which links do you have: LinkedIn (a PDF export is best), every website,
+   and any other names they work under?
+3. Is it a new petition, an extension or an RFE, if you know?
+4. Who could write them a letter, such as an employer or client?
+
+Then set `case.applicant_reviewed: false` in `profile.yaml`. It works like this:
+
+- Use public, professional pages only. Don't look for their immigration
+  status, home address, family or pay.
+- The applicant isn't there to approve finds, so Claude may set `approved` on
+  an item when it has opened the page, recorded the `quote`, and confirmed it
+  is the same person. Anything else stays `candidate`.
+- The result is a first read, and the report says so at the top. Before
+  anything goes to an attorney, the applicant goes through every item, and
+  `applicant_reviewed` becomes `true`.
 
 ## The five things an attorney will ask for
 

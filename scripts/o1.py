@@ -38,6 +38,7 @@ import os
 import re
 import shutil
 import sys
+import unicodedata
 from dataclasses import dataclass, field
 from functools import cached_property
 from pathlib import Path
@@ -107,18 +108,34 @@ TYPE_TIER = {
     "membership": 3, "publication": 4, "other": 4,
 }
 
-# Evidence that looks independent but is not, and the tier it drops to unless `tier` is set.
+# Evidence that looks independent but is not: the tier it drops to unless `tier` is set,
+# what it is, and what to do with it.
+LEAVE_OUT = "Leave it out of the petition unless the attorney wants it."
 CAVEATS = {
-    "paid-entry": (3, "a paid-entry awards festival or competition: the fee buys the laurel, so it shows little recognition"),
-    "monthly-awards": (3, "a monthly or rolling awards festival: winners every month, so a win carries little weight"),
-    "self-written": (4, "an invited Q&A series where the applicant wrote the answers: self-generated, not coverage"),
-    "pay-to-feature": (4, "a feature the applicant or their studio paid for: advertising, not coverage"),
+    "paid-entry": (3, "a paid-entry awards festival or competition: the fee buys the laurel, so it shows little recognition", LEAVE_OUT),
+    "monthly-awards": (3, "a monthly or rolling awards festival: winners every month, so a win carries little weight", LEAVE_OUT),
+    "self-written": (4, "an invited Q&A series where the applicant wrote the answers: self-generated, not coverage", LEAVE_OUT),
+    "pay-to-feature": (4, "a feature the applicant or their studio paid for: advertising, not coverage", LEAVE_OUT),
+    "exhibitor": (3, "a table, booth or stand at a fair or market: it shows participation, not a lead role or selection by a jury",
+                  "Use it only to corroborate the practice, never to carry (B)(1)."),
+    "participation": (3, "a tier or badge given to many entrants (quarter- or semi-finalist, draft selection, excellence badge): "
+                         "it shows the work was entered, not that it was singled out",
+                      "Don't present it as an award. Argue only a placement that was singled out (winner, finalist)."),
+    "student-only": (2, "a student-only competition or festival: a smaller pool than the open field, and it dates the record",
+                     "It can support the case, but pair it with recognition from the open field since graduating."),
 }
 # Outlets that publish Q&As the subject writes themself (the "Rising Stars" / "Meet ..." series).
 SELF_WRITTEN_OUTLETS = re.compile(
     r"\b(voyage[a-z]*|[a-z]*voyager|boldjourney|canvasrebel|shoutout[a-z]*|sdvoyager|socalvoyager)\.com", re.I)
 MONTHLY_WORDS = re.compile(r"\b(monthly|january|february|march|april|may|june|july|august|september|october|november|december)"
                            r"(?=[\s_-]*(20\d\d|edition|winners|awards|selection))", re.I)
+# Fairs and markets where artists rent a table, and the words exhibitor listings use.
+EXHIBITOR_WORDS = re.compile(r"art\s*book\s*fair|artbookfair|zine\s*(fest|fair)|comic\s*(con|fest)|craft\s*(fair|market)"
+                             r"|\b(exhibitor|vendor)\b|\b(table|booth|stand)\s+#?[a-z]{0,2}-?\d", re.I)
+# Not plain "excellence": Communication Arts' Award of Excellence is selective.
+PARTICIPATION_WORDS = re.compile(r"quarter[\s-]*final|semi[\s-]*final|draft\s*selection|excellence\s*badge|\bparticipa", re.I)
+STUDENT_WORDS = re.compile(r"\bstudent|\bstudents'|\bcollegiate|\bgraduate\s+(show|award)|\bthesis\s+(show|award)", re.I)
+RECOGNITION_TYPES = ("award", "nomination", "festival", "screening", "grant", "fellowship")
 
 
 def caveat(ev: dict) -> tuple[str, bool]:
@@ -130,6 +147,14 @@ def caveat(ev: dict) -> tuple[str, bool]:
         return "self-written", True
     if ev.get("type") in ("award", "festival", "screening", "nomination") and MONTHLY_WORDS.search(text.replace("/", " ")):
         return "monthly-awards", True
+    words = " ".join(str(ev.get(k) or "") for k in ("url", "source", "title", "result")).replace("/", " ").replace(".", " ")
+    if ev.get("type") in ("exhibition", "screening") and EXHIBITOR_WORDS.search(words):
+        return "exhibitor", True
+    if ev.get("type") in RECOGNITION_TYPES and PARTICIPATION_WORDS.search(
+            " ".join(str(ev.get(k) or "") for k in ("title", "result"))):
+        return "participation", True
+    if ev.get("type") in RECOGNITION_TYPES and STUDENT_WORDS.search(" ".join(str(ev.get(k) or "") for k in ("source", "title"))):
+        return "student-only", True
     return "", False
 
 
@@ -951,6 +976,9 @@ def cmd_assess(data: Data, args) -> None:
                   f"| {'event only' if event_only(ex) else linked(ex, data) or '**no**'} | {'yes' if caps else '**missing**'} | {', '.join(ex.criteria)} |")
 
     flags = []
+    if (data.profile.get("case") or {}).get("applicant_reviewed") is False:
+        flags.append("First read for someone else: the applicant has not reviewed this. Approved items were only checked on "
+                     "public pages. Go through them with the applicant, then set `case.applicant_reviewed: true`.")
     for proj in data.projects:
         mine = [x for x in exs if x.project is proj]
         if any(event_only(x) for x in mine) and not any(x.ev.get("type") in ("letter", "credit") or x.ev.get("quote") for x in mine):
@@ -978,7 +1006,7 @@ def cmd_assess(data: Data, args) -> None:
             how = "Looks like" if guessed else "Marked as"
             flags.append(f"{ex.ref}: {how} {CAVEATS[c][1]} (tier {ex.tier}). "
                          + ("Check it, then set `caveat` to confirm, or `tier` to override. " if guessed else "")
-                         + "Leave it out of the petition unless the attorney wants it.")
+                         + CAVEATS[c][2])
         elif t == "publication" or ex.tier == 4:
             flags.append(f"{ex.ref} is self-generated (tier 4): corroboration only.")
         if "major-award" in crit:
@@ -1414,24 +1442,96 @@ SITES = {
 }
 
 
+def plain(value) -> str:
+    """A name as people write it: "Example Studio (design studio, New York)" -> "Example Studio"."""
+    return re.sub(r"\s*\([^)]*\)", "", str(value or "")).strip()
+
+
+def employer_of(p: dict) -> str:
+    """The employer, when a `client-work` entry is named after a job ("Technical Artist, Example Studio") rather
+    than a work; else "". Nobody publishes that title, so research searches the employer instead.
+    A title with a quoted name in it (Example Studio "Undertow" Film) is a work."""
+    title, role = str(p.get("title") or ""), plain(p.get("role"))
+    employer = plain(p.get("client") or p.get("organization") or p.get("production_company"))
+    if p.get("kind") != "client-work" or not employer or re.search(r'["\u201c]', title):
+        return ""
+    named = [x for x in (employer, role) if x and re.search(rf"(?<!\w){re.escape(x)}(?!\w)", title, re.I)]
+    return employer if named else ""
+
+
+def employer_queries(name: str, p: dict, employer: str) -> list[str]:
+    """Find credits that name the applicant, then each client project, then the employer's reputation."""
+    q = [f'"{name}" "{employer}"',
+         f'"{employer}" credits OR "case study" OR "behind the scenes"']
+    for c in dict.fromkeys(plain(c) for c in p.get("collaborators") or []):
+        if c and c.lower() != employer.lower():
+            q += [f'"{employer}" "{c}"', f'"{name}" "{c}"']
+    q += [f'"{employer}" award OR winner OR finalist OR shortlist',
+          f'"{employer}" interview OR profile OR feature']
+    return q + [f'site:{site} "{employer}"' for site in SITES.get(p.get("discipline", ""), [])]
+
+
+def site_names(person: dict) -> list[str]:
+    """Names a person's own domain might use: each name they go by, plus each artist first name with their surname
+    (Mara Ellison, who signs work "MoPaper": maraellison, mopaper, moellison)."""
+    flat = lambda s: re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower())
+    legal = plain(person.get("name"))
+    surname = flat(legal.split()[-1]) if len(legal.split()) > 1 else ""
+    out = []
+    for n in [legal] + [plain(a) for a in person.get("aka") or []]:
+        out.append(flat(n))
+        words = re.findall(r"[A-Z]?[a-z]+|[A-Z]+(?![a-z])|[^\W\d_]+", n)
+        if surname and words:
+            out.append(flat(words[0]) + surname)
+    return [x for x in dict.fromkeys(out) if len(x) > 3]
+
+
+def find_sites(data: Data) -> list[str]:
+    """The first section of the research file: find every site and profile before searching projects."""
+    person, sources = data.profile.get("person") or {}, data.profile.get("sources") or {}
+    links = [str(u) for u in [person.get("website"), *(sources.get("links") or [])] if u]
+    hosts = list(dict.fromkeys(h for h in (re.sub(r"^(https?://)?(www\.)?", "", u).split("/")[0].lower() for u in links) if h))
+    shared = r"(^|\.)(instagram|linkedin|vimeo|youtube|behance|artstation|imdb|facebook|twitter|x|tiktok|therookies|linktr)\.(com|co|net|ee)$"
+    own = [h for h in hosts if not re.search(shared, h)]
+    known = {h.split(".")[0] for h in own}
+    names = [n for n in dict.fromkeys([person.get("name"), *(person.get("aka") or [])]) if n]
+    jobs = list(dict.fromkeys(plain(e.get("organization")) for e in data.profile.get("experience") or [] if e.get("organization")))
+    md = ["## First: find every site they have\n",
+          "People often have a second portfolio, and the professional work may be on it. Do this before the projects, and add "
+          "what you find to `sources.links` and new names to `person.aka` in profile.yaml, then run `o1 research` again.\n",
+          f"Already known: {', '.join(hosts) or 'none'}\n"]
+    md += [f'- `"{n}" portfolio OR website OR reel`' for n in names]
+    md += [f'- `"{n}" "{j}"`' for n in names for j in jobs[:4]]
+    md += [f"- `site:{h}` (pages the menu doesn't link to; also open {h}/sitemap.xml)" for h in own]
+    guesses = [f"{s}.{tld}" for s in site_names(person) for tld in ("com", "net") if f"{s}.{tld}" not in own]
+    if guesses:
+        md.append(f"- Open, in case one is theirs: {', '.join(guesses)}")
+    md += ["- The links on each profile: Instagram bio, LinkedIn contact info, Vimeo and Behance About pages",
+           "\nOther people share names. Count a site as theirs only when two facts match, such as school, employer, "
+           "project or a link from a profile you already trust. Note the ones that are someone else.\n"]
+    return md
+
+
 def cmd_research(data: Data, args) -> None:
     name = (data.profile.get("person") or {}).get("name", "")
     md = [f"# Press and award search queries: {name}\n",
-          "Run each query, open every promising result, and add real finds to the project file with `status: candidate`.\n"]
+          "Run each query, open every promising result, and add real finds to the project file with `status: candidate`. "
+          "Note any query you skipped or that was blocked: an empty or refused search is not proof that nothing exists.\n"]
+    md += find_sites(data)
     for p in data.projects:
         t = p.get("title", p["id"])
-        aka = [t] + list(p.get("aka") or [])
+        employer = employer_of(p)
+        aka = ([] if employer else [t]) + list(p.get("aka") or [])
         client = p.get("client", "")
-        q = []
+        q = employer_queries(name, p, employer) if employer else []
         for title in aka:
             q += [f'"{title}" {client}'.strip(),
                   f'"{title}" award OR winner OR finalist OR shortlist OR "honorable mention"',
                   f'"{title}" festival OR "official selection" OR screening',
                   f'"{name}" "{title}"']
-        for site in SITES.get(p.get("discipline", ""), []):
-            q.append(f'site:{site} "{t}"')
-        for coll in p.get("collaborators") or []:
-            q.append(f'"{t}" "{coll}"')
+        if not employer:
+            q += [f'site:{site} "{t}"' for site in SITES.get(p.get("discipline", ""), [])]
+            q += [f'"{t}" "{coll}"' for coll in p.get("collaborators") or []]
         known = [ev.get("source") for ev in p.get("evidence") or []]
         md.append(f"## {t} ({p.get('year', '')})\n")
         if known:

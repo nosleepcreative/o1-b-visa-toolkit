@@ -38,7 +38,8 @@ The plugin root is two levels above this file's directory. In it:
    filled in. Otherwise ask the intake questions in
    `docs/00-workflow.md` ("Before anything") in one message: their case
    (new, extension or RFE; field and title; attorney; a date to work back
-   from), what they have (CV or résumé, LinkedIn, website and other profiles,
+   from), what they have (CV or résumé, LinkedIn, every website and profile, old
+   ones too, other names they work under,
    anything already gathered, past petitions) and where things live (CV
    folder, project files, tracker, clients they can't name). Don't ask them
    one by one, and accept "I don't have that".

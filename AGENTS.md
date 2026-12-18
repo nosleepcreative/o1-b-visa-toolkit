@@ -20,7 +20,8 @@ files below and follow them.
    everything they share before asking more. If their CV folder already has a
    `profile.yaml` with `case:` and `sources:` filled in, skip the questions
    they have answered. If they have an RFE, start on the notice straight away:
-   the deadline comes first.
+   the deadline comes first. If they're asking about someone else's case, use
+   the shorter questions under "Checking a case for someone else" there.
 3. **Pick the skill for what they asked** and follow its `SKILL.md` step by
    step:
 
@@ -39,7 +40,8 @@ Not sure? Start with `o1-cv`: everything else is built from the CV folder.
 
 Their CV folder holds personal data. Put it outside this repo (default
 `~/CV`), never in a public repo or a shared drive. The `o1 setup` command
-refuses folders inside the toolkit.
+refuses folders inside the toolkit, except `my-demos/`, which git ignores and
+which is for the maintainer's private samples.
 
 ## Running the commands
 
@@ -53,7 +55,10 @@ PDF, they'll need to do themselves or in Claude Code.
 
 - Never invent an award, article, screening, date, quote or URL. Use only what
   they give you or what you can open and verify; say what is missing.
-- They approve every find before it counts as evidence.
+- They approve every find before it counts as evidence. The one exception is a
+  first read for someone else (`docs/00-workflow.md`), and it must say so.
+- "Nothing found" means the searches ran. Report any that were skipped,
+  blocked or empty.
 - Don't send anything to anyone on their behalf.
 - `examples/mara-ellison/` is fictional. Use it to show the format; never copy
   its facts.

@@ -7,6 +7,24 @@ Most applicants have more coverage than they know about: blog round-ups,
 festival programs, design annuals, client case studies, podcasts. Finding it
 is the slowest part of the portfolio. Do it per project, systematically.
 
+## Find every site first
+
+Many people have more than one portfolio, and the professional work may be on
+the one they forgot to mention. Missing it can turn a fair case into "not
+ready". `o1 research` starts its file with a section for this:
+
+- searches on every name in `person.aka`, not just the legal name;
+- domains built from those names, to open and check;
+- `site:` searches and the sitemap of each known site, for pages its menu
+  doesn't link to;
+- the links on each profile: Instagram bio, LinkedIn contact info, Vimeo.
+
+Add what you find to `sources.links`, then generate the queries again.
+
+**Check it's the same person.** Names are shared. Count a page as yours only
+when two facts match, such as school, employer, project, or a link from a
+profile you already trust.
+
 ## Generate the queries
 
 ```bash
@@ -17,6 +35,32 @@ This writes `out/exhibits/research-queries.md` with queries for each project: ex
 title plus client, award words (winner, finalist, shortlist), festival words
 (official selection, screening), your name plus the title, `site:` searches on
 discipline-specific outlets, and collaborator names.
+
+### Jobs and employers
+
+Some entries are a job, not a work: "Technical Artist, Example Studio". Nobody
+publishes that title, so searching for it finds nothing. When an entry has
+`kind: client-work` and its title contains the `client` or your `role`, the
+queries search the employer instead: your name plus the employer, the employer
+plus each name in `collaborators`, your name plus each of those names, and the
+employer's awards and press (its reputation matters for (B)(3)).
+
+- List the employer's clients and productions you worked on in `collaborators`.
+- Put the published names of the works in `aka`; each gets the usual title queries.
+- Once you know a production's real title, give it its own project file.
+- A title with the work's name in quotes (`Example Studio "Undertow" Film`)
+  counts as a work and is searched by title.
+
+Studios often credit the client and not the staff. When nothing public names
+you on an employer's project:
+
+- Log your own site or LinkedIn as a `credit` with `tier: 4`. It records the
+  claim; it doesn't prove it.
+- Log press about the production as `about: event`. It shows the project's
+  reputation, not your part in it.
+- Plan a letter from the employer that names each project, your role and why
+  it mattered. Until it comes in, the assessment says **Hold** for (B)(1) and
+  (B)(3), not Drop: the work is real and the proof is obtainable.
 
 ## Run them
 
@@ -31,6 +75,18 @@ Also search places search engines index poorly:
 - Your clients' and studio's own case studies, press releases and LinkedIn posts
 - Podcasts and YouTube talks that mention the work (cite the timestamp)
 - Non-English press (it counts; it must be translated for filing)
+
+When a page or search doesn't work:
+
+- **The page won't load as plain text** (Instagram, sites built in
+  JavaScript): open it in a real browser.
+- **It needs a sign-in** (LinkedIn): ask for a PDF export or a paste.
+- **The search tool declines a person's name, or returns nothing at all:**
+  search by project, client, employer or artist name instead, and give the
+  applicant the name searches to run themselves.
+- **Keep a list of searches that were skipped, blocked or empty.** "No press
+  found" is only true if the searches ran. Otherwise write "not fully
+  searched", and don't drop a criterion because of it.
 
 ## Judge what you find
 

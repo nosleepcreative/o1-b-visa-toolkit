@@ -98,12 +98,24 @@ show your role. Set `about: event` on it, and get a letter that says what you di
   | `monthly-awards` | a festival that names winners every month | 3 |
   | `self-written` | an invited Q&A series where you wrote the answers (VoyageLA, Bold Journey, Canvas Rebel, Shoutout) | 4 |
   | `pay-to-feature` | a feature you or your studio paid for | 4 |
+  | `exhibitor` | a table, booth or stand you had at an art book fair, zine fest or market: participation, not selection or a lead role | 3 |
+  | `participation` | a tier many entrants get: quarter- or semi-finalist, draft selection, an "excellence" badge | 3 |
+  | `student-only` | a competition or festival open only to students | 2 |
 
-  The worksheet guesses `self-written` from known Q&A sites and
-  `monthly-awards` from a month in the name or link, and asks you to confirm.
+  An `exhibitor` table can still corroborate your practice, and a
+  `student-only` award can still support a criterion; the other caveats
+  usually mean leaving the item out.
+
+  The worksheet guesses `self-written` from known Q&A sites,
+  `monthly-awards` from a month in the name or link, `exhibitor` from fair
+  and booth words, `participation` from tier names like "quarter-finalist",
+  and `student-only` from "student" in the source or title, and asks you to
+  confirm. A guess lowers the tier until you confirm it, correct it, or set `tier`.
   It can't spot a paid-entry festival from its link: check its FilmFreeway
   page for monthly deadlines, awards without screenings, dozens of categories
-  or laurels for sale.
+  or laurels for sale. If that page is gone, use the festival's own rules and
+  past winners pages or an archived copy. If you still can't tell, say so in
+  `note` and don't lead with it.
 
 Rating scale and readiness levels adapted from `case-strength-assessor` in
 [claude_immigration_attorney](https://github.com/juntoku9/claude_immigration_attorney)

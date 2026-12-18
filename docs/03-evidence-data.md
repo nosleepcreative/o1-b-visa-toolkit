@@ -66,8 +66,8 @@ A worked example lives in
 
 | Field | Content |
 |---|---|
-| `person` | `name`, `title`, `location`, `email`, `website`, `phone` |
-| `case` | `type` (new, extension, rfe), `attorney`, `petitioner`, `deadline`, `limits[]` (what you can't name or show) |
+| `person` | `name`, `aka[]` (every other name you work under; used to find your sites and press), `title`, `location`, `email`, `website`, `phone` |
+| `case` | `type` (new, extension, rfe), `attorney`, `petitioner`, `deadline`, `limits[]` (what you can't name or show), `applicant_reviewed` (`false` when someone else asked for the check; [00](00-workflow.md#checking-a-case-for-someone-else)) |
 | `sources` | what you already have: `cv`, `linkedin`, `links[]`, `other[]` |
 | `folders` | where your own things are: `petitions[]` (folders never searched), `work`, `tracker` |
 | `education[]` | `degree`, `field`, `institution`, `location`, `year` |
@@ -102,7 +102,7 @@ A worked example lives in
 | `record`, `work_folder` | the project in your own tracker, and where its files live; for you and Claude, never printed |
 | `stills[]` | images of the work; by default, files named `<id>-01.jpg`, `<id>-02.jpg` and so on, in `evidence/stills/` or any section (see `o1 stills`) |
 | `stills_caption` | heading on the stills page; default "Selected stills" |
-| `collaborators[]` | studios, directors, networks; used by research |
+| `collaborators[]` | studios, directors, networks; used by research. For a job entry, the employer's clients you worked for ([04](04-press-research.md#jobs-and-employers)) |
 | `commission` | `true` to list under Commissions |
 | `order` | portfolio order; put the strongest project first |
 | `description` | two or three sentences for the cover page (for an award: what the award is and how selective) |
@@ -131,7 +131,7 @@ A worked example lives in
 | `about` | set `event` when the page covers the event or client and never mentions you or your work; it then counts only toward the event's reputation, never as press about you or proof of your role |
 | `note` | a sourced fact for the caption, e.g. number of entries |
 | `criteria[]` | override the default criteria ([02](02-o1b-criteria.md)) |
-| `caveat` | evidence that only looks independent: `paid-entry`, `monthly-awards`, `self-written` or `pay-to-feature`; lowers the default tier ([08](08-assessment.md#common-mistakes-the-check-catches)) |
+| `caveat` | evidence that only looks independent: `paid-entry`, `monthly-awards`, `self-written`, `pay-to-feature`, `exhibitor`, `participation` or `student-only`; lowers the default tier ([08](08-assessment.md#common-mistakes-the-check-catches)) |
 | `tier` | override the default strength tier, 1–4 |
 | `status` | `approved` (default), `candidate` (found by research, not yet confirmed) or `rejected` |
 | `found_via` | the search query that found a candidate |

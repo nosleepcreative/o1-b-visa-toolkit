@@ -70,7 +70,8 @@ files below and follow them.
    everything they share before asking more. If their CV folder already has a
    `profile.yaml` with `case:` and `sources:` filled in, skip the questions
    they have answered. If they have an RFE, start on the notice straight away:
-   the deadline comes first.
+   the deadline comes first. If they're asking about someone else's case, use
+   the shorter questions under "Checking a case for someone else" there.
 3. **Pick the skill for what they asked** and follow its `SKILL.md` step by
    step:
 
@@ -89,7 +90,8 @@ Not sure? Start with `o1-cv`: everything else is built from the CV folder.
 
 Their CV folder holds personal data. Put it outside this repo (default
 `~/CV`), never in a public repo or a shared drive. The `o1 setup` command
-refuses folders inside the toolkit.
+refuses folders inside the toolkit, except `my-demos/`, which git ignores and
+which is for the maintainer's private samples.
 
 ## Running the commands
 
@@ -103,7 +105,10 @@ PDF, they'll need to do themselves or in Claude Code.
 
 - Never invent an award, article, screening, date, quote or URL. Use only what
   they give you or what you can open and verify; say what is missing.
-- They approve every find before it counts as evidence.
+- They approve every find before it counts as evidence. The one exception is a
+  first read for someone else (`docs/00-workflow.md`), and it must say so.
+- "Nothing found" means the searches ran. Report any that were skipped,
+  blocked or empty.
 - Don't send anything to anyone on their behalf.
 - `examples/mara-ellison/` is fictional. Use it to show the format; never copy
   its facts.
@@ -149,8 +154,9 @@ answer to any of them.
 
 5. A CV or résumé, however old: a file, or a Google Doc link.
 6. Your LinkedIn profile.
-7. Your website or portfolio, and other pages that show your work: Vimeo,
-   IMDb, Behance, ArtStation, Instagram.
+7. Every website or portfolio you have, old ones too, and other pages that
+   show your work: Vimeo, IMDb, Behance, ArtStation, Instagram. Which other
+   names do you work under?
 8. Anything already gathered: a press list, award certificates, a press kit,
    or a past petition (its portfolio often has screenshots of pages that are
    now gone).
@@ -166,6 +172,29 @@ answer to any of them.
 Claude reads everything you share before asking anything else, then lists
 what it found and what is still missing. It doesn't ask for passport, visa or
 case numbers at this stage; the attorney collects those.
+
+### Checking a case for someone else
+
+If the person asking isn't the applicant (a friend, an employer, an
+attorney), most of those questions will come back "I don't know". Ask these
+four instead, in one message:
+
+1. What is your connection to them, and do they know you're checking?
+2. Which links do you have: LinkedIn (a PDF export is best), every website,
+   and any other names they work under?
+3. Is it a new petition, an extension or an RFE, if you know?
+4. Who could write them a letter, such as an employer or client?
+
+Then set `case.applicant_reviewed: false` in `profile.yaml`. It works like this:
+
+- Use public, professional pages only. Don't look for their immigration
+  status, home address, family or pay.
+- The applicant isn't there to approve finds, so Claude may set `approved` on
+  an item when it has opened the page, recorded the `quote`, and confirmed it
+  is the same person. Anything else stays `candidate`.
+- The result is a first read, and the report says so at the top. Before
+  anything goes to an attorney, the applicant goes through every item, and
+  `applicant_reviewed` becomes `true`.
 
 ## The five things an attorney will ask for
 
@@ -524,8 +553,8 @@ A worked example lives in
 
 | Field | Content |
 |---|---|
-| `person` | `name`, `title`, `location`, `email`, `website`, `phone` |
-| `case` | `type` (new, extension, rfe), `attorney`, `petitioner`, `deadline`, `limits[]` (what you can't name or show) |
+| `person` | `name`, `aka[]` (every other name you work under; used to find your sites and press), `title`, `location`, `email`, `website`, `phone` |
+| `case` | `type` (new, extension, rfe), `attorney`, `petitioner`, `deadline`, `limits[]` (what you can't name or show), `applicant_reviewed` (`false` when someone else asked for the check; [00](00-workflow.md#checking-a-case-for-someone-else)) |
 | `sources` | what you already have: `cv`, `linkedin`, `links[]`, `other[]` |
 | `folders` | where your own things are: `petitions[]` (folders never searched), `work`, `tracker` |
 | `education[]` | `degree`, `field`, `institution`, `location`, `year` |
@@ -560,7 +589,7 @@ A worked example lives in
 | `record`, `work_folder` | the project in your own tracker, and where its files live; for you and Claude, never printed |
 | `stills[]` | images of the work; by default, files named `<id>-01.jpg`, `<id>-02.jpg` and so on, in `evidence/stills/` or any section (see `o1 stills`) |
 | `stills_caption` | heading on the stills page; default "Selected stills" |
-| `collaborators[]` | studios, directors, networks; used by research |
+| `collaborators[]` | studios, directors, networks; used by research. For a job entry, the employer's clients you worked for ([04](04-press-research.md#jobs-and-employers)) |
 | `commission` | `true` to list under Commissions |
 | `order` | portfolio order; put the strongest project first |
 | `description` | two or three sentences for the cover page (for an award: what the award is and how selective) |
@@ -589,7 +618,7 @@ A worked example lives in
 | `about` | set `event` when the page covers the event or client and never mentions you or your work; it then counts only toward the event's reputation, never as press about you or proof of your role |
 | `note` | a sourced fact for the caption, e.g. number of entries |
 | `criteria[]` | override the default criteria ([02](02-o1b-criteria.md)) |
-| `caveat` | evidence that only looks independent: `paid-entry`, `monthly-awards`, `self-written` or `pay-to-feature`; lowers the default tier ([08](08-assessment.md#common-mistakes-the-check-catches)) |
+| `caveat` | evidence that only looks independent: `paid-entry`, `monthly-awards`, `self-written`, `pay-to-feature`, `exhibitor`, `participation` or `student-only`; lowers the default tier ([08](08-assessment.md#common-mistakes-the-check-catches)) |
 | `tier` | override the default strength tier, 1–4 |
 | `status` | `approved` (default), `candidate` (found by research, not yet confirmed) or `rejected` |
 | `found_via` | the search query that found a candidate |
@@ -611,6 +640,24 @@ Most applicants have more coverage than they know about: blog round-ups,
 festival programs, design annuals, client case studies, podcasts. Finding it
 is the slowest part of the portfolio. Do it per project, systematically.
 
+## Find every site first
+
+Many people have more than one portfolio, and the professional work may be on
+the one they forgot to mention. Missing it can turn a fair case into "not
+ready". `o1 research` starts its file with a section for this:
+
+- searches on every name in `person.aka`, not just the legal name;
+- domains built from those names, to open and check;
+- `site:` searches and the sitemap of each known site, for pages its menu
+  doesn't link to;
+- the links on each profile: Instagram bio, LinkedIn contact info, Vimeo.
+
+Add what you find to `sources.links`, then generate the queries again.
+
+**Check it's the same person.** Names are shared. Count a page as yours only
+when two facts match, such as school, employer, project, or a link from a
+profile you already trust.
+
 ## Generate the queries
 
 ```bash
@@ -621,6 +668,32 @@ This writes `out/exhibits/research-queries.md` with queries for each project: ex
 title plus client, award words (winner, finalist, shortlist), festival words
 (official selection, screening), your name plus the title, `site:` searches on
 discipline-specific outlets, and collaborator names.
+
+### Jobs and employers
+
+Some entries are a job, not a work: "Technical Artist, Example Studio". Nobody
+publishes that title, so searching for it finds nothing. When an entry has
+`kind: client-work` and its title contains the `client` or your `role`, the
+queries search the employer instead: your name plus the employer, the employer
+plus each name in `collaborators`, your name plus each of those names, and the
+employer's awards and press (its reputation matters for (B)(3)).
+
+- List the employer's clients and productions you worked on in `collaborators`.
+- Put the published names of the works in `aka`; each gets the usual title queries.
+- Once you know a production's real title, give it its own project file.
+- A title with the work's name in quotes (`Example Studio "Undertow" Film`)
+  counts as a work and is searched by title.
+
+Studios often credit the client and not the staff. When nothing public names
+you on an employer's project:
+
+- Log your own site or LinkedIn as a `credit` with `tier: 4`. It records the
+  claim; it doesn't prove it.
+- Log press about the production as `about: event`. It shows the project's
+  reputation, not your part in it.
+- Plan a letter from the employer that names each project, your role and why
+  it mattered. Until it comes in, the assessment says **Hold** for (B)(1) and
+  (B)(3), not Drop: the work is real and the proof is obtainable.
 
 ## Run them
 
@@ -635,6 +708,18 @@ Also search places search engines index poorly:
 - Your clients' and studio's own case studies, press releases and LinkedIn posts
 - Podcasts and YouTube talks that mention the work (cite the timestamp)
 - Non-English press (it counts; it must be translated for filing)
+
+When a page or search doesn't work:
+
+- **The page won't load as plain text** (Instagram, sites built in
+  JavaScript): open it in a real browser.
+- **It needs a sign-in** (LinkedIn): ask for a PDF export or a paste.
+- **The search tool declines a person's name, or returns nothing at all:**
+  search by project, client, employer or artist name instead, and give the
+  applicant the name searches to run themselves.
+- **Keep a list of searches that were skipped, blocked or empty.** "No press
+  found" is only true if the searches ran. Otherwise write "not fully
+  searched", and don't drop a criterion because of it.
 
 ## Judge what you find
 
@@ -1108,12 +1193,24 @@ show your role. Set `about: event` on it, and get a letter that says what you di
   | `monthly-awards` | a festival that names winners every month | 3 |
   | `self-written` | an invited Q&A series where you wrote the answers (VoyageLA, Bold Journey, Canvas Rebel, Shoutout) | 4 |
   | `pay-to-feature` | a feature you or your studio paid for | 4 |
+  | `exhibitor` | a table, booth or stand you had at an art book fair, zine fest or market: participation, not selection or a lead role | 3 |
+  | `participation` | a tier many entrants get: quarter- or semi-finalist, draft selection, an "excellence" badge | 3 |
+  | `student-only` | a competition or festival open only to students | 2 |
 
-  The worksheet guesses `self-written` from known Q&A sites and
-  `monthly-awards` from a month in the name or link, and asks you to confirm.
+  An `exhibitor` table can still corroborate your practice, and a
+  `student-only` award can still support a criterion; the other caveats
+  usually mean leaving the item out.
+
+  The worksheet guesses `self-written` from known Q&A sites,
+  `monthly-awards` from a month in the name or link, `exhibitor` from fair
+  and booth words, `participation` from tier names like "quarter-finalist",
+  and `student-only` from "student" in the source or title, and asks you to
+  confirm. A guess lowers the tier until you confirm it, correct it, or set `tier`.
   It can't spot a paid-entry festival from its link: check its FilmFreeway
   page for monthly deadlines, awards without screenings, dozens of categories
-  or laurels for sale.
+  or laurels for sale. If that page is gone, use the festival's own rules and
+  past winners pages or an archived copy. If you still can't tell, say so in
+  `note` and don't lead with it.
 
 Rating scale and readiness levels adapted from `case-strength-assessor` in
 [claude_immigration_attorney](https://github.com/juntoku9/claude_immigration_attorney)
@@ -1940,16 +2037,22 @@ Read `docs/02-o1b-criteria.md` and `docs/08-assessment.md`. Pick a route:
   screenshots ("assess her case", "is he eligible", "just the data"). Don't
   write a report straight from web searches; it will miss work and need
   rewriting. Do it in this order, all in the CV folder:
-  1. The intake, then the CV folder (o1-cv steps 1 to 5). Read every site
-     and profile they list: people often have more than one portfolio site,
-     and the professional work may be on the second.
-  2. Research every project, not just the person's name: run
-     `o1 research` and o1-portfolio Phase 1. Look for the client, studio or
+  1. The intake, then the CV folder (o1-cv steps 1 to 5). If the person
+     asking isn't the applicant, use "Checking a case for someone else" in
+     `docs/00-workflow.md`: shorter questions, and rules for what you may
+     approve.
+  2. Find every site before judging anything: run `o1 research` and work
+     through its first section ("find every site they have"). The
+     professional work may be on a portfolio nobody mentioned. Add what you
+     find to `sources.links` and `person.aka`.
+  3. Research every project, not just the person's name: run
+     `o1 research` again and o1-portfolio Phase 1. Look for the client, studio or
      production credited for each project, and for press that names the
      person.
-  3. Set `caveat` on every award, festival and interview you log (step 2
+  4. Set `caveat` on every award, festival and interview you log (step 2
      below), then run the steps here, skipping captures. Say in the report
-     that nothing has been captured yet.
+     that nothing has been captured yet, and which searches were skipped,
+     blocked or empty.
 
 ## Steps
 
@@ -1962,10 +2065,15 @@ Read `docs/02-o1b-criteria.md` and `docs/08-assessment.md`. Pick a route:
    (an awards festival or competition where the fee buys the laurel),
    `monthly-awards` (winners every month), `self-written` (an invited Q&A
    series where they wrote the answers: VoyageLA, Bold Journey, Canvas Rebel,
-   Shoutout) or `pay-to-feature`. The worksheet guesses some of these from
+   Shoutout), `pay-to-feature`, `exhibitor` (their own table or booth at an
+   art book fair, zine fest or market: never a lead role under (B)(1)),
+   `participation` (a tier many entrants get: quarter- or semi-finalist,
+   draft selection, an "excellence" badge) or `student-only` (a competition
+   open only to students). The worksheet guesses some of these from
    the link ("Looks like ..."); confirm or correct each guess. For a festival,
    check its FilmFreeway page: monthly deadlines, awards with no screenings,
-   dozens of categories or laurels for sale mean `paid-entry`. A juried
+   dozens of categories or laurels for sale mean `paid-entry`. If that page is
+   gone, use the festival's own rules and winners pages or an archived copy. A juried
    festival with screenings, a known programme and a selection rate is not.
    Then, for every exhibit a STRONG or MODERATE rating rests on, open the
    capture in `evidence/` (in a quick check, open the page itself). Confirm it is the
@@ -1997,6 +2105,9 @@ Read `docs/02-o1b-criteria.md` and `docs/08-assessment.md`. Pick a route:
    weaker too. Say which exhibits to leave out entirely, not just which
    criterion. Evidence from a dropped criterion can still support another
    one (a festival selection under (B)(1), for example).
+   Two cases are **Hold**, not Drop: work for an employer who hasn't
+   credited them publicly (an employer letter would prove it), and a
+   criterion whose searches were blocked or never run.
 5. **Decide readiness.** DRAFTING VIABLE: at least three (B) criteria at
    MODERATE or better, two of them STRONG (or a major award). DRAFTING RISKY:
    three on paper, several thin. NOT READY: fewer than three.
@@ -2015,7 +2126,8 @@ Read `docs/02-o1b-criteria.md` and `docs/08-assessment.md`. Pick a route:
       projects, capture, or hand-off to the attorney).
 7. **Feed the gaps back.** Offer to run o1-portfolio research on the to-do
    items, skipping those for dropped criteria. Do not add evidence yourself
-   without the applicant's approval.
+   without the applicant's approval, except as "Checking a case for someone
+   else" allows.
 
 ## Rules
 
@@ -2066,7 +2178,8 @@ The plugin root is two levels above this file's directory. In it:
    filled in. Otherwise ask the intake questions in
    `docs/00-workflow.md` ("Before anything") in one message: their case
    (new, extension or RFE; field and title; attorney; a date to work back
-   from), what they have (CV or résumé, LinkedIn, website and other profiles,
+   from), what they have (CV or résumé, LinkedIn, every website and profile, old
+   ones too, other names they work under,
    anything already gathered, past petitions) and where things live (CV
    folder, project files, tracker, clients they can't name). Don't ask them
    one by one, and accept "I don't have that".
@@ -2290,15 +2403,23 @@ the answers there. Don't ask again for anything already recorded.
 ## Phase 1: research
 
 1. `uv run <root>/scripts/o1.py research <data>` writes `out/exhibits/research-queries.md`.
+   Work through its first section before the projects: it finds sites and
+   names the applicant didn't mention. Add them to `sources.links` and
+   `person.aka`, then run the command again.
 2. For each project, run its queries with web search. Open promising results
    and read the page. Also try the places listed in the research doc (festival
    programs, annuals, client case studies, podcasts, non-English press).
+   A job entry ("Technical Artist, Example Studio") needs `kind: client-work`,
+   with the clients they worked for in `collaborators`, to get employer queries.
 3. Record each real find in the project file as an evidence item with
    `status: candidate`, `found_via`, and a `quote`: the exact sentence on the
    page that names the applicant or the work. For an award or festival, add a
    `note` with a sourced fact (entries, countries) when you find one. Set
    `caveat` on paid-entry or monthly awards festivals, invited Q&As they
-   wrote themselves and paid features (docs/08).
+   wrote themselves, paid features, fair tables or booths, entry-level tiers
+   (quarter-finalist, badges) and student-only contests (docs/08).
+   Keep a list of searches that were skipped, blocked or came back empty, and
+   report it: those are not "nothing found" (docs/04).
 4. Skip anything already logged, or marked `rejected`.
    For a big event or launch, most coverage names the event and not the applicant.
    Log two to four of the best as `about: event` with `criteria:
@@ -2307,7 +2428,8 @@ the answers there. Don't ask again for anything already recorded.
    offboarding email allows them to name and show.
 5. Show the applicant a table of candidates and ask which to approve. Set
    `status: approved` or `rejected` accordingly. Do not approve on their
-   behalf.
+   behalf, except as "Checking a case for someone else" in
+   `docs/00-workflow.md` allows.
 
 6. **Prove each outlet's reach.** For every outlet with approved coverage, find
    its circulation, readership or traffic (media kit, audit, About page,

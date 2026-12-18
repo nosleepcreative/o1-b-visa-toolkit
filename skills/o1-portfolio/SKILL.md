@@ -32,15 +32,23 @@ the answers there. Don't ask again for anything already recorded.
 ## Phase 1: research
 
 1. `uv run <root>/scripts/o1.py research <data>` writes `out/exhibits/research-queries.md`.
+   Work through its first section before the projects: it finds sites and
+   names the applicant didn't mention. Add them to `sources.links` and
+   `person.aka`, then run the command again.
 2. For each project, run its queries with web search. Open promising results
    and read the page. Also try the places listed in the research doc (festival
    programs, annuals, client case studies, podcasts, non-English press).
+   A job entry ("Technical Artist, Example Studio") needs `kind: client-work`,
+   with the clients they worked for in `collaborators`, to get employer queries.
 3. Record each real find in the project file as an evidence item with
    `status: candidate`, `found_via`, and a `quote`: the exact sentence on the
    page that names the applicant or the work. For an award or festival, add a
    `note` with a sourced fact (entries, countries) when you find one. Set
    `caveat` on paid-entry or monthly awards festivals, invited Q&As they
-   wrote themselves and paid features (docs/08).
+   wrote themselves, paid features, fair tables or booths, entry-level tiers
+   (quarter-finalist, badges) and student-only contests (docs/08).
+   Keep a list of searches that were skipped, blocked or came back empty, and
+   report it: those are not "nothing found" (docs/04).
 4. Skip anything already logged, or marked `rejected`.
    For a big event or launch, most coverage names the event and not the applicant.
    Log two to four of the best as `about: event` with `criteria:
@@ -49,7 +57,8 @@ the answers there. Don't ask again for anything already recorded.
    offboarding email allows them to name and show.
 5. Show the applicant a table of candidates and ask which to approve. Set
    `status: approved` or `rejected` accordingly. Do not approve on their
-   behalf.
+   behalf, except as "Checking a case for someone else" in
+   `docs/00-workflow.md` allows.
 
 6. **Prove each outlet's reach.** For every outlet with approved coverage, find
    its circulation, readership or traffic (media kit, audit, About page,
