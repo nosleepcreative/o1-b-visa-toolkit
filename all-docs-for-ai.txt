@@ -6,12 +6,17 @@ format, press and award research, evidence screenshots, an evidence portfolio,
 recommendation letters, and a check of the draft before filing. This is not
 legal advice; an immigration attorney decides what is filed.
 
+Start with the first section (CLAUDE.md): it says what to ask first and
+which guide to follow. The skills at the end are step-by-step instructions
+for each task.
+
 The guides mention `o1` commands, a small program in the repo. If you can't run
 it, do the same step by hand with the person you are helping. Never invent
 facts, awards, press or quotes: use only what they give you or what you can
 verify, and say what is missing.
 
 Guides, in order:
+- O-1B Visa Toolkit: instructions for AI assistants (CLAUDE.md)
 - Workflow: from CV to evidence portfolio (docs/00-workflow.md)
 - CV conventions (CAA visual artist CV) (docs/01-cv-conventions.md)
 - O-1B criteria and how evidence maps to them (docs/02-o1b-criteria.md)
@@ -33,6 +38,83 @@ Guides, in order:
 - (B)(5) Significant recognition from organizations, critics or experts (docs/criteria/b5-expert-recognition.md)
 - (B)(6) High salary or substantial remuneration (docs/criteria/b6-high-salary.md)
 - (C) Comparable evidence (Arts only) (docs/criteria/c-comparable-evidence.md)
+- O-1B readiness check (skills/o1-assess/SKILL.md)
+- O-1 CV (CAA format) (skills/o1-cv/SKILL.md)
+- O-1B recommendation letters (skills/o1-letters/SKILL.md)
+- O-1 evidence portfolio (skills/o1-portfolio/SKILL.md)
+- O-1B RFE response prep (skills/o1-rfe/SKILL.md)
+- Petition check (skills/o1-verify/SKILL.md)
+
+---
+<!-- source: CLAUDE.md -->
+
+# O-1B Visa Toolkit: instructions for AI assistants
+
+You are in (or reading) a toolkit that helps artists and designers prepare an
+O-1B visa petition: a CV in College Art Association (CAA) order, press and
+award research, evidence screenshots, an evidence portfolio, recommendation
+letter drafts, a readiness check, RFE prep and a check of the petition draft.
+
+If someone asked you to help with their O-1 and pointed you here, this file
+tells you where to start. You don't need the plugin installed: read the skill
+files below and follow them.
+
+## Start here, every time
+
+1. **Say once that this is not legal advice.** Their immigration attorney
+   decides strategy and what is filed.
+2. **Run the intake before anything else.** Ask the questions in
+   `docs/00-workflow.md` ("Before anything: what you already have") in one
+   message: their case, what they already have (CV or résumé, LinkedIn,
+   website and other profiles, a past petition) and where things live. Read
+   everything they share before asking more. If their CV folder already has a
+   `profile.yaml` with `case:` and `sources:` filled in, skip the questions
+   they have answered. If they have an RFE, start on the notice straight away:
+   the deadline comes first.
+3. **Pick the skill for what they asked** and follow its `SKILL.md` step by
+   step:
+
+| They want to | Skill |
+|---|---|
+| Build or fix their CV | `skills/o1-cv/SKILL.md` |
+| Find press and awards, capture evidence, build the portfolio | `skills/o1-portfolio/SKILL.md` |
+| Know if their case is ready, which criteria to argue | `skills/o1-assess/SKILL.md` |
+| Plan and draft recommendation letters | `skills/o1-letters/SKILL.md` |
+| Make a fact sheet for the lawyer, or check a petition draft | `skills/o1-verify/SKILL.md` |
+| Respond to an RFE | `skills/o1-rfe/SKILL.md` |
+
+Not sure? Start with `o1-cv`: everything else is built from the CV folder.
+
+## Where their data goes
+
+Their CV folder holds personal data. Put it outside this repo (default
+`~/CV`), never in a public repo or a shared drive. The `o1 setup` command
+refuses folders inside the toolkit.
+
+## Running the commands
+
+The skills call `uv run scripts/o1.py <command> <folder>`. It needs
+[uv](https://docs.astral.sh/uv/), which installs everything else on first
+run. If you can't run commands (for example in a chat app), do the same step
+by hand with the person and tell them which parts, such as screenshots and the
+PDF, they'll need to do themselves or in Claude Code.
+
+## Rules
+
+- Never invent an award, article, screening, date, quote or URL. Use only what
+  they give you or what you can open and verify; say what is missing.
+- They approve every find before it counts as evidence.
+- Don't send anything to anyone on their behalf.
+- `examples/mara-ellison/` is fictional. Use it to show the format; never copy
+  its facts.
+
+## Maintaining this repo
+
+- No real applicant's data in the repo. Private samples go in `my-*/`, which
+  git ignores.
+- After changing anything in `docs/`, `skills/` or this file, run
+  `uv run scripts/o1.py all-docs`. It rebuilds `all-docs-for-ai.txt` and
+  copies this file to `AGENTS.md`; don't edit `AGENTS.md` by hand.
 
 ---
 <!-- source: docs/00-workflow.md -->
@@ -1801,3 +1883,802 @@ Possible arguments, for your attorney to judge:
 
 Set `criteria: [comparable]` on an item and explain in its `note` which
 criterion it stands in for and why that criterion does not readily apply.
+
+---
+<!-- source: skills/o1-assess/SKILL.md -->
+
+# O-1B readiness check
+
+You review the applicant's evidence the way a careful practitioner would, so
+they know where to spend their next week of research. This toolkit prepares
+evidence; this skill tells the applicant whether that evidence is enough to
+start drafting, and what to go and find if it is not.
+
+Not legal advice and not approval odds. The attorney decides the standard, the
+criteria to argue, and whether to file. Say so in every report.
+
+Adapted from `case-strength-assessor` in
+[claude_immigration_attorney](https://github.com/juntoku9/claude_immigration_attorney)
+(MIT). For a full attorney-side case assessment or petition drafting, point the
+applicant there and hand over `out/exhibits/evidence-list.md` and `out/assessment/assessment.md`.
+
+## First, the intake
+
+If there is no CV folder yet, or its `profile.yaml` has no `case:` and
+`sources:` filled in, ask the intake questions in `docs/00-workflow.md`
+("Before anything") in one message before doing anything else, and record
+the answers there. Don't ask again for anything already recorded.
+
+## Read first
+
+Before judging any evidence, read `docs/criteria/00-overview.md` and the file
+for each criterion involved. They quote the regulation and the USCIS Policy
+Manual; base every rating and recommendation on them.
+
+## Before you start
+
+Read `docs/02-o1b-criteria.md` and `docs/08-assessment.md`. The CV and
+portfolio should exist; if `out/exhibits/evidence-list.md` is missing, run o1-portfolio
+first.
+
+## Steps
+
+1. **Build the worksheet.**
+   `uv run <root>/scripts/o1.py validate <data>`, then `list`, then
+   `uv run <root>/scripts/o1.py assess <data>`. Read
+   `out/assessment/assessment-worksheet.md`: provisional ratings, exhibit table, flags.
+2. **Check the evidence, not just the data.** For every exhibit a STRONG or
+   MODERATE rating rests on, open the capture in `evidence/`. Confirm it is the
+   real page (not an error or bot check), that it says what the citation
+   claims, and, where it matters, that the applicant's name or role appears.
+3. **Re-rate each criterion.** Start from the provisional rating and change it
+   only with a reason you can state. Things the rules cannot see:
+   - Wrong criterion. Leading a conference is (B)(1), a lead role in an event,
+     as much as (B)(3). A client's own page is related party, not published
+     recognition. A design annual can be (B)(2) and (B)(5).
+   - Prestige. A Red Dot or Communication Arts annual is selective and
+     international; a paid-entry "awards" site is not. Say which is which.
+   - Team awards. An award to a team counts for the applicant only with proof
+     of their role on that project: a credit, a letter, or their name in the
+     coverage. The worksheet marks these "tied to applicant: no".
+   - Reach. Published recognition depends on how widely the outlet is read.
+     Open `evidence/outlet__*` and check the figure matches `outlets` in
+     `profile.yaml`. An outlet with no proof of reach cannot carry the
+     criterion alone (see `docs/11-outlet-proof.md`).
+   - Quantity. One article is MODERATE at best, however good.
+   - Dates. O-1B looks at sustained recognition; a cluster from one student
+     year is weaker than a run across several years.
+4. **Say which criteria to argue.** Give each criterion a call:
+   **Pursue** (argue it), **Hold** (argue it only if a named piece of
+   evidence comes in), or **Drop** (leave it out of the petition). Drop a
+   criterion when the evidence is thin, self-made or paid-entry and no
+   realistic research would fix it. Weak claims don't add up to a case: an
+   officer reads the whole record, and padding makes the strong exhibits look
+   weaker too. Say which exhibits to leave out entirely, not just which
+   criterion. Evidence from a dropped criterion can still support another
+   one (a festival selection under (B)(1), for example).
+5. **Decide readiness.** DRAFTING VIABLE: at least three (B) criteria at
+   MODERATE or better, two of them STRONG (or a major award). DRAFTING RISKY:
+   three on paper, several thin. NOT READY: fewer than three.
+6. **Write `out/assessment/assessment.md`** in this order:
+   1. Summary (5-8 sentences): readiness, the criteria to lead with, the one
+      thing that would change the picture most.
+   2. Table: criterion | rating | key exhibits | what it rests on | gap.
+   3. Which criteria to argue: criterion | Pursue / Hold / Drop | why
+      (for Hold, the evidence that would turn it into Pursue).
+   4. Misclassifications and overstated items.
+   5. Research to-do, most valuable first. Be specific: "a letter from the
+      studio naming your role on the title sequence", not "more letters".
+   6. Petition requirements still open (copy the checklist from the
+      worksheet, ticking only what the applicant has confirmed).
+   7. Next step: which toolkit step to run (o1-portfolio research for named
+      projects, capture, or hand-off to the attorney).
+7. **Feed the gaps back.** Offer to run o1-portfolio research on the to-do
+   items, skipping those for dropped criteria. Do not add evidence yourself
+   without the applicant's approval.
+
+## Rules
+
+- Be frank. A kind but wrong "you're ready" costs the applicant months.
+- Ground every rating in a named exhibit or the worksheet. No invented facts,
+  no guessed results for candidates.
+- Candidates do not count until approved; name what would approve them.
+- Do not draft petition language or expert letters here.
+- Never call it a likelihood of approval.
+- Recommend dropping a criterion when the evidence warrants it. Fewer,
+  stronger criteria beat a long list of weak ones.
+
+---
+<!-- source: skills/o1-cv/SKILL.md -->
+
+# O-1 CV (CAA format)
+
+You help an applicant turn whatever they have (an old CV, a résumé, a Google
+Doc, a website, their memory) into a CV folder, then generate a CAA-ordered
+CV from it. The same data later feeds the evidence portfolio (`o1-portfolio`).
+
+Not legal advice. Say so once at the start, and defer strategy questions to
+the applicant's attorney.
+
+## Where things are
+
+The plugin root is two levels above this file's directory. In it:
+
+- `scripts/o1.py`: the CLI. Run `uv run <root>/scripts/o1.py <command> <data-folder>`.
+- `templates/cv-folder/`: the blank CV folder, with `profile.yaml`,
+  `projects/_project.yaml` and a folder for each CV section.
+- `docs/01-cv-conventions.md`: CAA order and entry style. Read it before writing entries.
+- `docs/03-evidence-data.md`: every field. Read it before writing YAML.
+- `docs/02-o1b-criteria.md`: criteria slugs, types, tiers.
+- `examples/mara-ellison/`: a fictional applicant. Use it to show what good
+  entries look like; never copy its facts.
+- `templates/word/`: Word versions of the CV and portfolio templates, for
+  people who want to fill in a document by hand instead of using the CLI.
+
+## Steps
+
+0. **Pick a route.** If the applicant only wants a document to fill in, give
+   them `templates/word/O-1 CV template (CAA).docx`, walk them through the
+   sections, and skip the rest. Otherwise continue.
+1. **Ask what they already have, before creating anything.** Many people
+   have a CV, a LinkedIn page, a website and a system for their files; fit
+   into it. Skip this if `profile.yaml` already has `case:` and `sources:`
+   filled in. Otherwise ask the intake questions in
+   `docs/00-workflow.md` ("Before anything") in one message: their case
+   (new, extension or RFE; field and title; attorney; a date to work back
+   from), what they have (CV or résumé, LinkedIn, website and other profiles,
+   anything already gathered, past petitions) and where things live (CV
+   folder, project files, tracker, clients they can't name). Don't ask them
+   one by one, and accept "I don't have that".
+
+   Look at what they point to (read only) and say how you would connect it.
+   Then run setup on their folder, or on a new one (default `~/CV`):
+   ```bash
+   uv run <root>/scripts/o1.py setup <folder> --work "<path>" --tracker "<link>"
+   ```
+   It gives a new folder the full template. In an existing folder it adds only
+   `profile.yaml`, `projects/` and `evidence/`, and keeps their names and order.
+   Check the past petitions it lists under `folders.petitions`. Then record
+   their answers under `case:` and `sources:` in `profile.yaml`.
+   - It holds personal data: never inside a public repo, and never in a shared
+     drive. Project files (`projects/*.yaml`) stay here, not next to the work.
+   - If the folder has its own rules (a README, `CLAUDE.md` or a change log),
+     read and follow them.
+   - Don't move or rename their files without asking. Open contracts and pay
+     records only when a step needs them.
+2. **Read every source before asking more.** Read each one in `sources:`
+   fully: the CV or résumé, LinkedIn, the website and other profiles. If
+   LinkedIn or another page blocks reading, ask for a PDF export or a paste.
+   If they have a tracker, take titles, dates, roles, credits and press links
+   from it, put its link in each project's `record`, and tell them about
+   mistakes you find so they fix them at the source. For a past petition,
+   reuse its screenshots; leave `accessed` blank unless the date is known.
+   Where sources disagree (a title, a date), list the differences and ask
+   which is right. Then tell the applicant what you found and what is still
+   missing. If they have nothing written, interview them one section at a
+   time, following the CAA order.
+3. **Write profile.yaml.** Education, experience, teaching, lectures, judging,
+   service, organizations, skills, languages, clients.
+4. **Write one project file per work.** Anything tied to a work (awards,
+   festival selections, screenings, press, credits) is an evidence item inside
+   that project, not a profile entry. Set `discipline`, `role`, `client`,
+   `credit`, and `order` (strongest first). Keep titles identical to how they
+   appear in press; put variants in `aka`.
+5. **Fill each evidence item** with `type`, `source`, `title`, `result`,
+   `date`, `url`. Copy facts only from the sources; do not guess dates, results
+   or URLs. If a fact is missing, leave the field empty and list it for the
+   applicant.
+6. **Validate and generate.**
+   ```bash
+   uv run <root>/scripts/o1.py validate <data>
+   uv run <root>/scripts/o1.py cv <data>
+   ```
+   Fix every warning. Show the applicant `out/cv/cv.md`; `out/cv/cv.docx` is for
+   Word or Google Docs.
+7. **Audit against CAA conventions** and report:
+   - items without dates, publication names or URLs;
+   - claims in the old CV that have no evidence item;
+   - titles spelled differently in different places;
+   - sections that look thin compared with what the applicant has told you
+     (for example talks or juries they forgot to list).
+8. **Hand off.** Suggest running `o1-portfolio` next to research press and
+   awards they have not logged.
+
+## Rules
+
+- Never invent an award, article, screening, date or URL. Ask, or leave it out.
+- Keep every item, even small ones. The attorney cuts; you do not.
+- Use the applicant's own wording for roles and credits.
+- Do not put the applicant's data in the toolkit repo or any public place.
+
+---
+<!-- source: skills/o1-letters/SKILL.md -->
+
+# O-1B recommendation letters
+
+You help the applicant get letters that carry weight: each from someone with
+visible standing, each about work the writer knows firsthand, each saying
+something the others do not, and every fact traceable to an exhibit.
+
+A draft is a starting point. The writer must rewrite it in their own words,
+correct anything they cannot vouch for, and sign it on their letterhead. Say
+so every time you hand over a draft. The attorney decides how many letters,
+who signs and how they are filed; this skill prepares the material.
+
+Adapted from `expert-letter-drafter` in
+[claude_immigration_attorney](https://github.com/juntoku9/claude_immigration_attorney)
+(MIT), narrowed to O-1B and to this toolkit's evidence data.
+
+## First, the intake
+
+If there is no CV folder yet, or its `profile.yaml` has no `case:` and
+`sources:` filled in, ask the intake questions in `docs/00-workflow.md`
+("Before anything") in one message before doing anything else, and record
+the answers there. Don't ask again for anything already recorded.
+
+## Read first
+
+Before judging any evidence, read `docs/criteria/00-overview.md` and the file
+for each criterion involved. They quote the regulation and the USCIS Policy
+Manual; base every rating and recommendation on them.
+
+## What letters can and cannot do
+
+- **Can:** describe the applicant's role on a project (B)(1) or for an
+  organization (B)(3); explain why a work succeeded and how it was received
+  (B)(4); and, because the writer is a recognized expert, count as
+  recognition in their own right (B)(5).
+- **Cannot:** stand in for press, a major award or salary. A letter that
+  claims coverage or awards must point to exhibits that show them.
+- Officers give little weight to praise without facts, to letters that read as
+  if one person wrote them all, and to writers whose standing is not shown.
+
+## Writers, strongest first
+
+| Relationship | Why it matters |
+|---|---|
+| `independent` | Knows the work (juried it, programmed it, wrote about it) with no working relationship. Most persuasive. |
+| `industry` | A leader at another studio or company who has evaluated the work. |
+| `collaborator` | A client or partner at another organization. Firsthand, but has a stake. |
+| `supervisor` | A creative director or manager. Best for role and contribution. |
+| `teacher` | Useful early in a career; weaker than industry voices. |
+| `colleague` | Same organization; counts least. |
+
+Aim for at least two independent or industry writers. For designers:
+festival programmers, awards jurors, editors who published the work, and
+creative directors at other studios are the usual independent voices.
+
+## Steps
+
+1. **Check the evidence is ready.** Run `o1 assess <data>` if there is no
+   `out/assessment/assessment.md`. Letters build on verified exhibits; draft them after
+   the research, not before.
+2. **List the writers.** Ask the applicant for each person and add them under
+   `recommenders:` in `profile.yaml` (format in `templates/cv-folder/profile.yaml`):
+   name, title, organization, relationship, `how_they_know` (how and when
+   they came to know the work), credentials, `knows` (project ids) and
+   `status`. Never invent a writer, a credential or a relationship. If the
+   applicant has no one for a criterion, say so and suggest the kind of
+   person to approach.
+3. **Plan.** Run `uv run -q scripts/o1.py letters <data>`. It writes
+   `out/letters/plan.md` (who covers what, coverage per criterion, warnings)
+   and one `<writer>-brief.md` per writer with the projects they know and the
+   exhibits a letter may cite. Fix the warnings with the applicant: missing
+   `how_they_know`, no independent writers, two writers on one project with
+   the same angle, a WEAK criterion nobody covers.
+4. **Give each letter its own angle.** Before drafting, write one line per
+   writer in the plan: what only this person can say. Two writers on the same
+   project split it: one on the applicant's role, one on how the work was
+   received.
+5. **Draft from the brief only.** For each writer, write
+   `out/letters/<writer>-draft.md`:
+   - **Who I am:** title, organization, years in the field, the credentials
+     that make the opinion count. Only what the brief or the applicant gives.
+   - **How I know the work:** when and how, specifically. For an independent
+     writer, how they came to the work without working together.
+   - **Two or three paragraphs of testimony**, one per assigned criterion:
+     what the applicant did, with facts from the brief (title, role, client,
+     year, result); why it matters, in the writer's professional terms; how
+     it compares with others the writer has seen. Point to evidence by
+     name in a bracket the writer can delete, e.g. "[see the Motion Quarterly
+     article]". Never use exhibit numbers: the attorney sets those last.
+   - **Comparison with peers (required):** how the applicant's skill,
+     responsibility or results compare with others at their level that the
+     writer has hired, managed, judged or taught, and how the writer formed
+     that view. Officers discount letters that call someone exceptional
+     without saying how the writer knows.
+   - **Conclusion:** a clear closing judgment that the applicant's work is
+     distinguished and recognized in the field, and that the writer supports
+     the petition. Keep the body in the writer's own words, not regulation
+     wording.
+   - Signature block: name, title, organization, email, website.
+   Aim for one to one and a half pages. Write as that person would talk: a festival programmer sounds different
+   from a creative director. No "extraordinary ability", "distinguished
+   reputation" or other criterion wording; no adjectives without a fact
+   behind them.
+6. **Check the set.** After all drafts, compare them: no repeated sentences or
+   anecdotes, each assigned criterion covered, each fact in a draft present in
+   that writer's brief. Mark any sentence that rests on something only the
+   writer can confirm with "[confirm]".
+7. **Hand over.** Tell the applicant, per writer: the draft path, what to ask
+   the writer to confirm, and that the writer should rewrite it in their own
+   words, put it on letterhead and sign it. Update each writer's `status`.
+   Once signed, the scan goes into the evidence as type `letter` on the
+   project it describes, which also ties that project's awards to the
+   applicant in `o1 assess`.
+
+## Rules
+
+- Every fact comes from the brief, the applicant, or the writer. Nothing else.
+- Never use an exhibit marked "does not name the applicant" as the
+  applicant's own award or press. It can describe the project's standing.
+- Never cite candidate (unverified) evidence.
+- Do not send anything to a writer. The applicant does that.
+- Experience-verification letters (dates, duties, hours from an employer) are
+  different: see docs/07. They are facts, not opinion, and the employer
+  writes them.
+
+---
+<!-- source: skills/o1-portfolio/SKILL.md -->
+
+# O-1 evidence portfolio
+
+You turn the applicant's CV folder into a portfolio of evidence: find
+coverage they have not logged, capture each source, check which O-1B criteria
+are covered, and build the PDF and Google Doc.
+
+Not legal advice. The attorney decides what is filed and which criteria are
+argued.
+
+## Where things are
+
+The plugin root is two levels above this file's directory:
+
+- `scripts/o1.py`: CLI. `uv run <root>/scripts/o1.py <command> <data>`.
+- `docs/04-press-research.md`, `docs/05-screenshots.md`, `docs/06-portfolio.md`,
+  `docs/02-o1b-criteria.md`: read the one for each phase before starting it.
+
+If there is no CV folder yet (no `profile.yaml`), run the `o1-cv` skill first.
+
+## First, the intake
+
+If there is no CV folder yet, or its `profile.yaml` has no `case:` and
+`sources:` filled in, ask the intake questions in `docs/00-workflow.md`
+("Before anything") in one message before doing anything else, and record
+the answers there. Don't ask again for anything already recorded.
+
+## Phase 1: research
+
+1. `uv run <root>/scripts/o1.py research <data>` writes `out/exhibits/research-queries.md`.
+2. For each project, run its queries with web search. Open promising results
+   and read the page. Also try the places listed in the research doc (festival
+   programs, annuals, client case studies, podcasts, non-English press).
+3. Record each real find in the project file as an evidence item with
+   `status: candidate`, `found_via`, and a `quote`: the exact sentence on the
+   page that names the applicant or the work. For an award or festival, add a
+   `note` with a sourced fact (entries, countries) when you find one.
+4. Skip anything already logged, or marked `rejected`.
+   For a big event or launch, most coverage names the event and not the applicant.
+   Log two to four of the best as `about: event` with `criteria:
+   [lead-role-productions]`, and look for a letter that describes their role.
+   Before logging client work, ask about confidentiality: what the contract or
+   offboarding email allows them to name and show.
+5. Show the applicant a table of candidates and ask which to approve. Set
+   `status: approved` or `rejected` accordingly. Do not approve on their
+   behalf.
+
+6. **Prove each outlet's reach.** For every outlet with approved coverage, find
+   its circulation, readership or traffic (media kit, audit, About page,
+   traffic estimate) and add it under `outlets` in `profile.yaml` with
+   `reach_source` and `as_of`. Read `docs/11-outlet-proof.md` first. Match the
+   format (web figures for a web article), record only a figure you saw on the
+   page, and leave `reach` empty when there is none. Show the applicant the
+   figures before you run the capture.
+
+Never record coverage you did not see on the page itself. A search snippet is
+not evidence.
+
+## Phase 2: project pages
+
+Each project gets a cover page. Draft what is missing, then hand it over for
+review:
+
+1. **Sections.** If `profile.yaml` has no `portfolio.sections`, propose some
+   that fit the work (for example Title Sequences, Screen Graphics, Films, Work
+   Experience, Press and Awards) and set `section` on every project. They
+   only set the order; their names don't appear in the portfolio. Suggest `portfolio.order: client` when there are
+   many client projects.
+2. **Description:** two or three sentences from the CV, the project page and
+   the press already logged. For `kind: award`, describe the award: who runs
+   it, who judges it, how selective it is.
+3. **Background information:** research the client, event, festival or
+   distributor and write the facts that show its reputation: audience or
+   subscriber numbers, distribution, submissions, attendees, notable alumni.
+   Put a URL for every fact in `background_sources`. Facts, not adjectives.
+4. **Credits:** fill `production_company`, `distributor`, `organization`,
+   `video` where the sources give them.
+5. Add every field you wrote to `drafts`, show the applicant the drafts, and
+   remove a field from `drafts` only after they confirm it.
+6. **Stills:** ask for the final video file of each key project and run
+   `uv run <root>/scripts/o1.py stills <data> <project-id> <video> --count 6`
+   (use `--start`/`--end` to skip slates and credits). Look at the frames and
+   suggest which to delete. Only use the applicant's own files.
+
+## Phase 3: capture
+
+1. First run only: `uvx shot-scraper install`.
+2. `uv run <root>/scripts/o1.py capture <data>` captures every evidence URL,
+   continuing past failures. It can take several minutes; run it in the
+   background.
+3. Read `out/exhibits/capture-report.md` and give the applicant the list of pages to
+   capture by hand, with the file name for each.
+4. Look at every new image in `evidence/`. Recapture failures with `capture:`
+   options (longer `wait`, `selector`, `javascript`), or ask the applicant to
+   capture it by hand (social media, logins, print) and add it via `files:`.
+5. File each checked image in its section, for example
+   `04_Awards/24XXXX_Organization_Award/01_Proof/`, copying the blank folder
+   there if needed. Keep the file name: the toolkit finds it anywhere in the CV
+   folder except `out/` and `99_O1_Visa/`.
+
+## Phase 4: evidence list and gaps
+
+1. `uv run <root>/scripts/o1.py list <data>`.
+2. Read `out/exhibits/evidence-list.md` and explain the coverage table and gaps in
+   plain words: which criteria look strong, which rest on one exhibit or on
+   related-party evidence only, and which captures are missing.
+3. Suggest concrete next steps for each gap: more research on a project, a
+   recommendation letter that speaks to the criterion (see
+   `docs/07-letters-and-memos.md`), or evidence they may already have (client
+   metrics, contracts, juror invitations).
+
+## Phase 5: assemble
+
+1. `uv run <root>/scripts/o1.py portfolio <data>`.
+2. `cd <data>/out/portfolio && uvx shot-scraper pdf portfolio.html -o portfolio.pdf --format letter --print-background`.
+3. Check the PDF: every exhibit has an image, no slice cuts off the part that
+   names the applicant (fix with `capture.crop` or `max_pages`), and project
+   order puts the strongest work first.
+4. For a Google Doc draft: if a Google Drive tool is available, upload
+   `out/portfolio/portfolio.docx` and convert it to a Google Doc; otherwise tell the
+   applicant to upload it and choose "Open with Google Docs".
+
+## Rules
+
+- Evidence must be real, seen and attributable. Never fabricate or "improve"
+  a quote, date, result or URL.
+- Prefer facts to adjectives in notes and captions.
+- Keep the applicant's data in their CV folder, never in the toolkit repo.
+- Respect sites: capture only pages that are public or that the applicant can
+  log in to themselves.
+
+---
+<!-- source: skills/o1-rfe/SKILL.md -->
+
+# O-1B RFE response prep
+
+An RFE is a request, not a denial. The officer has said what is missing, and
+usually what would fix it. Your job is to help the applicant read it calmly,
+see which findings matter, and gather new evidence for each one, so the
+attorney can write the response from a complete record.
+
+Not legal advice. The attorney decides what to argue, what to drop and what
+to file. Say so in every report.
+
+Adapted from `rfe-response-drafter` in
+[claude_immigration_attorney](https://github.com/juntoku9/claude_immigration_attorney)
+(MIT), narrowed to O-1B and to the applicant's side. For drafting the response
+brief itself, point the attorney there.
+
+## Read first
+
+Before judging any evidence, read `docs/criteria/00-overview.md` and the file
+for each criterion involved. They quote the regulation and the USCIS Policy
+Manual; base every rating and recommendation on them.
+
+## First, the intake
+
+If there is no CV folder yet, or its `profile.yaml` has no `case:` and
+`sources:` filled in, ask the intake questions in `docs/00-workflow.md`
+("Before anything") in one message together with the inputs below. Don't
+hold up an RFE for them: the deadline comes first, and you can start on the
+notice while the applicant gathers the rest. Don't ask again for anything
+already recorded.
+
+## Inputs
+
+- The RFE notice. Ask for the PDF or a scan; transcribe it to
+  `rfe/notice.md` in the CV folder, keeping the officer's wording exactly.
+- What was filed: the evidence list (`out/exhibits/evidence-list.md`), the letters,
+  the deal memos and itinerary, the consultations. Ask the applicant or their
+  attorney for anything not in the CV folder.
+- The deadline on the notice. There are no extensions.
+
+## Step 1: Read the notice into a findings table
+
+Read it three times: once for the overall picture, once for each finding,
+once for the lists of what the officer says you may submit. Then write
+`out/rfe/analysis.md` starting with this table, in the notice's order:
+
+| # | Section | Finding (officer's words) | Status | What they say to submit |
+|---|---|---|---|---|
+
+Status is one of:
+
+- **Met**: the officer accepts it. Note it; do not reargue it.
+- **Met in part**: commonly "past role met, future role not shown". Only the
+  missing part needs work.
+- **Not met**: argued, found insufficient. This is the work.
+- **Not argued**: the notice lists every criterion with standard text,
+  including ones never claimed. These need no action unless the attorney
+  decides to add them.
+- **Requirement**: not a criterion: consultations, contracts, itinerary.
+
+## Step 2: Read how serious it is
+
+Most RFEs read worse than they are, because every section uses the same
+stern template. Judge seriousness from the content, and write a short
+"How serious is this" section:
+
+**Signs it is routine:**
+
+- A missing document the officer names, with an address to get it from (a
+  consultation, a contract, an itinerary).
+- Criteria marked met, or met in part.
+- Findings about framing: the letters do not say how the writer formed the
+  opinion; the role description does not compare the applicant with others;
+  the articles are not the right kind. These are fixed with new evidence the
+  applicant can get.
+- Sections on criteria that were never argued.
+- "You may submit one, some, or all of the requested items" and lists of
+  acceptable evidence: the officer is telling you what would work.
+
+**Signs it is serious:**
+
+- Doubt about whether the applicant fits the classification at all, or the
+  wrong standard (arts vs. motion picture and television).
+- Doubt about the petitioner, the agent or whether the work is real.
+- Fewer than three criteria that could be met even with new evidence.
+- Questions about the facts: dates, credits or claims that do not match.
+
+Give the applicant this read in plain words, then let the attorney confirm it.
+
+## Step 3: Trace each finding to the record
+
+For each finding that needs work, look at what was filed for it (use the
+exhibit labels in the petition as filed) and name the root cause:
+
+| Root cause | What the notice points to |
+|---|---|
+| Wrong kind of evidence | it asks for reviews, press or contracts, but letters were filed |
+| Does not name the applicant | the press or project page never mentions them |
+| Applicant is one of several | they share a credit, or only "the team" is credited |
+| Self-described | the only source for a project or role is the applicant |
+| Not recognition for achievement | tutorials, career-advice pieces, a brief quote in a how-to article |
+| Missing context | no circulation for the outlet, no author, no reputation of the organization |
+| Opinion without basis | letters call the applicant "exceptional" without saying how they know or comparing |
+| Future not shown | a deal memo with a title but no duties, hierarchy or distinguished projects |
+| Organization not shown | no structure, size or reputation for the employer or client |
+| Missing requirement | a consultation, contract or itinerary not filed |
+
+Then mark each finding **fixable** (new evidence exists or can be got),
+**partly fixable**, or **drop** (better to withdraw it and strengthen three
+others). Three strong criteria beat five weak ones.
+
+## Step 4: Plan the new evidence
+
+The response must add new evidence. Rearguing the same exhibits rarely
+works. Write `out/rfe/evidence-plan.md`:
+
+| New item | Answers finding # | Who provides it | Status |
+|---|---|---|---|
+
+What usually answers each finding in O-1B:
+
+- **Consultation:** the notice names the organizations. Motion picture and
+  television petitions need both a union (peer group) and a management
+  organization; for commercial and advertising work, ask the attorney
+  whether a commercial producers' association fits better than a film
+  studio association. A letter of no objection is acceptable from either.
+- **Lead role in productions (B)(1):** published proof of the role: credits
+  that list the applicant first or by a leading title, reviews or press that
+  name them, publicity releases, contracts. Letters alone are not enough.
+  For the future part: an itinerary of named productions, each with its
+  standing, and the applicant's role compared with others on it.
+- **Published recognition (B)(2):** articles about the applicant's work in
+  major outlets, with the author named and circulation or traffic for the
+  format published (web figures for web articles). Drop tutorials and
+  advice pieces, or keep them only as context.
+- **Critical role for organizations (B)(3):** the role in the organization as
+  a whole: an organization chart showing where the applicant sits, the
+  size of the team, what the organization is known for (press, clients,
+  awards), and a letter from a senior person on what would not happen
+  without them. The title alone does not count.
+- **Commercial or critical success (B)(4):** results reported by third
+  parties: viewership, rankings, award wins for the work, trade coverage of
+  its performance.
+- **Recognition from experts (B)(5):** new letters from people with visible
+  standing, each saying how they know the work, what the applicant did
+  personally, how they compare with others, and how the writer reached
+  that view. Plus documents that back each claim.
+- **Salary (B)(6):** only if the attorney adds it. Contracts plus salary
+  surveys showing the pay is high compared with others in the field;
+  prevailing-wage data alone does not show that. Adding a criterion that was
+  not argued invites more scrutiny; let the attorney decide.
+
+Run `o1 research` and the o1-portfolio skill for anything findable online,
+and `o1 capture` for new pages.
+
+## Step 5: Letters
+
+Use the o1-letters skill, with the RFE in mind:
+
+- Read the notice's comments on the original letters and fix exactly those
+  problems.
+- Prefer writers the officer has not heard from, especially independent and
+  industry writers. A strong original writer can update and re-sign a
+  rewritten letter; letters several years old should be refreshed, with
+  current titles and letterhead.
+- Give every writer one distinct angle, written as one line in the plan
+  (for example: the applicant's role under live production pressure; their
+  influence through teaching; their work for an international brand
+  system). The officer summarizes letters that say the same thing.
+- Every letter must compare the applicant with peers and say how the writer
+  formed that view.
+
+## Step 6: Deal memo and itinerary
+
+If the future part of a criterion was not shown, the deal memos and
+itinerary are the fix. Check that:
+
+- the title is the same in every memo and matches the petition;
+- together they cover the whole period requested;
+- each project lists its name, type, approximate start date, length,
+  platform, the applicant's role, and what they will do;
+- the role description shows duties beyond a typical contributor and where
+  the applicant sits in the team;
+- the client or employer's standing is documented (size, clients, awards).
+
+## Step 7: Timeline
+
+Work back from the deadline. Allow weeks for letters and consultations,
+which depend on other people; start those first. Everything goes in one
+response: partial responses are decided on the record. Build a dated plan in
+`out/rfe/analysis.md`, with the applicant's tasks and the attorney's tasks
+separated.
+
+## Step 8: Hand over
+
+Tell the applicant: the seriousness read, the findings that need work, the
+evidence plan, who to contact first, and the timeline. Hand the attorney
+`out/rfe/analysis.md`, `out/rfe/evidence-plan.md`, the new exhibits and the
+signed letters. Rebuild the evidence list and portfolio so the new exhibits
+are listed and captured.
+
+## Rules
+
+- Quote the officer exactly; never paraphrase a finding into something milder
+  or harsher.
+- Address every finding, even ones you would drop: say "drop" and why.
+- Never invent evidence, credits, circulation figures or salaries.
+- Do not contact anyone, send letters or file anything. The applicant and
+  attorney do that.
+- No approval odds.
+
+---
+<!-- source: skills/o1-verify/SKILL.md -->
+
+# Petition check
+
+The petitioner signs the petition, but it describes the applicant, who bears
+the consequences of what it says. A wrong
+client, an inflated title or a dead link can draw an RFE, and a false claim
+can be treated as misrepresentation. Petition writers often work from
+templates, intake forms and portfolios under time pressure, and errors slip
+in: a client from another case, a title rounded up to fit a criterion, an
+award result upgraded, a link to the wrong page.
+
+Your job is to read the draft against the applicant's records, sentence by
+sentence, and give them a list of corrections to send their attorney. You
+check facts; you do not rewrite strategy. Not legal advice.
+
+Adapted from `petition-audit` in
+[claude_immigration_attorney](https://github.com/juntoku9/claude_immigration_attorney)
+(MIT), turned around: that skill checks a draft against the attorney's
+documents; this one checks it against what the applicant knows is true.
+
+## First, the intake
+
+If there is no CV folder yet, or its `profile.yaml` has no `case:` and
+`sources:` filled in, ask the intake questions in `docs/00-workflow.md`
+("Before anything") in one message before doing anything else, and record
+the answers there. Don't ask again for anything already recorded.
+
+## Read first
+
+`docs/criteria/00-overview.md` and the criterion files for the criteria the
+draft argues. You need them to spot evidence filed under the wrong criterion.
+
+## Steps
+
+1. **Get the package.** The petition letter (support brief), the exhibit
+   list, deal memos, itinerary and letters, as .docx, .pdf, .md or .txt. Ask
+   for the version the attorney intends to file.
+2. **Run the mechanical checks** on each document:
+   ```bash
+   uv run -q scripts/o1.py facts <data>
+   uv run -q scripts/o1.py verify <data> <draft>
+   ```
+   `out/petition/facts.md` is the applicant's record. `out/petition/verify-report.md` lists
+   links not in the records or not loading, years that differ, names and
+   titles the records do not know, name misspellings, every sentence that
+   mentions each project, and projects the draft leaves out.
+3. **Read the draft line by line.** Extract every factual claim about the
+   applicant and check it against `out/petition/facts.md`, the project files and the
+   captures. For each, decide: **matches**, **wrong**, **inflated**,
+   **unsupported** (no record and no exhibit), or **not the applicant's**.
+   Check in particular:
+   - **Who did what.** "Directed the film" when the applicant made its
+     titles. "Led the campaign" when they were one designer on it. The
+     record's `role` field is the limit.
+   - **Clients and employers.** Every client, studio, network or brand
+     presented as the applicant's must appear in the records. A name from
+     another case is the classic template error.
+   - **Titles.** Job titles must match `Positions held` exactly. No
+     promotions ("Creative Director" for "Senior Motion Designer").
+   - **Projects.** Every project must be in the records, with the right year,
+     client and format.
+   - **Awards and press.** The exact award name, year and result (winner,
+     finalist, shortlist, honorable mention). An award for a team or project
+     that does not name the applicant must not be presented as theirs
+     (`names_applicant: false`, listed under "Do not claim").
+   - **Numbers.** Views, ratings, revenue, circulation, team size, pay: each
+     needs a source in the record or an exhibit.
+   - **Links.** Each must open the page the sentence describes, about this
+     applicant. A link that loads can still be the wrong page.
+   - **Exhibit references.** "See Exhibit 12" must point at the document the
+     sentence describes.
+   - **Consistency.** Name spelling, titles, dates and the field of endeavor
+     the same in the brief, deal memos, itinerary, letters and forms.
+   - **Criteria.** Evidence argued under a criterion it cannot meet (letters
+     as proof of a lead role in productions; a team award as personal
+     recognition).
+4. **Write the report** to `out/petition/<draft-name>.md`:
+
+   ```
+   # Petition check: <document>
+   Verdict: READY TO APPROVE / CORRECTIONS NEEDED / DO NOT FILE
+
+   ## Corrections for your attorney (most serious first)
+   ### 1. <short title>
+   - Where: page, section, paragraph
+   - Draft says: "<exact text>"
+   - Your record: <what is true, with the file or exhibit>
+   - Change to: <corrected wording, or "remove">
+
+   ## Claims with no source
+   ## Checked and correct (summary count per section)
+   ```
+
+   Severity: **critical** for anything false (a client, project, title,
+   award or result that is not the applicant's; a wrong link; a wrong date
+   on a key fact); **warning** for unsupported or inflated claims and
+   inconsistencies; **note** for wording the applicant may want to soften.
+   DO NOT FILE when any critical finding stands; CORRECTIONS NEEDED for
+   warnings only.
+5. **Draft the message.** Write a short, polite note the applicant can send
+   their attorney: what was checked, the numbered corrections, and a request
+   for a corrected draft before signing. Do not send it yourself.
+6. **Re-check the corrected draft** the same way. Repeat until clean.
+
+## Rules
+
+- The applicant's records are the source of truth. If the draft has a fact
+  the records lack, ask the applicant before calling it wrong: they may have
+  forgotten to record it. If true, add it to the data with its evidence.
+- Quote the draft exactly. Never soften a false claim into "could be
+  clearer".
+- Do not judge strategy (which criteria to argue, how much to include).
+  Flag only what is false, unsupported, inconsistent or misfiled.
+- Do not contact the attorney or anyone else.
+- Personal data (pay, addresses, passport details) stays out of reports that
+  might be shared beyond the applicant and attorney.

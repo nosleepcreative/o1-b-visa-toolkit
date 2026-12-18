@@ -2300,6 +2300,10 @@ format, press and award research, evidence screenshots, an evidence portfolio,
 recommendation letters, and a check of the draft before filing. This is not
 legal advice; an immigration attorney decides what is filed.
 
+Start with the first section (CLAUDE.md): it says what to ask first and
+which guide to follow. The skills at the end are step-by-step instructions
+for each task.
+
 The guides mention `o1` commands, a small program in the repo. If you can't run
 it, do the same step by hand with the person you are helping. Never invent
 facts, awards, press or quotes: use only what they give you or what you can
@@ -2310,14 +2314,24 @@ Guides, in order:
 
 
 def cmd_all_docs(args) -> None:
-    """Join every guide into one file to upload to an AI other than Claude."""
-    docs = sorted((REPO / "docs").glob("*.md")) + sorted((REPO / "docs" / "criteria").glob("*.md"))
-    texts = [(d.relative_to(REPO).as_posix(), d.read_text().strip()) for d in docs]
+    """Join the instructions, every guide and every skill into one file for any AI; copy CLAUDE.md to AGENTS.md."""
+    shutil.copyfile(REPO / "CLAUDE.md", REPO / "AGENTS.md")
+    docs = ([REPO / "CLAUDE.md"] + sorted((REPO / "docs").glob("*.md"))
+            + sorted((REPO / "docs" / "criteria").glob("*.md")) + sorted((REPO / "skills").glob("*/SKILL.md")))
+    texts = [(d.relative_to(REPO).as_posix(), skill_text(d) if d.name == "SKILL.md" else d.read_text().strip()) for d in docs]
     parts = [ALL_DOCS_INTRO + "\n".join(f"- {t.splitlines()[0].lstrip('# ')} ({name})" for name, t in texts)]
     parts += [f"\n---\n<!-- source: {name} -->\n\n{t}" for name, t in texts]
     out = REPO / "all-docs-for-ai.txt"
     out.write_text("\n".join(parts) + "\n")
-    print(f"wrote {out} from {len(docs)} docs")
+    print(f"wrote {out} from {len(docs)} files, and AGENTS.md from CLAUDE.md")
+
+
+def skill_text(path: Path) -> str:
+    """A skill without its front matter, titled by its name so the list reads well."""
+    text = path.read_text().strip()
+    if text.startswith("---"):
+        text = text.split("---", 2)[2].strip()
+    return text
 
 
 # -------------------------------------------------------------------- setup

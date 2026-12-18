@@ -52,6 +52,21 @@ Answer what you can; nothing needs to be tidy, and "I don't have that" is fine.
 Claude imports your CV and asks about the gaps. You approve every find, and
 nothing is sent to anyone for you.
 
+**No install? Paste a link instead.** Give any Claude this message:
+
+> Read https://github.com/nosleepcreative/o1-b-visa-toolkit and follow its
+> CLAUDE.md to help me prepare my O-1B petition.
+
+- **Claude Code:** works fully. Claude clones the repo, asks its setup
+  questions, follows the skills and runs the commands. Installing the plugin
+  is still better if you'll come back to it, because the skills then load on
+  their own.
+- **Claude app:** Claude can read the guides and walk you through the CV,
+  letters and checks, but it can't run the commands. You'll take screenshots
+  and build the PDF yourself, or switch to Claude Code for those.
+- **Another AI:** upload [all-docs-for-ai.txt](all-docs-for-ai.txt) instead
+  (see [Another AI](#another-ai)).
+
 **Which one should I use?** Either works for the CV, letters and reviews. For
 the full evidence portfolio, Claude Code is the better fit: it keeps your files
 in one folder on your computer and can screenshot web pages there. In the
@@ -132,8 +147,10 @@ one, rename it and fill it as you go.
 
 ### Another AI
 
-Using ChatGPT or another AI? Upload [all-docs-for-ai.txt](all-docs-for-ai.txt), which has all
-the guides in one place.
+Using ChatGPT or another AI? Upload [all-docs-for-ai.txt](all-docs-for-ai.txt). It has
+the instructions for AI assistants, every guide and every skill in one file,
+so the AI asks the same setup questions and follows the same steps. Coding
+agents that read `AGENTS.md` pick up the same instructions from the repo.
 
 ### Command line
 
