@@ -62,10 +62,6 @@ skills: []
 languages: []
 clients: []
 
-# Things people wrongly credit you with: projects, clients or roles that are
-# not yours. `o1 facts` lists them under "Do not claim" for your attorney.
-not_mine: []
-
 # The publications that covered you, and proof of how widely each is read. One
 # entry per outlet; press items match it by `source`. See docs/11-outlet-proof.md
 outlets: []

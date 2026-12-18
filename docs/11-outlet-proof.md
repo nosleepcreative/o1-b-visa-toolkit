@@ -76,7 +76,6 @@ with `outlet: <name>`.
   until two outlets have it.
 - `o1 portfolio` prints the reach in each press caption and puts the captured
   page after the first exhibit from that outlet.
-- `o1 facts` lists outlets and figures for your attorney.
 
 This applies to press, reviews, interviews, features, catalogues and
 broadcasts. For awards and festivals, put the equivalent facts (number of

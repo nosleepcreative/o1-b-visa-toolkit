@@ -41,15 +41,14 @@ draft argues. You need them to spot evidence filed under the wrong criterion.
    for the version the attorney intends to file.
 2. **Run the mechanical checks** on each document:
    ```bash
-   uv run -q scripts/o1.py facts <data>
    uv run -q scripts/o1.py verify <data> <draft>
    ```
-   `out/petition/facts.md` is the applicant's record. `out/petition/verify-report.md` lists
-   links not in the records or not loading, years that differ, names and
-   titles the records do not know, name misspellings, every sentence that
-   mentions each project, and projects the draft leaves out.
+   `out/petition/verify-report.md` lists links not in the records or not
+   loading, years that differ, names and titles the records do not know,
+   name misspellings, every sentence that mentions each project, and
+   projects the draft leaves out.
 3. **Read the draft line by line.** Extract every factual claim about the
-   applicant and check it against `out/petition/facts.md`, the project files and the
+   applicant and check it against the CV (`out/cv/cv.md`), the project files and the
    captures. For each, decide: **matches**, **wrong**, **inflated**,
    **unsupported** (no record and no exhibit), or **not the applicant's**.
    Check in particular:

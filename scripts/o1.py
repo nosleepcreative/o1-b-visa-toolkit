@@ -17,7 +17,6 @@ can be filed in any section of the folder: they are found by file name.
   shots      shot-scraper batch file   -> out/exhibits/shots.yml
   assess     case-readiness worksheet  -> out/assessment/assessment-worksheet.md
   letters    recommender plan + briefs -> out/letters/
-  facts      fact sheet for your lawyer -> out/petition/facts.md
   verify     check a petition draft against your data -> out/petition/verify-report.md
   capture    screenshot every URL       -> evidence/*.png, out/exhibits/capture-report.md
   portfolio  evidence portfolio        -> out/portfolio/portfolio.html, out/portfolio/portfolio.docx
@@ -182,7 +181,7 @@ OUT_DIRS = {
     "evidence-list.md": "exhibits", "evidence-list.csv": "exhibits",
     "assessment-worksheet.md": "assessment",
     "portfolio.html": "portfolio", "portfolio.docx": "portfolio", "portfolio_assets": "portfolio",
-    "facts.md": "petition", "verify-report.md": "petition",
+    "verify-report.md": "petition",
 }
 
 
@@ -1232,56 +1231,6 @@ def known(term: str, pool, strict: bool = False) -> bool:
         if not strict and len(x) > 4 and re.search(rf"\b{re.escape(x)}\b", t):
             return True
     return False
-
-
-def cmd_facts(data: Data, args) -> None:
-    prof = data.profile
-    person = prof.get("person") or {}
-    L = [f"# Fact sheet: {person.get('name', '')}\n",
-         f"Generated {dt.date.today().isoformat()} by `o1 facts` from the applicant's records. Give this to your attorney "
-         "before they draft, and ask that every name, title, client, date and link in the petition match it.\n",
-         "## Name\n", f"- Legal name: **{person.get('name', '')}**"]
-    for a in person.get("aka") or []:
-        L.append(f"- Also known as: {a}")
-    if person.get("title"):
-        L.append(f"- Professional title: {person['title']}")
-    L += ["\n## Positions held (exact titles)\n", "| Title | Organization | Dates |", "|---|---|---|"]
-    for e in prof.get("experience") or []:
-        L.append(f"| {e.get('role', '')} | {e.get('organization', '')} | {span(e)} |")
-    if prof.get("teaching"):
-        L += ["\n## Teaching\n", "| Title | Organization | Dates |", "|---|---|---|"]
-        for e in prof.get("teaching") or []:
-            L.append(f"| {e.get('role', '')} | {e.get('organization', '')} | {span(e)} |")
-    L += ["\n## Projects and your role on each\n", "| Project | Year | Your role | Client / organization |", "|---|---|---|---|"]
-    for pr in data.projects:
-        if pr.get("kind") == "award":
-            continue
-        who = pr.get("client") or pr.get("production_company") or pr.get("organization") or ""
-        L.append(f"| {pr.get('title', '')} | {pr.get('year', 'n.d.')} | {pr.get('role', '') or '**not recorded**'} | {who} |")
-    L += ["\n## Recognition, exactly as titled\n", "| Item | Names you? | Link |", "|---|---|---|"]
-    for ex in data.exhibits():
-        e = ex.ev
-        item = "; ".join(str(x) for x in (e.get("source"), e.get("title"), e.get("result")) if x)
-        names = ("no, about the event" if event_only(e) else "no, recognises the project" if e.get("names_applicant") is False else "yes" if e.get("quote")
-                 else "yes" if e.get("type") in LINK_TYPES else f"tied {linked(ex, data)}" if linked(ex, data) else "not checked")
-        L.append(f"| {item} | {names} | {e.get('url', '')} |")
-    if used_outlets(data):
-        L += ["\n## Press outlets and their reach\n", "| Outlet | Reach | Checked | Source |", "|---|---|---|---|"]
-        for o in used_outlets(data):
-            L.append(f"| {o.get('name', '')} | {o.get('reach', '') or '**not recorded**'} | {nice_date(o.get('as_of'))} | {o.get('reach_source', '') or ', '.join(o.get('files') or [])} |")
-    never = []
-    for pr in data.projects:
-        for e in pr.get("evidence") or []:
-            if e.get("status", "approved") != "approved":
-                never.append(f"{pr.get('title')}: {e.get('source', e.get('id'))} (unverified candidate)")
-            elif e.get("names_applicant") is False:
-                never.append(f"{pr.get('title')}: {e.get('source', e.get('id'))} {e.get('title', '')} is not your own award or press")
-    for c in prof.get("not_mine") or []:
-        never.append(str(c))
-    L += ["\n## Do not claim\n"] + ([f"- {x}" for x in never] or ["- Nothing listed."])
-    L += ["\nClients listed in the profile: " + (", ".join(map(str, prof.get("clients") or [])) or "none").rstrip(".") + "."]
-    (data.out_path("facts.md")).write_text("\n".join(L) + "\n")
-    print(f"wrote {data.out_path('facts.md')}")
 
 
 def check_url(u: str, timeout: int = 15) -> str:
@@ -2427,7 +2376,7 @@ def main() -> None:
     vf.add_argument("data")
     vf.add_argument("draft", help="the draft: .docx, .pdf, .md or .txt")
     vf.add_argument("--offline", action="store_true", help="skip checking whether links load")
-    for name in ("validate", "cv", "list", "assess", "letters", "facts", "research", "shots", "portfolio"):
+    for name in ("validate", "cv", "list", "assess", "letters", "research", "shots", "portfolio"):
         sp = sub.add_parser(name)
         sp.add_argument("data", help="CV folder (holds profile.yaml)")
         if name == "portfolio":
@@ -2450,7 +2399,7 @@ def main() -> None:
         c = len(data.exhibits(statuses=("candidate",)))
         print(f"{len(data.projects)} projects, {n} approved exhibits, {c} candidates, {len(data.problems)} problems")
         sys.exit(1 if data.problems else 0)
-    {"assess": cmd_assess, "letters": cmd_letters, "facts": cmd_facts, "verify": cmd_verify, "capture": cmd_capture, "stills": cmd_stills, "cv": cmd_cv, "list": cmd_list, "research": cmd_research, "shots": cmd_shots, "portfolio": cmd_portfolio}[args.cmd](data, args)
+    {"assess": cmd_assess, "letters": cmd_letters, "verify": cmd_verify, "capture": cmd_capture, "stills": cmd_stills, "cv": cmd_cv, "list": cmd_list, "research": cmd_research, "shots": cmd_shots, "portfolio": cmd_portfolio}[args.cmd](data, args)
 
 
 if __name__ == "__main__":

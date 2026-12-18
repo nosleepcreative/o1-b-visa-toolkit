@@ -80,7 +80,7 @@ files below and follow them.
 | Find press and awards, capture evidence, build the portfolio | `skills/o1-portfolio/SKILL.md` |
 | Know if their case is ready, which criteria to argue | `skills/o1-assess/SKILL.md` |
 | Plan and draft recommendation letters | `skills/o1-letters/SKILL.md` |
-| Make a fact sheet for the lawyer, or check a petition draft | `skills/o1-verify/SKILL.md` |
+| Check a petition draft against their records | `skills/o1-verify/SKILL.md` |
 | Respond to an RFE | `skills/o1-rfe/SKILL.md` |
 
 Not sure? Start with `o1-cv`: everything else is built from the CV folder.
@@ -481,7 +481,7 @@ CV/                          keep this private; never commit it to a public repo
     assessment/              readiness worksheet and assessment
     letters/                 letter plan, briefs and drafts
     portfolio/               portfolio in HTML, Word and PDF
-    petition/                fact sheet and draft checks
+    petition/                draft checks
     rfe/                     RFE analysis and evidence plan
 ```
 
@@ -1186,7 +1186,7 @@ analysis as input.
 # Checking your petition before it is filed
 
 > Summary: why to check the attorney's draft yourself, the errors that slip
-> into petitions, and how `o1 facts`, `o1 verify` and the o1-verify skill
+> into petitions, and how `o1 verify` and the o1-verify skill
 > check a draft against your own records.
 
 Your petitioner signs the petition form, but the package is about you, and a
@@ -1214,19 +1214,10 @@ corrections in writing.
   forms: name spelling, titles, dates.
 - **Exhibit references** pointing at the wrong document.
 
-## Prevent them: give your attorney a fact sheet
+## Prevent them: give your attorney your CV first
 
-```bash
-uv run scripts/o1.py facts ~/CV
-```
-
-`out/petition/facts.md` lists your exact name, the titles you held and when, every
-project with your role, year and client, your recognition exactly as titled
-(and whether each item names you), and a "Do not claim" list: unverified
-items and awards that recognize a project but not you. Add anything people
-often get wrong about you under `not_mine:` in `profile.yaml` (for example,
-a film you are often credited with but did not work on). Send the sheet
-before drafting starts, and ask that the petition match it.
+Send your CV and evidence list before drafting starts, and ask that every
+name, title, client, date and link in the petition match them.
 
 ## Check the draft
 
@@ -1347,7 +1338,6 @@ with `outlet: <name>`.
   until two outlets have it.
 - `o1 portfolio` prints the reach in each press caption and puts the captured
   page after the first exhibit from that outlet.
-- `o1 facts` lists outlets and figures for your attorney.
 
 This applies to press, reviews, interviews, features, catalogues and
 broadcasts. For awards and festivals, put the equivalent facts (number of
@@ -2605,15 +2595,14 @@ draft argues. You need them to spot evidence filed under the wrong criterion.
    for the version the attorney intends to file.
 2. **Run the mechanical checks** on each document:
    ```bash
-   uv run -q scripts/o1.py facts <data>
    uv run -q scripts/o1.py verify <data> <draft>
    ```
-   `out/petition/facts.md` is the applicant's record. `out/petition/verify-report.md` lists
-   links not in the records or not loading, years that differ, names and
-   titles the records do not know, name misspellings, every sentence that
-   mentions each project, and projects the draft leaves out.
+   `out/petition/verify-report.md` lists links not in the records or not
+   loading, years that differ, names and titles the records do not know,
+   name misspellings, every sentence that mentions each project, and
+   projects the draft leaves out.
 3. **Read the draft line by line.** Extract every factual claim about the
-   applicant and check it against `out/petition/facts.md`, the project files and the
+   applicant and check it against the CV (`out/cv/cv.md`), the project files and the
    captures. For each, decide: **matches**, **wrong**, **inflated**,
    **unsupported** (no record and no exhibit), or **not the applicant's**.
    Check in particular:

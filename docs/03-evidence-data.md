@@ -23,7 +23,7 @@ CV/                          keep this private; never commit it to a public repo
     assessment/              readiness worksheet and assessment
     letters/                 letter plan, briefs and drafts
     portfolio/               portfolio in HTML, Word and PDF
-    petition/                fact sheet and draft checks
+    petition/                draft checks
     rfe/                     RFE analysis and evidence plan
 ```
 

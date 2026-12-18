@@ -1,7 +1,7 @@
 # Checking your petition before it is filed
 
 > Summary: why to check the attorney's draft yourself, the errors that slip
-> into petitions, and how `o1 facts`, `o1 verify` and the o1-verify skill
+> into petitions, and how `o1 verify` and the o1-verify skill
 > check a draft against your own records.
 
 Your petitioner signs the petition form, but the package is about you, and a
@@ -29,19 +29,10 @@ corrections in writing.
   forms: name spelling, titles, dates.
 - **Exhibit references** pointing at the wrong document.
 
-## Prevent them: give your attorney a fact sheet
+## Prevent them: give your attorney your CV first
 
-```bash
-uv run scripts/o1.py facts ~/CV
-```
-
-`out/petition/facts.md` lists your exact name, the titles you held and when, every
-project with your role, year and client, your recognition exactly as titled
-(and whether each item names you), and a "Do not claim" list: unverified
-items and awards that recognize a project but not you. Add anything people
-often get wrong about you under `not_mine:` in `profile.yaml` (for example,
-a film you are often credited with but did not work on). Send the sheet
-before drafting starts, and ask that the petition match it.
+Send your CV and evidence list before drafting starts, and ask that every
+name, title, client, date and link in the petition match them.
 
 ## Check the draft
 

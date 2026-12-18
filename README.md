@@ -102,8 +102,7 @@ column picks up the rest.
 | **4. Readiness** | "Is my O-1 case ready?" | each criterion rated STRONG to INSUFFICIENT, and what to research next | `o1-assess` |
 | **5. Letters** | "Plan and draft my recommendation letters" | who covers which criterion, and a draft for each writer to rewrite and sign | `o1-letters` |
 | **6. Portfolio** | "Build my O-1 portfolio" | covers, stills and one exhibit per page with its citation, as PDF and Word | `o1-portfolio` |
-| **7. Hand over** | "Make a fact sheet for my lawyer" | your clients, roles, awards and links in one verified file | `o1-verify` |
-| **8. Draft check** | "Check the petition draft my lawyer sent" | wrong clients, titles, dates and links, with corrections to send back | `o1-verify` |
+| **7. Draft check** | "Check the petition draft my lawyer sent" | wrong clients, titles, dates and links, with corrections to send back | `o1-verify` |
 | **If you get an RFE** | "I got an RFE, how bad is it?" | each finding sorted and traced to your exhibits, with a plan and timeline | `o1-rfe` |
 
 - **Repeat stages 2 to 4** until the gaps close. Add one new article and the
@@ -111,7 +110,7 @@ column picks up the rest.
 - **Your part:** check every fact, approve each find, and have each writer
   rewrite and sign their own letter.
 - **Give your attorney** the CV, evidence list, assessment, portfolio PDF,
-  signed letters and fact sheet.
+  and signed letters.
 - **Deal memos** come from your US clients. Use the
   [Word template](<templates/word/O-1 deal memo template.docx>) unless your
   attorney gives you one.
@@ -200,7 +199,6 @@ uv run scripts/o1.py assess ~/CV      # readiness worksheet
 uv run scripts/o1.py letters ~/CV     # letter plan and briefs
 uv run scripts/o1.py portfolio ~/CV   # HTML and Word
 (cd ~/CV/out/portfolio && uvx shot-scraper pdf portfolio.html -o portfolio.pdf --format letter --print-background)
-uv run scripts/o1.py facts ~/CV       # fact sheet for your lawyer
 uv run scripts/o1.py verify ~/CV draft.docx
 ```
 

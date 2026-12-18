@@ -30,7 +30,7 @@ files below and follow them.
 | Find press and awards, capture evidence, build the portfolio | `skills/o1-portfolio/SKILL.md` |
 | Know if their case is ready, which criteria to argue | `skills/o1-assess/SKILL.md` |
 | Plan and draft recommendation letters | `skills/o1-letters/SKILL.md` |
-| Make a fact sheet for the lawyer, or check a petition draft | `skills/o1-verify/SKILL.md` |
+| Check a petition draft against their records | `skills/o1-verify/SKILL.md` |
 | Respond to an RFE | `skills/o1-rfe/SKILL.md` |
 
 Not sure? Start with `o1-cv`: everything else is built from the CV folder.
