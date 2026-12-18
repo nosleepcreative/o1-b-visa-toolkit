@@ -107,6 +107,32 @@ TYPE_TIER = {
     "membership": 3, "publication": 4, "other": 4,
 }
 
+# Evidence that looks independent but is not, and the tier it drops to unless `tier` is set.
+CAVEATS = {
+    "paid-entry": (3, "a paid-entry awards festival or competition: the fee buys the laurel, so it shows little recognition"),
+    "monthly-awards": (3, "a monthly or rolling awards festival: winners every month, so a win carries little weight"),
+    "self-written": (4, "an invited Q&A series where the applicant wrote the answers: self-generated, not coverage"),
+    "pay-to-feature": (4, "a feature the applicant or their studio paid for: advertising, not coverage"),
+}
+# Outlets that publish Q&As the subject writes themself (the "Rising Stars" / "Meet ..." series).
+SELF_WRITTEN_OUTLETS = re.compile(
+    r"\b(voyage[a-z]*|[a-z]*voyager|boldjourney|canvasrebel|shoutout[a-z]*|sdvoyager|socalvoyager)\.com", re.I)
+MONTHLY_WORDS = re.compile(r"\b(monthly|january|february|march|april|may|june|july|august|september|october|november|december)"
+                           r"(?=[\s_-]*(20\d\d|edition|winners|awards|selection))", re.I)
+
+
+def caveat(ev: dict) -> tuple[str, bool]:
+    """(caveat, guessed). An explicit `caveat` wins; otherwise guess from the URL and name, for the applicant to confirm."""
+    if ev.get("caveat"):
+        return str(ev["caveat"]), False
+    text = " ".join(str(ev.get(k) or "") for k in ("url", "source", "title"))
+    if ev.get("type") in PRESS_TYPES and SELF_WRITTEN_OUTLETS.search(str(ev.get("url") or "")):
+        return "self-written", True
+    if ev.get("type") in ("award", "festival", "screening", "nomination") and MONTHLY_WORDS.search(text.replace("/", " ")):
+        return "monthly-awards", True
+    return "", False
+
+
 # Types that are coverage in an outlet, whose reach has to be shown for (B)(2).
 PRESS_TYPES = ("press", "review", "interview", "feature", "catalogue", "broadcast")
 
@@ -160,7 +186,10 @@ class Exhibit:
 
     @property
     def tier(self) -> int:
-        return int(self.ev.get("tier") or TYPE_TIER.get(self.ev.get("type", "other"), 4))
+        if self.ev.get("tier"):
+            return int(self.ev["tier"])
+        c = caveat(self.ev)[0]
+        return CAVEATS[c][0] if c in CAVEATS else TYPE_TIER.get(self.ev.get("type", "other"), 4)
 
     @property
     def criteria(self) -> list[str]:
@@ -368,6 +397,8 @@ def check(data: Data) -> None:
                 pr.append(f"{label}: source is missing (publication, festival, award body or venue)")
             if ev.get("status", "approved") not in ("approved", "candidate", "rejected"):
                 pr.append(f"{label}: status must be approved, candidate or rejected")
+            if ev.get("caveat") and ev["caveat"] not in CAVEATS:
+                pr.append(f"{label}: caveat '{ev['caveat']}' is not one of {', '.join(CAVEATS)}")
             for c in ev.get("criteria") or []:
                 if c not in CRITERIA:
                     pr.append(f"{label}: unknown criterion '{c}'")
@@ -942,12 +973,21 @@ def cmd_assess(data: Data, args) -> None:
         if needs_outlet(ex) and outlet_gap(data, ex):
             flags.append(f"{ex.ref}: {outlet_gap(data, ex)}. Record the outlet's circulation, readership or "
                          "traffic under `outlets` in profile.yaml and capture the source (docs/11-outlet-proof.md).")
-        if t == "publication" or ex.tier == 4:
+        c, guessed = caveat(ex.ev)
+        if c in CAVEATS:
+            how = "Looks like" if guessed else "Marked as"
+            flags.append(f"{ex.ref}: {how} {CAVEATS[c][1]} (tier {ex.tier}). "
+                         + ("Check it, then set `caveat` to confirm, or `tier` to override. " if guessed else "")
+                         + "Leave it out of the petition unless the attorney wants it.")
+        elif t == "publication" or ex.tier == 4:
             flags.append(f"{ex.ref} is self-generated (tier 4): corroboration only.")
         if "major-award" in crit:
             flags.append(f"{ex.ref} is argued as a major award (A). Confirm with the attorney; most design awards belong under (B)(5).")
-        if not data.captures(ex):
+        if not data.captures(ex) and any(data.captures(x) for x in exs):
             flags.append(f"{ex.ref} has no capture yet.")
+    if exs and not any(data.captures(x) for x in exs):
+        flags.append("No captures yet (a quick assessment from links). Ratings assume every page says what its record says; "
+                     "capture and check them before the attorney relies on this.")
     for ex in cands:
         flags.append(f"Candidate, not counted: {ex.project.get('title', '')} / {ex.ev.get('source', '')}. {str(ex.ev.get('note', '')).strip()}")
     md += ["\n## Flags\n"] + ([f"- {f}" for f in flags] or ["- None."])

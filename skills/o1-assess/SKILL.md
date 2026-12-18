@@ -33,9 +33,24 @@ Manual; base every rating and recommendation on them.
 
 ## Before you start
 
-Read `docs/02-o1b-criteria.md` and `docs/08-assessment.md`. The CV and
-portfolio should exist; if `out/exhibits/evidence-list.md` is missing, run o1-portfolio
-first.
+Read `docs/02-o1b-criteria.md` and `docs/08-assessment.md`. Pick a route:
+
+- **Full check:** the CV folder and portfolio exist. If
+  `out/exhibits/evidence-list.md` is missing, run o1-portfolio first.
+- **Quick check:** someone wants a first read on a case, from links, without
+  screenshots ("assess her case", "is he eligible", "just the data"). Don't
+  write a report straight from web searches; it will miss work and need
+  rewriting. Do it in this order, all in the CV folder:
+  1. The intake, then the CV folder (o1-cv steps 1 to 5). Read every site
+     and profile they list: people often have more than one portfolio site,
+     and the professional work may be on the second.
+  2. Research every project, not just the person's name: run
+     `o1 research` and o1-portfolio Phase 1. Look for the client, studio or
+     production credited for each project, and for press that names the
+     person.
+  3. Set `caveat` on every award, festival and interview you log (step 2
+     below), then run the steps here, skipping captures. Say in the report
+     that nothing has been captured yet.
 
 ## Steps
 
@@ -43,8 +58,18 @@ first.
    `uv run <root>/scripts/o1.py validate <data>`, then `list`, then
    `uv run <root>/scripts/o1.py assess <data>`. Read
    `out/assessment/assessment-worksheet.md`: provisional ratings, exhibit table, flags.
-2. **Check the evidence, not just the data.** For every exhibit a STRONG or
-   MODERATE rating rests on, open the capture in `evidence/`. Confirm it is the
+2. **Check the evidence, not just the data.** Weed out evidence that only
+   looks independent, and record it as `caveat` on the item: `paid-entry`
+   (an awards festival or competition where the fee buys the laurel),
+   `monthly-awards` (winners every month), `self-written` (an invited Q&A
+   series where they wrote the answers: VoyageLA, Bold Journey, Canvas Rebel,
+   Shoutout) or `pay-to-feature`. The worksheet guesses some of these from
+   the link ("Looks like ..."); confirm or correct each guess. For a festival,
+   check its FilmFreeway page: monthly deadlines, awards with no screenings,
+   dozens of categories or laurels for sale mean `paid-entry`. A juried
+   festival with screenings, a known programme and a selection rate is not.
+   Then, for every exhibit a STRONG or MODERATE rating rests on, open the
+   capture in `evidence/` (in a quick check, open the page itself). Confirm it is the
    real page (not an error or bot check), that it says what the citation
    claims, and, where it matters, that the applicant's name or role appears.
 3. **Re-rate each criterion.** Start from the provisional rating and change it

@@ -78,7 +78,7 @@ files below and follow them.
 |---|---|
 | Build or fix their CV | `skills/o1-cv/SKILL.md` |
 | Find press and awards, capture evidence, build the portfolio | `skills/o1-portfolio/SKILL.md` |
-| Know if their case is ready, which criteria to argue | `skills/o1-assess/SKILL.md` |
+| Know if their case is ready, which criteria to argue, or a quick first read from links | `skills/o1-assess/SKILL.md` (quick check: still build the CV folder first) |
 | Plan and draft recommendation letters | `skills/o1-letters/SKILL.md` |
 | Check a petition draft against their records | `skills/o1-verify/SKILL.md` |
 | Respond to an RFE | `skills/o1-rfe/SKILL.md` |
@@ -589,6 +589,7 @@ A worked example lives in
 | `about` | set `event` when the page covers the event or client and never mentions you or your work; it then counts only toward the event's reputation, never as press about you or proof of your role |
 | `note` | a sourced fact for the caption, e.g. number of entries |
 | `criteria[]` | override the default criteria ([02](02-o1b-criteria.md)) |
+| `caveat` | evidence that only looks independent: `paid-entry`, `monthly-awards`, `self-written` or `pay-to-feature`; lowers the default tier ([08](08-assessment.md#common-mistakes-the-check-catches)) |
 | `tier` | override the default strength tier, 1–4 |
 | `status` | `approved` (default), `candidate` (found by research, not yet confirmed) or `rejected` |
 | `found_via` | the search query that found a candidate |
@@ -644,6 +645,11 @@ Also search places search engines index poorly:
   once under `outlets` in `profile.yaml` ([11](11-outlet-proof.md)). For an
   award or festival, put the number of entries or countries in `note`.
 - Is it dated? Undated pages are weaker; look for an archive date.
+- Is it really independent? Paid-entry and monthly awards festivals, invited
+  Q&A series you answered yourself, and paid features look like recognition
+  but carry little weight. Log them with a `caveat`
+  ([08](08-assessment.md#common-mistakes-the-check-catches)) so the
+  assessment doesn't count them as tier 1.
 
 ## Record candidates
 
@@ -1024,10 +1030,15 @@ uv run scripts/o1.py assess ~/CV
 - a provisional rating for each criterion, with the reason;
 - every exhibit with its tier, whether it is tied to you personally, and
   whether it has a capture;
-- flags: unlinked team awards, missing captures, self-made evidence, candidates
-  waiting for review;
+- flags: unlinked team awards, missing captures, self-made evidence,
+  evidence that only looks independent (below), candidates waiting for review;
 - the petition requirements that are not evidence (petitioner, advisory
   opinion, contracts, itinerary, letters).
+
+No screenshots yet? `assess` still works from links alone, for a quick first
+read: it says so in its flags. Build the CV folder and research each project
+first, though. A quick check written straight from web searches misses work
+and gets rewritten.
 
 Then ask Claude to run the o1-assess skill. It checks the captures, re-rates
 with reasons, and writes `out/assessment/assessment.md` with a research to-do list.
@@ -1088,7 +1099,21 @@ show your role. Set `about: event` on it, and get a letter that says what you di
 - Only student-year recognition, with nothing since.
 - Several criteria resting on one project. Fine, but say so, and look for
   recognition from other work.
-- Awards site listings that anyone can pay to enter.
+- Evidence that only looks independent. Mark it with `caveat` on the item and
+  it drops to a lower tier:
+
+  | `caveat` | What it is | Tier |
+  |---|---|---|
+  | `paid-entry` | an awards festival or competition where the entry fee buys the laurel | 3 |
+  | `monthly-awards` | a festival that names winners every month | 3 |
+  | `self-written` | an invited Q&A series where you wrote the answers (VoyageLA, Bold Journey, Canvas Rebel, Shoutout) | 4 |
+  | `pay-to-feature` | a feature you or your studio paid for | 4 |
+
+  The worksheet guesses `self-written` from known Q&A sites and
+  `monthly-awards` from a month in the name or link, and asks you to confirm.
+  It can't spot a paid-entry festival from its link: check its FilmFreeway
+  page for monthly deadlines, awards without screenings, dozens of categories
+  or laurels for sale.
 
 Rating scale and readiness levels adapted from `case-strength-assessor` in
 [claude_immigration_attorney](https://github.com/juntoku9/claude_immigration_attorney)
@@ -1907,9 +1932,24 @@ Manual; base every rating and recommendation on them.
 
 ## Before you start
 
-Read `docs/02-o1b-criteria.md` and `docs/08-assessment.md`. The CV and
-portfolio should exist; if `out/exhibits/evidence-list.md` is missing, run o1-portfolio
-first.
+Read `docs/02-o1b-criteria.md` and `docs/08-assessment.md`. Pick a route:
+
+- **Full check:** the CV folder and portfolio exist. If
+  `out/exhibits/evidence-list.md` is missing, run o1-portfolio first.
+- **Quick check:** someone wants a first read on a case, from links, without
+  screenshots ("assess her case", "is he eligible", "just the data"). Don't
+  write a report straight from web searches; it will miss work and need
+  rewriting. Do it in this order, all in the CV folder:
+  1. The intake, then the CV folder (o1-cv steps 1 to 5). Read every site
+     and profile they list: people often have more than one portfolio site,
+     and the professional work may be on the second.
+  2. Research every project, not just the person's name: run
+     `o1 research` and o1-portfolio Phase 1. Look for the client, studio or
+     production credited for each project, and for press that names the
+     person.
+  3. Set `caveat` on every award, festival and interview you log (step 2
+     below), then run the steps here, skipping captures. Say in the report
+     that nothing has been captured yet.
 
 ## Steps
 
@@ -1917,8 +1957,18 @@ first.
    `uv run <root>/scripts/o1.py validate <data>`, then `list`, then
    `uv run <root>/scripts/o1.py assess <data>`. Read
    `out/assessment/assessment-worksheet.md`: provisional ratings, exhibit table, flags.
-2. **Check the evidence, not just the data.** For every exhibit a STRONG or
-   MODERATE rating rests on, open the capture in `evidence/`. Confirm it is the
+2. **Check the evidence, not just the data.** Weed out evidence that only
+   looks independent, and record it as `caveat` on the item: `paid-entry`
+   (an awards festival or competition where the fee buys the laurel),
+   `monthly-awards` (winners every month), `self-written` (an invited Q&A
+   series where they wrote the answers: VoyageLA, Bold Journey, Canvas Rebel,
+   Shoutout) or `pay-to-feature`. The worksheet guesses some of these from
+   the link ("Looks like ..."); confirm or correct each guess. For a festival,
+   check its FilmFreeway page: monthly deadlines, awards with no screenings,
+   dozens of categories or laurels for sale mean `paid-entry`. A juried
+   festival with screenings, a known programme and a selection rate is not.
+   Then, for every exhibit a STRONG or MODERATE rating rests on, open the
+   capture in `evidence/` (in a quick check, open the page itself). Confirm it is the
    real page (not an error or bot check), that it says what the citation
    claims, and, where it matters, that the applicant's name or role appears.
 3. **Re-rate each criterion.** Start from the provisional rating and change it
@@ -2246,7 +2296,9 @@ the answers there. Don't ask again for anything already recorded.
 3. Record each real find in the project file as an evidence item with
    `status: candidate`, `found_via`, and a `quote`: the exact sentence on the
    page that names the applicant or the work. For an award or festival, add a
-   `note` with a sourced fact (entries, countries) when you find one.
+   `note` with a sourced fact (entries, countries) when you find one. Set
+   `caveat` on paid-entry or monthly awards festivals, invited Q&As they
+   wrote themselves and paid features (docs/08).
 4. Skip anything already logged, or marked `rejected`.
    For a big event or launch, most coverage names the event and not the applicant.
    Log two to four of the best as `about: event` with `criteria:

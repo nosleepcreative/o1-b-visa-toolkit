@@ -20,10 +20,15 @@ uv run scripts/o1.py assess ~/CV
 - a provisional rating for each criterion, with the reason;
 - every exhibit with its tier, whether it is tied to you personally, and
   whether it has a capture;
-- flags: unlinked team awards, missing captures, self-made evidence, candidates
-  waiting for review;
+- flags: unlinked team awards, missing captures, self-made evidence,
+  evidence that only looks independent (below), candidates waiting for review;
 - the petition requirements that are not evidence (petitioner, advisory
   opinion, contracts, itinerary, letters).
+
+No screenshots yet? `assess` still works from links alone, for a quick first
+read: it says so in its flags. Build the CV folder and research each project
+first, though. A quick check written straight from web searches misses work
+and gets rewritten.
 
 Then ask Claude to run the o1-assess skill. It checks the captures, re-rates
 with reasons, and writes `out/assessment/assessment.md` with a research to-do list.
@@ -84,7 +89,21 @@ show your role. Set `about: event` on it, and get a letter that says what you di
 - Only student-year recognition, with nothing since.
 - Several criteria resting on one project. Fine, but say so, and look for
   recognition from other work.
-- Awards site listings that anyone can pay to enter.
+- Evidence that only looks independent. Mark it with `caveat` on the item and
+  it drops to a lower tier:
+
+  | `caveat` | What it is | Tier |
+  |---|---|---|
+  | `paid-entry` | an awards festival or competition where the entry fee buys the laurel | 3 |
+  | `monthly-awards` | a festival that names winners every month | 3 |
+  | `self-written` | an invited Q&A series where you wrote the answers (VoyageLA, Bold Journey, Canvas Rebel, Shoutout) | 4 |
+  | `pay-to-feature` | a feature you or your studio paid for | 4 |
+
+  The worksheet guesses `self-written` from known Q&A sites and
+  `monthly-awards` from a month in the name or link, and asks you to confirm.
+  It can't spot a paid-entry festival from its link: check its FilmFreeway
+  page for monthly deadlines, awards without screenings, dozens of categories
+  or laurels for sale.
 
 Rating scale and readiness levels adapted from `case-strength-assessor` in
 [claude_immigration_attorney](https://github.com/juntoku9/claude_immigration_attorney)

@@ -41,6 +41,11 @@ Also search places search engines index poorly:
   once under `outlets` in `profile.yaml` ([11](11-outlet-proof.md)). For an
   award or festival, put the number of entries or countries in `note`.
 - Is it dated? Undated pages are weaker; look for an archive date.
+- Is it really independent? Paid-entry and monthly awards festivals, invited
+  Q&A series you answered yourself, and paid features look like recognition
+  but carry little weight. Log them with a `caveat`
+  ([08](08-assessment.md#common-mistakes-the-check-catches)) so the
+  assessment doesn't count them as tier 1.
 
 ## Record candidates
 

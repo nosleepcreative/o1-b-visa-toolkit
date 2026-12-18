@@ -131,6 +131,7 @@ A worked example lives in
 | `about` | set `event` when the page covers the event or client and never mentions you or your work; it then counts only toward the event's reputation, never as press about you or proof of your role |
 | `note` | a sourced fact for the caption, e.g. number of entries |
 | `criteria[]` | override the default criteria ([02](02-o1b-criteria.md)) |
+| `caveat` | evidence that only looks independent: `paid-entry`, `monthly-awards`, `self-written` or `pay-to-feature`; lowers the default tier ([08](08-assessment.md#common-mistakes-the-check-catches)) |
 | `tier` | override the default strength tier, 1–4 |
 | `status` | `approved` (default), `candidate` (found by research, not yet confirmed) or `rejected` |
 | `found_via` | the search query that found a candidate |

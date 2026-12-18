@@ -38,7 +38,9 @@ the answers there. Don't ask again for anything already recorded.
 3. Record each real find in the project file as an evidence item with
    `status: candidate`, `found_via`, and a `quote`: the exact sentence on the
    page that names the applicant or the work. For an award or festival, add a
-   `note` with a sourced fact (entries, countries) when you find one.
+   `note` with a sourced fact (entries, countries) when you find one. Set
+   `caveat` on paid-entry or monthly awards festivals, invited Q&As they
+   wrote themselves and paid features (docs/08).
 4. Skip anything already logged, or marked `rejected`.
    For a big event or launch, most coverage names the event and not the applicant.
    Log two to four of the best as `about: event` with `criteria:

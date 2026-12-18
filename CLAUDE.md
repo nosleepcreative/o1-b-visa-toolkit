@@ -28,7 +28,7 @@ files below and follow them.
 |---|---|
 | Build or fix their CV | `skills/o1-cv/SKILL.md` |
 | Find press and awards, capture evidence, build the portfolio | `skills/o1-portfolio/SKILL.md` |
-| Know if their case is ready, which criteria to argue | `skills/o1-assess/SKILL.md` |
+| Know if their case is ready, which criteria to argue, or a quick first read from links | `skills/o1-assess/SKILL.md` (quick check: still build the CV folder first) |
 | Plan and draft recommendation letters | `skills/o1-letters/SKILL.md` |
 | Check a petition draft against their records | `skills/o1-verify/SKILL.md` |
 | Respond to an RFE | `skills/o1-rfe/SKILL.md` |
