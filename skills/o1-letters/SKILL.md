@@ -18,6 +18,13 @@ Adapted from `expert-letter-drafter` in
 [claude_immigration_attorney](https://github.com/juntoku9/claude_immigration_attorney)
 (MIT), narrowed to O-1B and to this toolkit's evidence data.
 
+## First, the intake
+
+If there is no CV folder yet, or its `profile.yaml` has no `case:` and
+`sources:` filled in, ask the intake questions in `docs/00-workflow.md`
+("Before anything") in one message before doing anything else, and record
+the answers there. Don't ask again for anything already recorded.
+
 ## Read first
 
 Before judging any evidence, read `docs/criteria/00-overview.md` and the file

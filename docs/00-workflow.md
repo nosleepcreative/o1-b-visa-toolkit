@@ -7,6 +7,45 @@ This toolkit is not legal advice. An immigration attorney decides strategy,
 what gets filed and how it is argued. The toolkit helps you prepare the raw
 material faster and keeps it consistent.
 
+## Before anything: what you already have
+
+Every skill starts here, once. Claude asks these in one message, reads
+whatever you point it to, and records the answers in `profile.yaml` under
+`case:` and `sources:` so no skill asks twice. "I don't have that" is a fine
+answer to any of them.
+
+**Your case**
+
+1. Is this a new petition, an extension for the same work, or a response to
+   an RFE?
+2. What is your field, and the title you use (for example, motion designer
+   and title designer)?
+3. Do you have an attorney or agent yet? A US employer or agent to file for you?
+4. Is there a date to work back from: OPT ending, your current visa expiring,
+   an RFE due date?
+
+**What you already have**
+
+5. A CV or résumé, however old: a file, or a Google Doc link.
+6. Your LinkedIn profile.
+7. Your website or portfolio, and other pages that show your work: Vimeo,
+   IMDb, Behance, ArtStation, Instagram.
+8. Anything already gathered: a press list, award certificates, a press kit,
+   or a past petition (its portfolio often has screenshots of pages that are
+   now gone).
+
+**Where things live**
+
+9. Do you already keep a folder for your CV, awards and press? Where?
+10. Where do your project files live, and is that place shared with anyone?
+11. Do you track projects anywhere: Notion, Airtable, a spreadsheet?
+12. Any clients or projects you can't name or show (an NDA, a contract, an
+    offboarding email)?
+
+Claude reads everything you share before asking anything else, then lists
+what it found and what is still missing. It doesn't ask for passport, visa or
+case numbers at this stage; the attorney collects those.
+
 ## The five things an attorney will ask for
 
 1. **CV.** A detailed record, not a one-page résumé. The attorney uses it to

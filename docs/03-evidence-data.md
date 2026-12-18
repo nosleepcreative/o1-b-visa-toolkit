@@ -27,11 +27,37 @@ CV/                          keep this private; never commit it to a public repo
     rfe/                     RFE analysis and evidence plan
 ```
 
-Start with:
+Start with a new folder, or with the CV folder you already have:
 
 ```
-cp -r templates/cv-folder ~/CV
+uv run scripts/o1.py setup ~/CV
 ```
+
+A new folder gets the full template. An existing one keeps its own names and
+order: `setup` adds only `profile.yaml`, `projects/` and `evidence/` if they
+are missing, and never moves, renames or overwrites anything.
+
+### If you already have a system
+
+| You keep | Where it stays | What the toolkit needs |
+|---|---|---|
+| Certificates, press and letters | Your CV folder, under your own folder names | Nothing; it finds its screenshots by file name |
+| Project files | Your work drive | `folders.work`, and `work_folder` on a project |
+| A project list (Notion, Airtable, a spreadsheet) | Where it is | `folders.tracker`, and `record` on a project |
+| Past petitions | Where they are | `folders.petitions`, so they are never searched |
+
+Keep every project file in the CV folder's `projects/`, not next to the work.
+Work drives are often shared, and these files can hold pay, case strategy and
+draft claims about you.
+
+Your project list and `projects/` do different jobs, so give each fact one home:
+
+- **Your project list** holds every project and its basic facts: title, dates,
+  role, client, credits, press links. Correct those there first.
+- **`projects/`** holds only the projects going into the petition, and only
+  what the petition adds: criteria, tiers, quotes, screenshots, `status`.
+- **Copy one way,** from the list to `projects/`. Don't sync back. Check the two
+  against each other before you file. After filing, leave the filed copy alone.
 
 A worked example lives in
 `examples/mara-ellison/`: a fictional applicant's CV folder, filled in, with mock evidence.
@@ -41,6 +67,9 @@ A worked example lives in
 | Field | Content |
 |---|---|
 | `person` | `name`, `title`, `location`, `email`, `website`, `phone` |
+| `case` | `type` (new, extension, rfe), `attorney`, `petitioner`, `deadline`, `limits[]` (what you can't name or show) |
+| `sources` | what you already have: `cv`, `linkedin`, `links[]`, `other[]` |
+| `folders` | where your own things are: `petitions[]` (folders never searched), `work`, `tracker` |
 | `education[]` | `degree`, `field`, `institution`, `location`, `year` |
 | `experience[]` | `role`, `organization`, `location`, `start`, `end`, `summary` |
 | `teaching[]` | same as experience, plus `courses[]` |
@@ -70,6 +99,7 @@ A worked example lives in
 | `role` | your credited role |
 | `client`, `organization`, `production_company`, `distributor`, `awarding_body`, `format`, `credit` | shown on the project's cover page when present |
 | `video` | link to the work itself (Vimeo, YouTube) |
+| `record`, `work_folder` | the project in your own tracker, and where its files live; for you and Claude, never printed |
 | `stills[]` | images of the work; by default, files named `<id>-01.jpg`, `<id>-02.jpg` and so on, in `evidence/stills/` or any section (see `o1 stills`) |
 | `stills_caption` | heading on the stills page; default "Selected stills" |
 | `collaborators[]` | studios, directors, networks; used by research |
@@ -95,9 +125,10 @@ A worked example lives in
 | `date` | `YYYY-MM-DD`, `YYYY-MM` or `YYYY` |
 | `location`, `pages` | city; print page numbers |
 | `url` | the page to capture |
-| `accessed` | access date for the citation; defaults to the capture date |
+| `accessed` | access date for the citation; defaults to the date of the screenshot file. For screenshots reused from an earlier petition, give the real date, or leave it blank if you don't know it |
 | `quote` | the exact sentence on the page that names you or the work; highlighted in the capture and printed in the caption |
 | `names_applicant` | set `false` when the page lists its own credits and you are not on them (common for team awards); `o1 assess` then stops linking it to you through other items on the project |
+| `about` | set `event` when the page covers the event or client and never mentions you or your work; it then counts only toward the event's reputation, never as press about you or proof of your role |
 | `note` | a sourced fact for the caption, e.g. number of entries |
 | `criteria[]` | override the default criteria ([02](02-o1b-criteria.md)) |
 | `tier` | override the default strength tier, 1–4 |

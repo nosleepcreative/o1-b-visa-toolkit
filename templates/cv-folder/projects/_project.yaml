@@ -22,6 +22,8 @@ collaborators: []      # studios, directors, networks (helps research)
 commission: false
 order: 1               # position in the portfolio; strongest project first
 video: ""              # link to the work itself
+record: ""             # this project in your own tracker, if you keep one
+work_folder: ""        # where its project files live
 stills: []             # images of the work; default <id>-01.jpg, <id>-02.jpg, wherever you file them
 description: >
   Two or three sentences: what it is, what you did, why it mattered.

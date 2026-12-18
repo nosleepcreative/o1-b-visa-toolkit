@@ -24,6 +24,15 @@ Before judging any evidence, read `docs/criteria/00-overview.md` and the file
 for each criterion involved. They quote the regulation and the USCIS Policy
 Manual; base every rating and recommendation on them.
 
+## First, the intake
+
+If there is no CV folder yet, or its `profile.yaml` has no `case:` and
+`sources:` filled in, ask the intake questions in `docs/00-workflow.md`
+("Before anything") in one message together with the inputs below. Don't
+hold up an RFE for them: the deadline comes first, and you can start on the
+notice while the applicant gathers the rest. Don't ask again for anything
+already recorded.
+
 ## Inputs
 
 - The RFE notice. Ask for the PDF or a scan; transcribe it to

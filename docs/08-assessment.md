@@ -45,6 +45,18 @@ Readiness: **DRAFTING VIABLE** (3+ (B) criteria at MODERATE or better, 2+
 STRONG, or a major award), **DRAFTING RISKY** (three at MODERATE or better, or
 two plus a third with some evidence), **NOT READY** (anything less).
 
+## Pursue, hold or drop
+
+The check also says which criteria are worth arguing. **Pursue** means argue
+it. **Hold** means argue it only if a named piece of evidence comes in, such as
+three independent expert letters. **Drop** means leave it out of the petition.
+
+You only need three criteria. Arguing a fourth or fifth on thin, self-made or
+paid-entry evidence doesn't help: the officer reads everything, and weak
+claims make the strong ones look padded. A dropped criterion's best items can
+still support another criterion; a festival selection can back up a lead
+role under (B)(1), for example.
+
 ## "Tied to you"
 
 Independent evidence of a project is not evidence about you until something
@@ -60,6 +72,10 @@ a credits page or a letter that lists your role.
 Check the award page's own credit list too. If it names a team and you are not
 on it, the award recognises the project, not your part in it: set
 `names_applicant: false` on the item and the check stops counting it as yours.
+
+Coverage of a famous event you worked on is the same kind of trap. A news story
+about the event shows that the event has a distinguished reputation. It does not
+show your role. Set `about: event` on it, and get a letter that says what you did.
 
 ## Common mistakes the check catches
 

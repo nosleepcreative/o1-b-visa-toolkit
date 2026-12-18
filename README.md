@@ -38,8 +38,12 @@ that from one set of files.
   /plugin install o1-visa-toolkit@o1-visa-toolkit
   ```
 
-**2. Share what you have.** Your current CV, links to your work, press and
-awards. It doesn't need to be tidy.
+**2. Share what you have.** Claude starts by asking a few setup questions in
+one message: is this a new petition, an extension or an RFE; do you have an
+attorney; is there a date to work back from; and where are your CV or résumé,
+LinkedIn, website and other work links, past petition and project files
+([the full list](docs/00-workflow.md#before-anything-what-you-already-have)).
+Answer what you can; nothing needs to be tidy, and "I don't have that" is fine.
 
 **3. Ask.** For example:
 
@@ -160,8 +164,11 @@ Run these from the toolkit folder. Your data lives outside it, here in
 `~/CV`.
 
 ```bash
-cp -r templates/cv-folder ~/CV
+uv run scripts/o1.py setup ~/CV
 ```
+
+Already have a CV folder? Run `setup` on it. It keeps your folder names and only
+adds what is missing ([how it fits your own system](docs/03-evidence-data.md#if-you-already-have-a-system)).
 
 Fill in `profile.yaml`, and add one file per work in `projects/`
 ([format](docs/03-evidence-data.md)). Then:

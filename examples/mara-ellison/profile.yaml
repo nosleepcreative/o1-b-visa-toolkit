@@ -10,6 +10,19 @@ person:
   email: mara@example.com
   website: https://example.com/mara
 
+case:
+  type: new
+  attorney: Example Immigration Law
+  petitioner: Example Agency (agent)
+  deadline: "2026-06-30"   # OPT ends
+  limits: []
+
+sources:
+  cv: Mara Ellison CV 2025.pdf
+  linkedin: https://example.com/in/mara
+  links: [https://example.com/mara, https://example.com/vimeo/mara]
+  other: []
+
 education:
   - degree: MFA
     field: Motion Media Design

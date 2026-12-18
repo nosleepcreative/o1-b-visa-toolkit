@@ -9,6 +9,7 @@ Every command takes the applicant's CV folder (the one holding profile.yaml
 and projects/). Output goes to <folder>/out/. Screenshots start in evidence/ and
 can be filed in any section of the folder: they are found by file name.
 
+  setup      start a CV folder, or add the toolkit's files to one you already have
   validate   check the data files and report problems
   cv         CAA-ordered CV            -> out/cv/cv.md, out/cv/cv.docx
   list       evidence list, criteria, gaps -> out/exhibits/evidence-list.md, out/exhibits/evidence-list.csv
@@ -36,6 +37,7 @@ import html
 import json
 import os
 import re
+import shutil
 import sys
 from dataclasses import dataclass, field
 from functools import cached_property
@@ -167,7 +169,10 @@ class Exhibit:
 
 
 # Not searched for screenshots: generated files, and petitions as filed.
-SKIP_DIRS = {"out", "99_O1_Visa"}
+def skip_dir(name: str) -> bool:
+    """True for out/ and the visa folder, however its name is punctuated: O1_Visa, "O1 Visa", "o1-visa"."""
+    return name == "out" or re.sub(r"[^a-z0-9]", "", name.lower()) in ("99o1visa", "o1visa")
+
 
 # Subfolder of out/ for each generated file. The skills add letters/ drafts,
 # assessment/assessment.md, petition/<draft>.md and rfe/.
@@ -227,8 +232,11 @@ class Data:
         """Every screenshot (<project>__<id>.png) and still (<project>-01.jpg) by file name. They start in evidence/ and can be
         moved into any section of the CV folder. If a name is there twice, evidence/ wins."""
         found: dict[str, Path] = {}
+        petitions = {str(p).strip("/") for p in (self.profile.get("folders") or {}).get("petitions") or []}
         for folder, dirs, names in os.walk(self.root):
-            dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS and not d.startswith("."))
+            here = Path(folder).relative_to(self.root)
+            dirs[:] = sorted(d for d in dirs if not skip_dir(d) and not d.startswith(".")
+                             and d not in petitions and (here / d).as_posix() not in petitions)
             for n in names:
                 p = Path(folder) / n
                 if ("__" in n or re.search(r"-\d+$", p.stem)) and p.suffix.lower() in IMAGE_EXT:
@@ -297,7 +305,7 @@ def used_outlets(data: Data) -> list[dict]:
 def load(data_dir: str) -> Data:
     root = Path(data_dir).resolve()
     if not (root / "profile.yaml").exists():
-        sys.exit(f"No profile.yaml in {root}. Copy templates/cv-folder to start a new one.")
+        sys.exit(f"No profile.yaml in {root}. Run `o1 setup` on it first; it works on a new folder or one you already have.")
     profile = yaml.safe_load((root / "profile.yaml").read_text()) or {}
     projects = []
     for f in sorted((root / "projects").glob("*.yaml")):
@@ -827,9 +835,16 @@ def cmd_list(data: Data, args) -> None:
 LINK_TYPES = ("credit", "interview", "letter", "contract", "commission")
 
 
+def event_only(ex) -> bool:
+    """Coverage of the event or client (`about: event`), not of the applicant or their work."""
+    return (ex.ev if isinstance(ex, Exhibit) else ex).get("about") == "event"
+
+
 def linked(ex: Exhibit, data: Data) -> str:
     """How an exhibit is tied to the applicant personally, or '' if it is not."""
     if ex.ev.get("names_applicant") is False:  # its own credit list leaves them out
+        return ""
+    if event_only(ex):  # a contract proves the job, not that this article is about them
         return ""
     if ex.ev.get("quote"):
         return "name highlighted"
@@ -844,6 +859,9 @@ def linked(ex: Exhibit, data: Data) -> str:
 def rate(exs: list[Exhibit], data: Data, criterion: str = "") -> tuple[str, str]:
     if not exs:
         return "INSUFFICIENT", "no approved exhibits"
+    if all(event_only(x) for x in exs):
+        return "WEAK", "shows the event's reputation only, not the applicant's role in it"
+    exs = [x for x in exs if not event_only(x)]
     t1 = [x for x in exs if x.tier == 1 and x.ev.get("names_applicant") is not False]
     t1_linked = [x for x in t1 if linked(x, data)]
     sources = {x.ev.get("source") for x in t1_linked}
@@ -900,14 +918,23 @@ def cmd_assess(data: Data, args) -> None:
     for ex in exs:
         caps = data.captures(ex)
         md.append(f"| {ex.project.get('title', '')} | {ex.ev.get('source', '')} | {ex.ev.get('type', '')} | {ex.tier} "
-                  f"| {linked(ex, data) or '**no**'} | {'yes' if caps else '**missing**'} | {', '.join(ex.criteria)} |")
+                  f"| {'event only' if event_only(ex) else linked(ex, data) or '**no**'} | {'yes' if caps else '**missing**'} | {', '.join(ex.criteria)} |")
 
     flags = []
+    for proj in data.projects:
+        mine = [x for x in exs if x.project is proj]
+        if any(event_only(x) for x in mine) and not any(x.ev.get("type") in ("letter", "credit") or x.ev.get("quote") for x in mine):
+            flags.append(f"{proj.get('title', proj['id'])}: the event's reputation is shown, but nothing describes what the "
+                         "applicant did. Get a letter from the client or producer about their role.")
     for ex in exs:
         t, crit = ex.ev.get("type"), ex.criteria
         if ex.ev.get("names_applicant") is False:
             flags.append(f"{ex.ref} lists its own credits and the applicant is not on them. "
                          "It recognises the project, not their part in it.")
+        elif event_only(ex):
+            if set(crit) - {"lead-role-productions", "critical-role-orgs"}:
+                flags.append(f"{ex.ref} is about the event, not the applicant. It can only support the event's "
+                             "reputation, under (B)(1) or (B)(3). Change its `criteria`.")
         elif ex.tier == 1 and not linked(ex, data):
             flags.append(f"{ex.ref} shows the work but not the applicant's role. "
                          "Add a credit, a `quote` with their name, or a letter on the same project.")
@@ -916,7 +943,7 @@ def cmd_assess(data: Data, args) -> None:
         if needs_outlet(ex) and outlet_gap(data, ex):
             flags.append(f"{ex.ref}: {outlet_gap(data, ex)}. Record the outlet's circulation, readership or "
                          "traffic under `outlets` in profile.yaml and capture the source (docs/11-outlet-proof.md).")
-        if t in ("publication", "other") or ex.tier == 4:
+        if t == "publication" or ex.tier == 4:
             flags.append(f"{ex.ref} is self-generated (tier 4): corroboration only.")
         if "major-award" in crit:
             flags.append(f"{ex.ref} is argued as a major award (A). Confirm with the attorney; most design awards belong under (B)(5).")
@@ -1074,7 +1101,7 @@ def cmd_letters(data: Data, args) -> None:
                 b.append("Verified evidence the letter may cite (by name, not exhibit number):\n")
                 for ex in evs:
                     caps = data.captures(ex)
-                    tag = " (does not name the applicant)" if ex.ev.get("names_applicant") is False else ""
+                    tag = " (about the event, not the applicant)" if event_only(ex) else " (does not name the applicant)" if ex.ev.get("names_applicant") is False else ""
                     b.append(f"- {citation(ex, caps[0] if caps else None)}{tag}")
             else:
                 b.append("No verified evidence for this project yet. The letter can describe the applicant's role "
@@ -1188,7 +1215,7 @@ def fact_base(data: Data) -> dict:
                 st = ev.get("status", "approved")
                 urls[norm_url(ev["url"])] = f"{pr.get('title')}: {ev.get('source', ev.get('id'))}" + (
                     f" [{st}]" if st != "approved" else "") + (
-                    " [does not name you]" if ev.get("names_applicant") is False else "")
+                    " [about the event, not you]" if event_only(ev) else " [does not name you]" if ev.get("names_applicant") is False else "")
     return {"names": [n for n in names if n], "roles": roles, "orgs": orgs, "titles": titles, "urls": urls}
 
 
@@ -1235,7 +1262,7 @@ def cmd_facts(data: Data, args) -> None:
     for ex in data.exhibits():
         e = ex.ev
         item = "; ".join(str(x) for x in (e.get("source"), e.get("title"), e.get("result")) if x)
-        names = ("no, recognises the project" if e.get("names_applicant") is False else "yes" if e.get("quote")
+        names = ("no, about the event" if event_only(e) else "no, recognises the project" if e.get("names_applicant") is False else "yes" if e.get("quote")
                  else "yes" if e.get("type") in LINK_TYPES else f"tied {linked(ex, data)}" if linked(ex, data) else "not checked")
         L.append(f"| {item} | {names} | {e.get('url', '')} |")
     if used_outlets(data):
@@ -1293,7 +1320,7 @@ def cmd_verify(data: Data, args) -> None:
         if not mine:
             F.append(("WARNING", "Link not in your records", f"{u}" + (f" (HTTP {status})" if status else "") +
                       ". Confirm it is about you and your work."))
-        elif "[does not name you]" in mine or "candidate]" in mine:
+        elif "[does not name you]" in mine or "[about the event, not you]" in mine or "candidate]" in mine:
             F.append(("CRITICAL", "Link to evidence you flagged", f"{u} is {mine}."))
         if bad:
             sev = "CRITICAL" if status in ("404", "410", "URLError", "gaierror") else "WARNING"
@@ -1543,7 +1570,6 @@ def cmd_shots(data: Data, args, quiet: bool = False) -> None:
 
 def cmd_capture(data: Data, args) -> None:
     """Capture every page one at a time, so one failing site does not stop the rest."""
-    import shutil
     import subprocess
 
     cmd_shots(data, args, quiet=True)
@@ -1639,8 +1665,8 @@ def slice_capture(src: Path, dest_dir: Path, max_pages: int, crop: list | None) 
 
 
 def accessed(ex: Exhibit, cap_file: Path | None) -> str:
-    if ex.ev.get("accessed"):
-        return nice_date(ex.ev["accessed"])
+    if "accessed" in ex.ev:  # left blank: an older screenshot whose date is not known, so print none
+        return nice_date(ex.ev["accessed"]) if ex.ev["accessed"] else ""
     if cap_file and ex.ev.get("url"):
         return dt.date.fromtimestamp(cap_file.stat().st_mtime).strftime("%B %-d, %Y")
     return ""
@@ -2294,12 +2320,84 @@ def cmd_all_docs(args) -> None:
     print(f"wrote {out} from {len(docs)} docs")
 
 
+# -------------------------------------------------------------------- setup
+
+# Words that identify a CV section in a folder name, for people who already have their own layout.
+SECTION_WORDS = {
+    "About you": "about|bio|headshot|press kit", "Education": "education|degree|diploma|school",
+    "Work experience": "experience|employment|work history|jobs", "Awards": "award|honou?rs|prize",
+    "Exhibitions and screenings": "exhibition|screening|festival|shows", "Commissions": "commission|client work",
+    "Press about you": "bibliography|press$|press coverage|articles", "Writing by you": "publication|writing",
+    "Talks and workshops": "lecture|talk|workshop|speaking|panel", "Collections": "collection",
+    "Clients": "client list|clients$", "References and letters": "reference|recommendation|letters",
+}
+PETITION_WORDS = r"\b(visa(?! card)|petition|immigration|uscis|o ?1 ?[ab]?)\b"
+
+
+def cmd_setup(args) -> None:
+    """New folder: copy the template. Existing folder: add only what is missing; never move, rename or overwrite."""
+    root, template = Path(args.data).expanduser().resolve(), REPO / "templates" / "cv-folder"
+    if root == REPO or REPO in root.parents and "my-demos" not in root.parts:
+        sys.exit("That folder is inside the toolkit, which is public. Choose a private folder outside it.")
+    if root.exists() and not root.is_dir():
+        sys.exit(f"{root} is a file, not a folder.")
+    for p in (root, *root.parents):
+        if (p / ".git").exists():
+            print(f"warning: {p} is a git repository. Make sure it is never published with this folder in it.", file=sys.stderr)
+            break
+    dirs = sorted(d.name for d in root.iterdir() if d.is_dir() and not d.name.startswith(".")) if root.exists() else []
+    had_files = root.exists() and any(not f.name.startswith(".") for f in root.iterdir())
+    had_profile = (root / "profile.yaml").exists()
+    plain = {d: re.sub(r"[^a-z0-9]+", " ", d.lower()).strip() for d in dirs}
+    petitions = [d for d in dirs if re.search(PETITION_WORDS, plain[d])]
+    if not had_files:
+        shutil.copytree(template, root, dirs_exist_ok=True)
+        added, petitions = ["the full CV folder template"], ["99_O1_Visa"]
+    else:
+        added = []
+        for rel in ("profile.yaml", "projects/_project.yaml"):
+            if not (root / rel).exists() and not (rel.startswith("projects") and any((root / "projects").glob("*.yaml"))):
+                (root / rel).parent.mkdir(exist_ok=True)
+                shutil.copyfile(template / rel, root / rel)
+                added.append(rel)
+        if not (root / "evidence").exists():
+            (root / "evidence").mkdir()
+            added.append("evidence/")
+    if had_profile:
+        print("profile.yaml was already there and is unchanged. Add `case:`, `sources:` and `folders:` blocks by hand if it has none (templates/cv-folder/profile.yaml).")
+    else:
+        pf = root / "profile.yaml"
+        text = pf.read_text()
+        for key, value in (("petitions", petitions), ("work", args.work or ""), ("tracker", args.tracker or "")):
+            line = f"  {key}: {json.dumps(value, ensure_ascii=False)}"
+            text = re.sub(rf"(?m)^  {key}: (\[[^\]]*\]|\"\")", lambda _: line, text, count=1)
+        pf.write_text(text)
+    print(f"{root}\nadded: {', '.join(added) or 'nothing, it was already set up'}")
+    if had_files:
+        print("nothing was moved, renamed or overwritten")
+        missing = []
+        for label, words in SECTION_WORDS.items():
+            hits = [d for d in dirs if re.search(rf"\b({words})", plain[d])]
+            if hits:
+                print(f"  {label}: {', '.join(hits)}")
+            else:
+                missing.append(label.lower())
+        if missing:
+            print(f"  no folder found for: {', '.join(missing)}. Fine if you keep them elsewhere")
+        if not had_profile:
+            print(f"  past petitions, never searched: {', '.join(petitions) or 'none found'}. Correct this under folders.petitions in profile.yaml")
+
+
 # --------------------------------------------------------------------- main
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(prog="o1", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
+    su = sub.add_parser("setup", help="start a CV folder, or add the toolkit's files to one you already have")
+    su.add_argument("data", help="a new folder, or your existing CV folder")
+    su.add_argument("--work", help="where your project files live, if that is somewhere else")
+    su.add_argument("--tracker", help="link or path to your project list (Notion, Airtable, a spreadsheet)")
     st = sub.add_parser("stills", help="pull frames from your own video file into evidence/stills/")
     st.add_argument("data")
     st.add_argument("project", help="project id (its file name without .yaml)")
@@ -2328,6 +2426,8 @@ def main() -> None:
         return cmd_all_docs(args)
     if args.cmd == "word-templates":
         return cmd_word_templates(args)
+    if args.cmd == "setup":
+        return cmd_setup(args)
     data = load(args.data)
     for p in data.problems:
         print(f"warning: {p}", file=sys.stderr)

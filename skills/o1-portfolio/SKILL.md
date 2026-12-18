@@ -1,6 +1,6 @@
 ---
 name: o1-portfolio
-description: Research press, awards and festival coverage for each of an O-1 / O-1B applicant's projects, capture evidence screenshots with shot-scraper, map evidence to O-1B criteria, and assemble the evidence list and evidence portfolio (PDF and Google Doc). Use after the CV CV folder exists (see o1-cv), or when someone asks to find press for their work, screenshot evidence, or build their O-1 portfolio.
+description: Research press, awards and festival coverage for each of an O-1 / O-1B applicant's projects, capture evidence screenshots with shot-scraper, map evidence to O-1B criteria, and assemble the evidence list and evidence portfolio (PDF and Google Doc). Use after the CV folder exists (see o1-cv), or when someone asks to find press for their work, screenshot evidence, or build their O-1 portfolio.
 ---
 
 # O-1 evidence portfolio
@@ -22,6 +22,13 @@ The plugin root is two levels above this file's directory:
 
 If there is no CV folder yet (no `profile.yaml`), run the `o1-cv` skill first.
 
+## First, the intake
+
+If there is no CV folder yet, or its `profile.yaml` has no `case:` and
+`sources:` filled in, ask the intake questions in `docs/00-workflow.md`
+("Before anything") in one message before doing anything else, and record
+the answers there. Don't ask again for anything already recorded.
+
 ## Phase 1: research
 
 1. `uv run <root>/scripts/o1.py research <data>` writes `out/exhibits/research-queries.md`.
@@ -33,6 +40,11 @@ If there is no CV folder yet (no `profile.yaml`), run the `o1-cv` skill first.
    page that names the applicant or the work. For an award or festival, add a
    `note` with a sourced fact (entries, countries) when you find one.
 4. Skip anything already logged, or marked `rejected`.
+   For a big event or launch, most coverage names the event and not the applicant.
+   Log two to four of the best as `about: event` with `criteria:
+   [lead-role-productions]`, and look for a letter that describes their role.
+   Before logging client work, ask about confidentiality: what the contract or
+   offboarding email allows them to name and show.
 5. Show the applicant a table of candidates and ask which to approve. Set
    `status: approved` or `rejected` accordingly. Do not approve on their
    behalf.

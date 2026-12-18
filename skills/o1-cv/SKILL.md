@@ -32,17 +32,43 @@ The plugin root is two levels above this file's directory. In it:
 0. **Pick a route.** If the applicant only wants a document to fill in, give
    them `templates/word/O-1 CV template (CAA).docx`, walk them through the
    sections, and skip the rest. Otherwise continue.
-1. **Set up the CV folder.** Ask where to keep it (default `~/CV`).
-   It holds personal data: it must not live inside a public repo. Copy
-   `templates/cv-folder/` there. It holds the toolkit's files and the applicant's
-   originals; its `README.md` says what goes where. An older folder with only
-   `profile.yaml`, `projects/` and `evidence/` still works. Offer to file the
-   applicant's own documents; don't move them without asking. It can hold contracts and pay records: open
-   only what the step needs.
-2. **Gather sources.** Ask for an existing CV (PDF, DOCX, Google Doc link),
-   portfolio site, IMDb or LinkedIn page. Read them fully. If the applicant has
-   nothing written, interview them one section at a time, following the CAA
-   order.
+1. **Ask what they already have, before creating anything.** Many people
+   have a CV, a LinkedIn page, a website and a system for their files; fit
+   into it. Skip this if `profile.yaml` already has `case:` and `sources:`
+   filled in. Otherwise ask the intake questions in
+   `docs/00-workflow.md` ("Before anything") in one message: their case
+   (new, extension or RFE; field and title; attorney; a date to work back
+   from), what they have (CV or résumé, LinkedIn, website and other profiles,
+   anything already gathered, past petitions) and where things live (CV
+   folder, project files, tracker, clients they can't name). Don't ask them
+   one by one, and accept "I don't have that".
+
+   Look at what they point to (read only) and say how you would connect it.
+   Then run setup on their folder, or on a new one (default `~/CV`):
+   ```bash
+   uv run <root>/scripts/o1.py setup <folder> --work "<path>" --tracker "<link>"
+   ```
+   It gives a new folder the full template. In an existing folder it adds only
+   `profile.yaml`, `projects/` and `evidence/`, and keeps their names and order.
+   Check the past petitions it lists under `folders.petitions`. Then record
+   their answers under `case:` and `sources:` in `profile.yaml`.
+   - It holds personal data: never inside a public repo, and never in a shared
+     drive. Project files (`projects/*.yaml`) stay here, not next to the work.
+   - If the folder has its own rules (a README, `CLAUDE.md` or a change log),
+     read and follow them.
+   - Don't move or rename their files without asking. Open contracts and pay
+     records only when a step needs them.
+2. **Read every source before asking more.** Read each one in `sources:`
+   fully: the CV or résumé, LinkedIn, the website and other profiles. If
+   LinkedIn or another page blocks reading, ask for a PDF export or a paste.
+   If they have a tracker, take titles, dates, roles, credits and press links
+   from it, put its link in each project's `record`, and tell them about
+   mistakes you find so they fix them at the source. For a past petition,
+   reuse its screenshots; leave `accessed` blank unless the date is known.
+   Where sources disagree (a title, a date), list the differences and ask
+   which is right. Then tell the applicant what you found and what is still
+   missing. If they have nothing written, interview them one section at a
+   time, following the CAA order.
 3. **Write profile.yaml.** Education, experience, teaching, lectures, judging,
    service, organizations, skills, languages, clients.
 4. **Write one project file per work.** Anything tied to a work (awards,

@@ -18,6 +18,13 @@ Adapted from `case-strength-assessor` in
 (MIT). For a full attorney-side case assessment or petition drafting, point the
 applicant there and hand over `out/exhibits/evidence-list.md` and `out/assessment/assessment.md`.
 
+## First, the intake
+
+If there is no CV folder yet, or its `profile.yaml` has no `case:` and
+`sources:` filled in, ask the intake questions in `docs/00-workflow.md`
+("Before anything") in one message before doing anything else, and record
+the answers there. Don't ask again for anything already recorded.
+
 ## Read first
 
 Before judging any evidence, read `docs/criteria/00-overview.md` and the file
@@ -57,22 +64,34 @@ first.
    - Quantity. One article is MODERATE at best, however good.
    - Dates. O-1B looks at sustained recognition; a cluster from one student
      year is weaker than a run across several years.
-4. **Decide readiness.** DRAFTING VIABLE: at least three (B) criteria at
+4. **Say which criteria to argue.** Give each criterion a call:
+   **Pursue** (argue it), **Hold** (argue it only if a named piece of
+   evidence comes in), or **Drop** (leave it out of the petition). Drop a
+   criterion when the evidence is thin, self-made or paid-entry and no
+   realistic research would fix it. Weak claims don't add up to a case: an
+   officer reads the whole record, and padding makes the strong exhibits look
+   weaker too. Say which exhibits to leave out entirely, not just which
+   criterion. Evidence from a dropped criterion can still support another
+   one (a festival selection under (B)(1), for example).
+5. **Decide readiness.** DRAFTING VIABLE: at least three (B) criteria at
    MODERATE or better, two of them STRONG (or a major award). DRAFTING RISKY:
    three on paper, several thin. NOT READY: fewer than three.
-5. **Write `out/assessment/assessment.md`** in this order:
+6. **Write `out/assessment/assessment.md`** in this order:
    1. Summary (5-8 sentences): readiness, the criteria to lead with, the one
       thing that would change the picture most.
    2. Table: criterion | rating | key exhibits | what it rests on | gap.
-   3. Misclassifications and overstated items.
-   4. Research to-do, most valuable first. Be specific: "a letter from the
+   3. Which criteria to argue: criterion | Pursue / Hold / Drop | why
+      (for Hold, the evidence that would turn it into Pursue).
+   4. Misclassifications and overstated items.
+   5. Research to-do, most valuable first. Be specific: "a letter from the
       studio naming your role on the title sequence", not "more letters".
-   5. Petition requirements still open (copy the checklist from the
+   6. Petition requirements still open (copy the checklist from the
       worksheet, ticking only what the applicant has confirmed).
-   6. Next step: which toolkit step to run (o1-portfolio research for named
+   7. Next step: which toolkit step to run (o1-portfolio research for named
       projects, capture, or hand-off to the attorney).
-6. **Feed the gaps back.** Offer to run o1-portfolio research on the to-do
-   items. Do not add evidence yourself without the applicant's approval.
+7. **Feed the gaps back.** Offer to run o1-portfolio research on the to-do
+   items, skipping those for dropped criteria. Do not add evidence yourself
+   without the applicant's approval.
 
 ## Rules
 
@@ -82,3 +101,5 @@ first.
 - Candidates do not count until approved; name what would approve them.
 - Do not draft petition language or expert letters here.
 - Never call it a likelihood of approval.
+- Recommend dropping a criterion when the evidence warrants it. Fewer,
+  stronger criteria beat a long list of weak ones.

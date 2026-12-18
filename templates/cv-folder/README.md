@@ -9,6 +9,9 @@ CV, and so does the toolkit's CV. Match them by name, not number: the CV skips
 sections you have nothing for, so your awards may be section 3 there and
 `04_Awards` here.
 
+**Already have a CV folder?** Keep it. Run `o1 setup` on it and the toolkit works
+around your own names and order.
+
 **Start here:** copy this folder, rename it (for example `CV`), and file this
 year's work first. Then go back one year at a time.
 

@@ -22,6 +22,13 @@ Adapted from `petition-audit` in
 (MIT), turned around: that skill checks a draft against the attorney's
 documents; this one checks it against what the applicant knows is true.
 
+## First, the intake
+
+If there is no CV folder yet, or its `profile.yaml` has no `case:` and
+`sources:` filled in, ask the intake questions in `docs/00-workflow.md`
+("Before anything") in one message before doing anything else, and record
+the answers there. Don't ask again for anything already recorded.
+
 ## Read first
 
 `docs/criteria/00-overview.md` and the criterion files for the criteria the

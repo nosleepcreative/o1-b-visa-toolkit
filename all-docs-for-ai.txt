@@ -46,6 +46,45 @@ This toolkit is not legal advice. An immigration attorney decides strategy,
 what gets filed and how it is argued. The toolkit helps you prepare the raw
 material faster and keeps it consistent.
 
+## Before anything: what you already have
+
+Every skill starts here, once. Claude asks these in one message, reads
+whatever you point it to, and records the answers in `profile.yaml` under
+`case:` and `sources:` so no skill asks twice. "I don't have that" is a fine
+answer to any of them.
+
+**Your case**
+
+1. Is this a new petition, an extension for the same work, or a response to
+   an RFE?
+2. What is your field, and the title you use (for example, motion designer
+   and title designer)?
+3. Do you have an attorney or agent yet? A US employer or agent to file for you?
+4. Is there a date to work back from: OPT ending, your current visa expiring,
+   an RFE due date?
+
+**What you already have**
+
+5. A CV or résumé, however old: a file, or a Google Doc link.
+6. Your LinkedIn profile.
+7. Your website or portfolio, and other pages that show your work: Vimeo,
+   IMDb, Behance, ArtStation, Instagram.
+8. Anything already gathered: a press list, award certificates, a press kit,
+   or a past petition (its portfolio often has screenshots of pages that are
+   now gone).
+
+**Where things live**
+
+9. Do you already keep a folder for your CV, awards and press? Where?
+10. Where do your project files live, and is that place shared with anyone?
+11. Do you track projects anywhere: Notion, Airtable, a spreadsheet?
+12. Any clients or projects you can't name or show (an NDA, a contract, an
+    offboarding email)?
+
+Claude reads everything you share before asking anything else, then lists
+what it found and what is still missing. It doesn't ask for passport, visa or
+case numbers at this stage; the attorney collects those.
+
 ## The five things an attorney will ask for
 
 1. **CV.** A detailed record, not a one-page résumé. The attorney uses it to
@@ -364,11 +403,37 @@ CV/                          keep this private; never commit it to a public repo
     rfe/                     RFE analysis and evidence plan
 ```
 
-Start with:
+Start with a new folder, or with the CV folder you already have:
 
 ```
-cp -r templates/cv-folder ~/CV
+uv run scripts/o1.py setup ~/CV
 ```
+
+A new folder gets the full template. An existing one keeps its own names and
+order: `setup` adds only `profile.yaml`, `projects/` and `evidence/` if they
+are missing, and never moves, renames or overwrites anything.
+
+### If you already have a system
+
+| You keep | Where it stays | What the toolkit needs |
+|---|---|---|
+| Certificates, press and letters | Your CV folder, under your own folder names | Nothing; it finds its screenshots by file name |
+| Project files | Your work drive | `folders.work`, and `work_folder` on a project |
+| A project list (Notion, Airtable, a spreadsheet) | Where it is | `folders.tracker`, and `record` on a project |
+| Past petitions | Where they are | `folders.petitions`, so they are never searched |
+
+Keep every project file in the CV folder's `projects/`, not next to the work.
+Work drives are often shared, and these files can hold pay, case strategy and
+draft claims about you.
+
+Your project list and `projects/` do different jobs, so give each fact one home:
+
+- **Your project list** holds every project and its basic facts: title, dates,
+  role, client, credits, press links. Correct those there first.
+- **`projects/`** holds only the projects going into the petition, and only
+  what the petition adds: criteria, tiers, quotes, screenshots, `status`.
+- **Copy one way,** from the list to `projects/`. Don't sync back. Check the two
+  against each other before you file. After filing, leave the filed copy alone.
 
 A worked example lives in
 `examples/mara-ellison/`: a fictional applicant's CV folder, filled in, with mock evidence.
@@ -378,6 +443,9 @@ A worked example lives in
 | Field | Content |
 |---|---|
 | `person` | `name`, `title`, `location`, `email`, `website`, `phone` |
+| `case` | `type` (new, extension, rfe), `attorney`, `petitioner`, `deadline`, `limits[]` (what you can't name or show) |
+| `sources` | what you already have: `cv`, `linkedin`, `links[]`, `other[]` |
+| `folders` | where your own things are: `petitions[]` (folders never searched), `work`, `tracker` |
 | `education[]` | `degree`, `field`, `institution`, `location`, `year` |
 | `experience[]` | `role`, `organization`, `location`, `start`, `end`, `summary` |
 | `teaching[]` | same as experience, plus `courses[]` |
@@ -407,6 +475,7 @@ A worked example lives in
 | `role` | your credited role |
 | `client`, `organization`, `production_company`, `distributor`, `awarding_body`, `format`, `credit` | shown on the project's cover page when present |
 | `video` | link to the work itself (Vimeo, YouTube) |
+| `record`, `work_folder` | the project in your own tracker, and where its files live; for you and Claude, never printed |
 | `stills[]` | images of the work; by default, files named `<id>-01.jpg`, `<id>-02.jpg` and so on, in `evidence/stills/` or any section (see `o1 stills`) |
 | `stills_caption` | heading on the stills page; default "Selected stills" |
 | `collaborators[]` | studios, directors, networks; used by research |
@@ -432,9 +501,10 @@ A worked example lives in
 | `date` | `YYYY-MM-DD`, `YYYY-MM` or `YYYY` |
 | `location`, `pages` | city; print page numbers |
 | `url` | the page to capture |
-| `accessed` | access date for the citation; defaults to the capture date |
+| `accessed` | access date for the citation; defaults to the date of the screenshot file. For screenshots reused from an earlier petition, give the real date, or leave it blank if you don't know it |
 | `quote` | the exact sentence on the page that names you or the work; highlighted in the capture and printed in the caption |
 | `names_applicant` | set `false` when the page lists its own credits and you are not on them (common for team awards); `o1 assess` then stops linking it to you through other items on the project |
+| `about` | set `event` when the page covers the event or client and never mentions you or your work; it then counts only toward the event's reputation, never as press about you or proof of your role |
 | `note` | a sourced fact for the caption, e.g. number of entries |
 | `criteria[]` | override the default criteria ([02](02-o1b-criteria.md)) |
 | `tier` | override the default strength tier, 1–4 |
@@ -897,6 +967,18 @@ Readiness: **DRAFTING VIABLE** (3+ (B) criteria at MODERATE or better, 2+
 STRONG, or a major award), **DRAFTING RISKY** (three at MODERATE or better, or
 two plus a third with some evidence), **NOT READY** (anything less).
 
+## Pursue, hold or drop
+
+The check also says which criteria are worth arguing. **Pursue** means argue
+it. **Hold** means argue it only if a named piece of evidence comes in, such as
+three independent expert letters. **Drop** means leave it out of the petition.
+
+You only need three criteria. Arguing a fourth or fifth on thin, self-made or
+paid-entry evidence doesn't help: the officer reads everything, and weak
+claims make the strong ones look padded. A dropped criterion's best items can
+still support another criterion; a festival selection can back up a lead
+role under (B)(1), for example.
+
 ## "Tied to you"
 
 Independent evidence of a project is not evidence about you until something
@@ -912,6 +994,10 @@ a credits page or a letter that lists your role.
 Check the award page's own credit list too. If it names a team and you are not
 on it, the award recognises the project, not your part in it: set
 `names_applicant: false` on the item and the check stops counting it as yours.
+
+Coverage of a famous event you worked on is the same kind of trap. A news story
+about the event shows that the event has a distinguished reputation. It does not
+show your role. Set `about: event` on it, and get a letter that says what you did.
 
 ## Common mistakes the check catches
 

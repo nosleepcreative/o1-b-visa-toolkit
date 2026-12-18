@@ -1,5 +1,5 @@
 # Your details. The toolkit builds your CV from this file and projects/.
-# Start by copying the whole folder:  cp -r templates/cv-folder ~/CV
+# `o1 setup <folder>` puts this file in a new folder or in the one you already have.
 # Keep it out of any public repo.
 #
 # Anything tied to one project (awards, press, festivals, credits) goes in
@@ -12,6 +12,27 @@ person:
   location: ""
   email: ""
   website: ""
+
+# Your case. Filled in at the start (docs/00-workflow.md), so no skill asks twice.
+case:
+  type: ""             # new | extension | rfe
+  attorney: ""         # firm or name, if you have one
+  petitioner: ""       # US employer or agent filing for you, if known
+  deadline: ""         # a date to work back from: OPT end, visa expiry, RFE due date
+  limits: []           # clients or projects you can't name or show, and why
+
+# What you already have. Claude reads these before asking you anything else.
+sources:
+  cv: ""               # path or link to your current CV or résumé, however old
+  linkedin: ""
+  links: []            # website or portfolio, Vimeo, IMDb, Behance, ArtStation, Instagram
+  other: []            # press list, press kit, certificates, a past petition
+
+# Where your things already are. The toolkit works around your own system.
+folders:
+  petitions: ["99_O1_Visa"]   # past petitions in this folder; never searched or changed
+  work: ""                    # where project files live, if elsewhere; only read
+  tracker: ""                 # your project list: Notion, Airtable, a spreadsheet
 
 education:
   - degree: ""         # MFA, BFA, BA ...
