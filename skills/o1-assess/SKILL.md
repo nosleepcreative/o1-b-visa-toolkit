@@ -70,7 +70,8 @@ Read `docs/02-o1b-criteria.md` and `docs/08-assessment.md`. Pick a route:
    `monthly-awards` (winners every month), `self-written` (an invited Q&A
    series where they wrote the answers: VoyageLA, Bold Journey, Canvas Rebel,
    Shoutout), `pay-to-feature`, `exhibitor` (their own table or booth at an
-   art book fair, zine fest or market: never a lead role under (B)(1)),
+   art book fair, zine fest or market: never a lead role under (B)(1). Some
+   fairs are selective, so look up the acceptance rate and put it in `note`),
    `participation` (a tier many entrants get: quarter- or semi-finalist,
    draft selection, an "excellence" badge) or `student-only` (a competition
    open only to students). The worksheet guesses some of these from
@@ -100,18 +101,38 @@ Read `docs/02-o1b-criteria.md` and `docs/08-assessment.md`. Pick a route:
    - Quantity. One article is MODERATE at best, however good.
    - Dates. O-1B looks at sustained recognition; a cluster from one student
      year is weaker than a run across several years.
-4. **Say which criteria to argue.** Give each criterion a call:
-   **Pursue** (argue it), **Hold** (argue it only if a named piece of
-   evidence comes in), or **Drop** (leave it out of the petition). Drop a
-   criterion when the evidence is thin, self-made or paid-entry and no
-   realistic research would fix it. Weak claims don't add up to a case: an
+4. **Say which criteria to argue.** Give each criterion two calls: one on
+   today's evidence, and one if the letters come in. Most applicants can get
+   letters, so show both without being asked.
+   - **Pursue:** the evidence is strong enough to argue.
+   - **Hold:** not yet; one named, obtainable document would change it. Name
+     the document. "More evidence" is not a Hold.
+   - **Drop:** nothing realistic would fix it. Leave it out and spend no
+     time on it. If you can't name the document, it's a Drop.
+
+   Rank the Holds, easiest and most valuable first, so the next criterion to
+   work on is obvious. A list where nearly everything is a Hold hasn't
+   decided anything: look again. Weak claims don't add up to a case: an
    officer reads the whole record, and padding makes the strong exhibits look
    weaker too. Say which exhibits to leave out entirely, not just which
    criterion. Evidence from a dropped criterion can still support another
    one (a festival selection under (B)(1), for example).
    Two cases are **Hold**, not Drop: work for an employer who hasn't
-   credited them publicly (an employer letter would prove it), and a
-   criterion whose searches were blocked or never run.
+   credited them publicly, and a criterion whose searches were blocked or
+   never run (the Hold names the searches to finish).
+
+   For the call with letters, assume each letter is true, specific and
+   signed by someone who knows the work. Don't change the rating: a letter
+   nobody has read is not evidence. What letters can do:
+   - **Can move to Pursue:** (B)(3), if the organization's reputation is
+     proven separately, and (B)(5), if the writers' standing is shown.
+   - **Help, but need a document behind them:** (B)(4), published figures or
+     reviews.
+   - **Can't prove:** (A); (B)(1), which needs a contract, credit, publicity
+     or review naming their role; (B)(2); and (B)(6), which needs pay records
+     and a wage comparison.
+
+   (B)(1) and (B)(3) also need a future role, shown by contracts or deal memos.
 5. **Decide readiness.** DRAFTING VIABLE: at least three (B) criteria at
    MODERATE or better, two of them STRONG (or a major award). DRAFTING RISKY:
    three on paper, several thin. NOT READY: fewer than three.
@@ -119,8 +140,12 @@ Read `docs/02-o1b-criteria.md` and `docs/08-assessment.md`. Pick a route:
    1. Summary (5-8 sentences): readiness, the criteria to lead with, the one
       thing that would change the picture most.
    2. Table: criterion | rating | key exhibits | what it rests on | gap.
-   3. Which criteria to argue: criterion | Pursue / Hold / Drop | why
-      (for Hold, the evidence that would turn it into Pursue).
+   3. Which criteria to argue: criterion | call today | call with letters |
+      still needed (the exact document). Put a one-line meaning of Pursue,
+      Hold and Drop above the table, and the Holds in order below it. Say
+      how many criteria reach Pursue with letters, since three are needed,
+      and which Hold is the best candidate for the next one. Say that the
+      letters are assumed, not collected.
    4. Misclassifications and overstated items.
    5. Research to-do, most valuable first. Be specific: "a letter from the
       studio naming your role on the title sequence", not "more letters".

@@ -21,6 +21,8 @@ case:
   petitioner: ""       # US employer or agent filing for you, if known
   deadline: ""         # a date to work back from: OPT end, visa expiry, RFE due date
   limits: []           # clients or projects you can't name or show, and why
+  role_documents: []   # contracts, credit lists, call sheets or publicity that name you on your biggest projects
+  pay_above_peers: ""  # yes | no | unsure; no figures here
   applicant_reviewed: ""  # false when someone else asked for this check; true once the applicant has gone through it
 
 # What you already have. Claude reads these before asking you anything else.

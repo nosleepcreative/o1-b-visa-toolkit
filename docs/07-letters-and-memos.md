@@ -44,9 +44,10 @@ exhibits a letter may cite.
 
 Then ask Claude to run the o1-letters skill. It drafts each letter from its
 brief in that writer's voice, gives each letter a different angle, and marks
-anything the writer must confirm. A letter can describe your role (B)(1) and
-(B)(3), explain a success (B)(4), and counts as expert recognition (B)(5). It
-cannot replace press or awards.
+anything the writer must confirm. A letter can describe your role for an
+organization (B)(3), explain a success (B)(4), and counts as expert
+recognition (B)(5). It cannot replace press, awards or pay records, and it is
+not accepted as proof of a lead role in a production (B)(1).
 
 The draft is a starting point: the writer rewrites it in their own words,
 corrects it and signs it on letterhead. Check with your attorney before you

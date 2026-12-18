@@ -33,10 +33,13 @@ Manual; base every rating and recommendation on them.
 
 ## What letters can and cannot do
 
-- **Can:** describe the applicant's role on a project (B)(1) or for an
-  organization (B)(3); explain why a work succeeded and how it was received
-  (B)(4); and, because the writer is a recognized expert, count as
-  recognition in their own right (B)(5).
+- **Can:** describe the applicant's role for an organization (B)(3); explain
+  why a work succeeded and how it was received (B)(4); and, because the
+  writer is a recognized expert, count as recognition in their own right
+  (B)(5).
+- **Cannot:** prove a lead role in a production (B)(1): that list of evidence
+  is closed and leaves letters out. Ask the same writer for a contract,
+  credit list or publicity naming the role.
 - **Cannot:** stand in for press, a major award or salary. A letter that
   claims coverage or awards must point to exhibits that show them.
 - Officers give little weight to praise without facts, to letters that read as

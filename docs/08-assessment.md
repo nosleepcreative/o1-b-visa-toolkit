@@ -52,9 +52,35 @@ two plus a third with some evidence), **NOT READY** (anything less).
 
 ## Pursue, hold or drop
 
-The check also says which criteria are worth arguing. **Pursue** means argue
-it. **Hold** means argue it only if a named piece of evidence comes in, such as
-three independent expert letters. **Drop** means leave it out of the petition.
+The check also says which criteria are worth arguing. These are the toolkit's
+labels, not immigration terms:
+
+| Call | Meaning | What to do |
+|---|---|---|
+| **Pursue** | the evidence is strong enough to argue | build the petition around it |
+| **Hold** | not yet; one named document you can realistically get would change it | get the document, then decide |
+| **Drop** | nothing realistic would fix it | leave it out and spend no time on it |
+
+Holds are ranked, so you know which criterion to work on next.
+
+### With letters
+
+Most applicants can get letters, so each criterion gets two calls: one on
+today's evidence and one that assumes the letters come in. The rating itself
+doesn't change until the letters exist and have been read.
+
+| Criterion | What letters can do | What it still needs |
+|---|---|---|
+| (A) Major award | nothing | the award or nomination |
+| (B)(1) Lead role in productions | not accepted as proof; the [regulation's list](criteria/b1-lead-role-productions.md) is closed | a contract, credit, publicity or review naming your role, and contracts for future work |
+| (B)(2) Published recognition | nothing | press about you or your work |
+| (B)(3) Critical role for organizations | **can carry your role** | separate proof of the organization's reputation, and a future role |
+| (B)(4) Commercial success | tie your work to the success | published figures or reviews |
+| (B)(5) Expert recognition | **can carry it** | proof of who the writers are, and real achievements for them to cite |
+| (B)(6) High salary | little | pay records and a wage comparison |
+
+Letters usually get a case to two criteria. The third needs a document, so
+look for that first.
 
 You only need three criteria. Arguing a fourth or fifth on thin, self-made or
 paid-entry evidence doesn't help: the officer reads everything, and weak
@@ -98,11 +124,13 @@ show your role. Set `about: event` on it, and get a letter that says what you di
   | `monthly-awards` | a festival that names winners every month | 3 |
   | `self-written` | an invited Q&A series where you wrote the answers (VoyageLA, Bold Journey, Canvas Rebel, Shoutout) | 4 |
   | `pay-to-feature` | a feature you or your studio paid for | 4 |
-  | `exhibitor` | a table, booth or stand you had at an art book fair, zine fest or market: participation, not selection or a lead role | 3 |
+  | `exhibitor` | a table, booth or stand you had at an art book fair, zine fest or market: it shows you took part, not a lead role | 3 |
   | `participation` | a tier many entrants get: quarter- or semi-finalist, draft selection, an "excellence" badge | 3 |
   | `student-only` | a competition or festival open only to students | 2 |
 
-  An `exhibitor` table can still corroborate your practice, and a
+  An `exhibitor` table can still corroborate your practice. Some fairs choose
+  their exhibitors, so look up the acceptance rate and put it in `note` with
+  its source: it makes the item worth more, though still not a lead role. A
   `student-only` award can still support a criterion; the other caveats
   usually mean leaving the item out.
 

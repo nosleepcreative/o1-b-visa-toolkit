@@ -34,13 +34,18 @@ answer to any of them.
 8. Anything already gathered: a press list, award certificates, a press kit,
    or a past petition (its portfolio often has screenshots of pages that are
    now gone).
+9. On your biggest projects, does any document other than a letter name you:
+   a contract, deal memo, credit list, call sheet or publicity? Letters don't
+   prove a lead role (B)(1); these do.
+10. Is your pay well above what others in your field and city make: yes, no or
+    not sure? No figures needed yet. A yes may open (B)(6).
 
 **Where things live**
 
-9. Do you already keep a folder for your CV, awards and press? Where?
-10. Where do your project files live, and is that place shared with anyone?
-11. Do you track projects anywhere: Notion, Airtable, a spreadsheet?
-12. Any clients or projects you can't name or show (an NDA, a contract, an
+11. Do you already keep a folder for your CV, awards and press? Where?
+12. Where do your project files live, and is that place shared with anyone?
+13. Do you track projects anywhere: Notion, Airtable, a spreadsheet?
+14. Any clients or projects you can't name or show (an NDA, a contract, an
     offboarding email)?
 
 Claude reads everything you share before asking anything else, then lists
@@ -63,6 +68,9 @@ Then set `case.applicant_reviewed: false` in `profile.yaml`. It works like this:
 
 - Use public, professional pages only. Don't look for their immigration
   status, home address, family or pay.
+- Put questions 9 and 10 above in the report, under "Questions for the
+  applicant". Only they can answer those, and either could open a third
+  criterion.
 - The applicant isn't there to approve finds, so Claude may set `approved` on
   an item when it has opened the page, recorded the `quote`, and confirmed it
   is the same person. Anything else stays `candidate`.

@@ -52,7 +52,8 @@ the answers there. Don't ask again for anything already recorded.
 4. Skip anything already logged, or marked `rejected`.
    For a big event or launch, most coverage names the event and not the applicant.
    Log two to four of the best as `about: event` with `criteria:
-   [lead-role-productions]`, and look for a letter that describes their role.
+   [lead-role-productions]`, and look for a contract, credit list or publicity
+   that names their role (a letter doesn't prove (B)(1)).
    Before logging client work, ask about confidentiality: what the contract or
    offboarding email allows them to name and show.
 5. Show the applicant a table of candidates and ask which to approve. Set

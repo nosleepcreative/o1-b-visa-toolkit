@@ -116,8 +116,9 @@ CAVEATS = {
     "monthly-awards": (3, "a monthly or rolling awards festival: winners every month, so a win carries little weight", LEAVE_OUT),
     "self-written": (4, "an invited Q&A series where the applicant wrote the answers: self-generated, not coverage", LEAVE_OUT),
     "pay-to-feature": (4, "a feature the applicant or their studio paid for: advertising, not coverage", LEAVE_OUT),
-    "exhibitor": (3, "a table, booth or stand at a fair or market: it shows participation, not a lead role or selection by a jury",
-                  "Use it only to corroborate the practice, never to carry (B)(1)."),
+    "exhibitor": (3, "a table, booth or stand at a fair or market: it shows they took part, not a lead role",
+                  "Use it only to corroborate the practice, never to carry (B)(1). Check whether the fair selects its "
+                  "exhibitors, and put the acceptance rate and its source in `note`."),
     "participation": (3, "a tier or badge given to many entrants (quarter- or semi-finalist, draft selection, excellence badge): "
                          "it shows the work was entered, not that it was singled out",
                       "Don't present it as an award. Argue only a placement that was singled out (winner, finalist)."),
@@ -895,18 +896,20 @@ def event_only(ex) -> bool:
     return (ex.ev if isinstance(ex, Exhibit) else ex).get("about") == "event"
 
 
-def linked(ex: Exhibit, data: Data) -> str:
-    """How an exhibit is tied to the applicant personally, or '' if it is not."""
+def linked(ex: Exhibit, data: Data, criterion: str = "") -> str:
+    """How an exhibit is tied to the applicant personally, or '' if it is not.
+    A letter can't tie anything for (B)(1): that criterion's list of evidence is closed and leaves letters out."""
+    types = [t for t in LINK_TYPES if not (t == "letter" and criterion == "lead-role-productions")]
     if ex.ev.get("names_applicant") is False:  # its own credit list leaves them out
         return ""
     if event_only(ex):  # a contract proves the job, not that this article is about them
         return ""
     if ex.ev.get("quote"):
         return "name highlighted"
-    if ex.ev.get("type") in LINK_TYPES:
+    if ex.ev.get("type") in types:
         return ex.ev.get("type")
     for other in data.exhibits():
-        if other.project is ex.project and other.ev.get("type") in LINK_TYPES:
+        if other.project is ex.project and other.ev.get("type") in types:
             return f"via the {other.ev.get('type')} from {other.ev.get('source', other.ev['id'])}"
     return ""
 
@@ -918,7 +921,7 @@ def rate(exs: list[Exhibit], data: Data, criterion: str = "") -> tuple[str, str]
         return "WEAK", "shows the event's reputation only, not the applicant's role in it"
     exs = [x for x in exs if not event_only(x)]
     t1 = [x for x in exs if x.tier == 1 and x.ev.get("names_applicant") is not False]
-    t1_linked = [x for x in t1 if linked(x, data)]
+    t1_linked = [x for x in t1 if linked(x, data, criterion)]
     sources = {x.ev.get("source") for x in t1_linked}
     if len(t1_linked) >= 2 and len(sources) >= 2:
         if criterion == "published-recognition":
@@ -983,7 +986,8 @@ def cmd_assess(data: Data, args) -> None:
         mine = [x for x in exs if x.project is proj]
         if any(event_only(x) for x in mine) and not any(x.ev.get("type") in ("letter", "credit") or x.ev.get("quote") for x in mine):
             flags.append(f"{proj.get('title', proj['id'])}: the event's reputation is shown, but nothing describes what the "
-                         "applicant did. Get a letter from the client or producer about their role.")
+                         "applicant did. For (B)(1), get a contract, credit list or publicity naming them; for (B)(3), a letter "
+                         "from the client or producer about their role.")
     for ex in exs:
         t, crit = ex.ev.get("type"), ex.criteria
         if ex.ev.get("names_applicant") is False:

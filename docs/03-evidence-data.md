@@ -67,7 +67,7 @@ A worked example lives in
 | Field | Content |
 |---|---|
 | `person` | `name`, `aka[]` (every other name you work under; used to find your sites and press), `title`, `location`, `email`, `website`, `phone` |
-| `case` | `type` (new, extension, rfe), `attorney`, `petitioner`, `deadline`, `limits[]` (what you can't name or show), `applicant_reviewed` (`false` when someone else asked for the check; [00](00-workflow.md#checking-a-case-for-someone-else)) |
+| `case` | `type` (new, extension, rfe), `attorney`, `petitioner`, `deadline`, `limits[]` (what you can't name or show), `role_documents[]` (documents other than letters that name you on your biggest projects), `pay_above_peers` (yes, no or unsure), `applicant_reviewed` (`false` when someone else asked for the check; [00](00-workflow.md#checking-a-case-for-someone-else)) |
 | `sources` | what you already have: `cv`, `linkedin`, `links[]`, `other[]` |
 | `folders` | where your own things are: `petitions[]` (folders never searched), `work`, `tracker` |
 | `education[]` | `degree`, `field`, `institution`, `location`, `year` |

@@ -58,9 +58,12 @@ you on an employer's project:
   claim; it doesn't prove it.
 - Log press about the production as `about: event`. It shows the project's
   reputation, not your part in it.
-- Plan a letter from the employer that names each project, your role and why
-  it mattered. Until it comes in, the assessment says **Hold** for (B)(1) and
-  (B)(3), not Drop: the work is real and the proof is obtainable.
+- For (B)(3), plan a letter from the employer that names each project, your
+  role and why it mattered.
+- For (B)(1), ask for a contract, credit list, call sheet or publicity that
+  names you in the role. A letter doesn't count for this one.
+- Until those come in, the assessment says **Hold**, not Drop: the work is
+  real and the proof is obtainable.
 
 ## Run them
 
